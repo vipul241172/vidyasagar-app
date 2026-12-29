@@ -6,57 +6,60 @@
     <title>VidyaSagar - વિદ્યાસાગર</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 85px; min-height: 100vh; }
+        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 130px; min-height: 100vh; }
+
+        /* Onboarding Screen */
         #onboardingScreen { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 9999; overflow-y: auto; }
-        .onboard-card { background: #ffffff; color: #1e293b; border-radius: 22px; padding: 24px 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.35); animation: slideUp 0.4s ease; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
-        .app-logo-circle { width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35); }
+        .onboard-card { background: #ffffff; color: #1e293b; border-radius: 22px; padding: 22px 18px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
+        .app-logo-circle { width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
         .onboard-card h1 { font-size: 22px; color: #1e3a8a; margin-bottom: 4px; }
-        .onboard-card p { font-size: 13px; color: #64748b; margin-bottom: 16px; }
+        .onboard-card p { font-size: 13px; color: #64748b; margin-bottom: 14px; }
         .input-group { text-align: left; margin-bottom: 14px; }
         .input-group label { display: block; font-size: 13px; font-weight: 800; color: #334155; margin-bottom: 6px; }
         .name-input { width: 100%; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 700; outline: none; }
-        .name-input:focus { border-color: #2563eb; }
         .std-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
         .std-btn { background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 12px; padding: 11px 6px; font-weight: 800; font-size: 14px; color: #334155; cursor: pointer; }
         .std-btn.active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
-        .start-btn { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: 800; border-radius: 14px; cursor: pointer; margin-top: 8px; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35); }
-        .top-bar { background: #1e3a8a; color: #fff; padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 12px rgba(0,0,0,0.15); }
-        .top-left, .top-right { display: flex; align-items: center; gap: 6px; }
-        .nav-btn { background: rgba(255, 255, 255, 0.16); color: #fff; border: none; padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
-        .nav-btn.logout { background: rgba(239, 68, 68, 0.88); }
-        .wallet-pill { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; padding: 6px 11px; border-radius: 20px; font-weight: 800; font-size: 13px; cursor: pointer; border: 1.5px solid #f59e0b; }
+        .start-btn { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: 800; border-radius: 14px; cursor: pointer; margin-top: 8px; }
+
+        /* Top Brand Bar */
+        .top-bar { background: #1e3a8a; color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.3px; }
+        .logout-btn { background: #ef4444; color: #fff; border: none; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+        /* Bottom Navigation Bar (Back, Home, Help, Wallet) */
+        .bottom-nav { position: fixed; bottom: 54px; left: 0; right: 0; background: #ffffff; border-top: 2px solid #e2e8f0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px; z-index: 900; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); }
+        .b-nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #334155; cursor: pointer; padding: 4px 0; }
+        .b-nav-item span.ico { font-size: 18px; margin-bottom: 2px; }
+        .b-nav-item.wallet-btn { color: #b45309; }
+
         .container { max-width: 500px; margin: 0 auto; padding: 14px; }
-        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25); }
+        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
         .student-hero h2 { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
         .student-hero p { font-size: 12px; color: #dbeafe; font-weight: 600; }
-        .locked-std-badge { background: #f59e0b; color: #0f172a; padding: 8px 13px; border-radius: 14px; font-weight: 900; font-size: 14px; text-align: center; }
+        .locked-std-badge { background: #f59e0b; color: #0f172a; padding: 8px 13px; border-radius: 14px; font-weight: 900; font-size: 14px; }
         .section-card { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
         .section-title { font-size: 14px; font-weight: 800; color: #1e3a8a; margin-bottom: 10px; }
         .two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .choice-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 13px 8px; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .choice-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 13px 8px; text-align: center; cursor: pointer; }
         .choice-card .icon { font-size: 26px; display: block; margin-bottom: 4px; }
         .choice-card .label { font-size: 14px; font-weight: 800; color: #1e293b; display: block; }
         .choice-card .sub { font-size: 11px; color: #64748b; margin-top: 2px; display: block; }
-        .choice-card.active { background: #ecfdf5; border-color: #10b981; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16); }
-        .paper-card { margin-top: 10px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 13px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.2s; }
-        .paper-card.active { background: #fef3c7; border-color: #f59e0b; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2); }
+        .choice-card.active { background: #ecfdf5; border-color: #10b981; }
+        .paper-card { margin-top: 10px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 13px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .paper-card.active { background: #fef3c7; border-color: #f59e0b; }
         .paper-card .icon { font-size: 28px; }
-        .paper-card .info { text-align: left; }
         .paper-card .label { font-size: 14px; font-weight: 800; color: #92400e; display: block; }
-        .paper-card .sub { font-size: 11px; color: #b45309; display: block; margin-top: 2px; }
-        .proceed-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 15px; border-radius: 15px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); }
+        .paper-card .sub { font-size: 11px; color: #b45309; display: block; }
+        .proceed-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 15px; border-radius: 15px; font-size: 16px; font-weight: 800; cursor: pointer; }
+
         .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000; overflow-y: auto; }
-        .modal-box { background: #fff; border-radius: 20px; width: 100%; max-width: 370px; padding: 18px; text-align: center; animation: slideUp 0.3s ease; }
-        .wallet-balance-box { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; border-radius: 14px; padding: 12px; margin: 10px 0; }
+        .modal-box { background: #fff; border-radius: 20px; width: 100%; max-width: 370px; padding: 18px; text-align: center; }
+        .wallet-balance-box { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 14px; padding: 12px; margin: 10px 0; }
         .wallet-balance-box .pts { font-size: 22px; font-weight: 900; color: #92400e; }
         .wallet-balance-box .rs { font-size: 15px; font-weight: 800; color: #15803d; margin-top: 2px; }
-        .rate-tag { background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px; display: inline-block; margin-bottom: 10px; }
         .qr-upload-box { border: 2px dashed #3b82f6; background: #eff6ff; border-radius: 12px; padding: 12px; margin: 8px 0; cursor: pointer; font-size: 13px; font-weight: 700; color: #1d4ed8; }
-        #qrPreview { max-width: 130px; max-height: 130px; border-radius: 10px; margin: 8px auto 0; display: none; border: 2px solid #cbd5e1; }
-        .demo-stage { background: #f1f5f9; border: 2px dashed #94a3b8; border-radius: 14px; padding: 16px; margin: 12px 0; position: relative; height: 95px; }
-        .finger-pointer { font-size: 28px; position: absolute; bottom: 8px; left: 20%; animation: fingerTap 2.8s infinite ease-in-out; }
-        @keyframes fingerTap { 0% { left: 20%; transform: scale(1); } 45% { left: 65%; transform: scale(0.8); } 100% { left: 20%; transform: scale(1); } }
+        #qrPreview { max-width: 120px; max-height: 120px; border-radius: 10px; margin: 8px auto 0; display: none; }
         .close-btn { background: #64748b; color: #fff; border: none; padding: 10px; border-radius: 11px; font-weight: 700; cursor: pointer; margin-top: 8px; width: 100%; }
     </style>
 </head>
@@ -65,13 +68,13 @@
         <div class="onboard-card">
             <div class="app-logo-circle">🎓</div>
             <h1>VidyaSagar (વિદ્યાસાગર)</h1>
-            <p>GSEB ગુજરાતી માધ્યમ • સ્માર્ટ અભ્યાસ અને રિવોર્ડ એપ</p>
+            <p>GSEB ગુજરાતી માધ્યમ • સ્માર્ટ અભ્યાસ એપ</p>
             <div class="input-group">
-                <label>✍️ વિદ્યાર્થીનું નામ લખો (Student Name):</label>
+                <label>✍️ વિદ્યાર્થીનું નામ લખો:</label>
                 <input type="text" id="studentNameInput" class="name-input" placeholder="દા.ત. આરવ પટેલ">
             </div>
             <div class="input-group">
-                <label>📚 તમારું ધોરણ પસંદ કરો (Select Standard):</label>
+                <label>📚 તમારું ધોરણ પસંદ કરો:</label>
                 <div class="std-grid">
                     <div class="std-btn active" onclick="pickOnboardStd(5, this)">ધોરણ 5</div>
                     <div class="std-btn" onclick="pickOnboardStd(6, this)">ધોરણ 6</div>
@@ -86,14 +89,8 @@
     </div>
 
     <div class="top-bar">
-        <div class="top-left">
-            <button class="nav-btn" onclick="SoundFX.tap(); window.scrollTo({top:0,behavior:'smooth'})">🏠 Home</button>
-            <button class="nav-btn" onclick="openModal('helpModal')">🎬 Help</button>
-        </div>
-        <div class="top-right">
-            <div class="wallet-pill" onclick="openModal('walletModal')">👛 <span class="coin-count">10</span> 🪙</div>
-            <button class="nav-btn logout" onclick="logoutStudent()">🚪 Logout</button>
-        </div>
+        <div class="brand-title">🎓 VidyaSagar (વિદ્યાસાગર)</div>
+        <button class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
     </div>
 
     <div class="container">
@@ -153,9 +150,9 @@
             </div>
             <div class="paper-card" id="modePaper" onclick="selectMode('paper')">
                 <span class="icon">📄</span>
-                <div class="info">
+                <div>
                     <span class="label">Paper Solution (બોર્ડ પેપર સ્ટાઇલ)</span>
-                    <span class="sub">ખાલી જગ્યા, જોડકાં, ખરા-ખોટા અને મોટા પ્રશ્નોનું સંપૂર્ણ સોલ્યુશન</span>
+                    <span class="sub">ખાલી જગ્યા, જોડકાં, ખરા-ખોટા અને મોટા પ્રશ્નોનું સોલ્યુશન</span>
                 </div>
             </div>
         </div>
@@ -163,6 +160,23 @@
         <button class="proceed-btn" onclick="startExam()">📖 પાઠ / પેપર લિસ્ટ ખોલો ➔</button>
     </div>
 
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav">
+        <button class="b-nav-item" onclick="exitOrBackHome()">
+            <span class="ico">🔙</span><span>Back</span>
+        </button>
+        <button class="b-nav-item" onclick="SoundFX.tap(); window.scrollTo({top:0,behavior:'smooth'})">
+            <span class="ico">🏠</span><span>Home</span>
+        </button>
+        <button class="b-nav-item" onclick="openModal('helpModal')">
+            <span class="ico">🎬</span><span>Help</span>
+        </button>
+        <button class="b-nav-item wallet-btn" onclick="openModal('walletModal')">
+            <span class="ico">👛</span><span><span class="coin-count">10</span> 🪙</span>
+        </button>
+    </div>
+
+    <!-- Wallet Modal -->
     <div id="walletModal" class="modal-overlay">
         <div class="modal-box">
             <h3 style="color:#1e3a8a;">👛 VidyaSagar રિવોર્ડ વોલેટ</h3>
@@ -170,8 +184,7 @@
                 <div class="pts"><span class="coin-count">10</span> Points 🪙</div>
                 <div class="rs">કિંમત: ₹ <span class="rupee-count">0.02</span></div>
             </div>
-            <div class="rate-tag">💡 1000 Rewards Points = ₹ 2.00</div>
-            <p style="font-size:11px; color:#475569; margin-bottom:8px;">ઓછામાં ઓછા <b>5000 Points (₹10)</b> થયે વિદ્યાર્થીનું નામ અને પેમેન્ટ QR Code અપલોડ કરીને રિડીમ કરો.</p>
+            <p style="font-size:11px; color:#475569; margin-bottom:8px;"><b>1000 Points = ₹2</b> • ઓછામાં ઓછા <b>5000 Points (₹10)</b> થયે નામ અને QR Code અપલોડ કરો.</p>
             <input type="text" id="redeemStudentName" class="name-input" placeholder="વિદ્યાર્થીનું પૂરું નામ" style="margin-bottom:8px; font-size:13px;">
             <div class="qr-upload-box" onclick="document.getElementById('qrFileInput').click()">
                 📷 પેમેન્ટ QR Code ફોટો અપલોડ કરો
@@ -183,14 +196,15 @@
         </div>
     </div>
 
+    <!-- Help Modal -->
     <div id="helpModal" class="modal-overlay">
         <div class="modal-box">
-            <h3 style="color:#1e3a8a;">🎬 VidyaSagar કેવી રીતે વાપરવી?</h3>
-            <div class="demo-stage">
-                <p style="font-size:12px; font-weight:700; color:#334155;">1️⃣ સત્ર (1/2), વિષય અને પ્રકાર પસંદ કરો</p>
-                <p style="font-size:12px; font-weight:700; color:#15803d; margin-top:6px;">2️⃣ સાચા જવાબ પર +5 Points 🪙 કમાઓ</p>
-                <div class="finger-pointer">👆</div>
-            </div>
+            <h3 style="color:#1e3a8a; margin-bottom:8px;">🎬 VidyaSagar કેવી રીતે વાપરવી?</h3>
+            <p style="font-size:13px; color:#334155; line-height:1.6;">
+                1️⃣ સત્ર (1/2), વિષય અને પ્રકાર પસંદ કરો.<br>
+                2️⃣ દરેક સાચા જવાબ પર <b>+5 Points 🪙</b> મેળવો.<br>
+                3️⃣ અટવાઈ જાઓ તો <b>💡 50-50 Hint</b> વાપરો!
+            </p>
             <button class="close-btn" style="background:#1e3a8a;" onclick="closeModal('helpModal')">સમજાઈ ગયું ✅</button>
         </div>
     </div>
@@ -260,16 +274,15 @@
             window.location.href = `exam.html?std=${stdToLoad}&sem=${selectedSem}&sub=${selectedSubject}&mode=${selectedMode}`;
         }
 
-        function openModal(id) {
+        function exitOrBackHome() {
             SoundFX.tap();
-            updateCoinUI();
-            document.getElementById(id).style.display = 'flex';
+            if (window.Capacitor?.Plugins?.App && confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) {
+                window.Capacitor.Plugins.App.exitApp();
+            }
         }
 
-        function closeModal(id) {
-            SoundFX.tap();
-            document.getElementById(id).style.display = 'none';
-        }
+        function openModal(id) { SoundFX.tap(); updateCoinUI(); document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { SoundFX.tap(); document.getElementById(id).style.display = 'none'; }
 
         function previewQr(event) {
             const file = event.target.files[0];
@@ -290,36 +303,31 @@
             const qrInput = document.getElementById('qrFileInput');
             const profile = getStudentProfile();
 
-            if (coins < 5000) {
-                SoundFX.wrong();
-                alert(`રિડીમ કરવા માટે ઓછામાં ઓછા 5000 Points (₹10) જરૂરી છે. તમારી પાસે અત્યારે ${coins} Points (₹${getRupeeValue(coins)}) છે.`);
-                return;
-            }
+            if (coins < 5000) { SoundFX.wrong(); alert(`ઓછામાં ઓછા 5000 Points (₹10) જરૂરી છે. તમારી પાસે ${coins} Points છે.`); return; }
             if (!sName) { SoundFX.wrong(); alert('કૃપા કરીને વિદ્યાર્થીનું નામ લખો!'); return; }
-            if (!qrInput.files || qrInput.files.length === 0) { SoundFX.wrong(); alert('કૃપા કરીને પેમેન્ટ QR Code નો ફોટો અપલોડ કરો!'); return; }
+            if (!qrInput.files || qrInput.files.length === 0) { SoundFX.wrong(); alert('કૃપા કરીને પેમેન્ટ QR Code અપલોડ કરો!'); return; }
 
             const btn = document.getElementById('redeemSubmitBtn');
             btn.disabled = true;
-            btn.textContent = '⏳ રિક્વેસ્ટ મોકલાઈ રહી છે...';
+            btn.textContent = '⏳ મોકલાઈ રહ્યું છે...';
 
             const formData = new FormData();
-            formData.append('_subject', `VidyaSagar Redeem Request - ${sName}`);
+            formData.append('_subject', `VidyaSagar Redeem - ${sName}`);
             formData.append('_captcha', 'false');
             formData.append('Student_Name', sName);
             formData.append('Standard', profile ? `Std ${profile.std}` : 'N/A');
-            formData.append('Points_Redeemed', '5000 Points');
-            formData.append('Rupee_Amount', '₹ 10.00');
+            formData.append('Amount', '₹ 10.00 (5000 Points)');
             formData.append('QR_Code_Image', qrInput.files[0]);
 
             try {
                 await fetch(`https://formsubmit.co{ADMIN_EMAIL}`, { method: 'POST', body: formData });
                 SoundFX.coin();
                 deductCoins(5000);
-                alert('✅ તમારી ₹10 (5000 Points) ની રિડીમ રિક્વેસ્ટ અને QR Code ઓટોમેટિક Email દ્વારા મોકલાઈ ગયા છે!');
+                alert('✅ તમારી ₹10 ની રિડીમ રિક્વેસ્ટ અને QR Code Email દ્વારા મોકલાઈ ગયા છે!');
                 closeModal('walletModal');
             } catch (err) {
                 SoundFX.wrong();
-                alert('ઇન્ટરનેટ કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.');
+                alert('ઇન્ટરનેટ કનેક્શન તપાસો.');
             } finally {
                 btn.disabled = false;
                 btn.textContent = '💸 રિડીમ રિક્વેસ્ટ મોકલો';

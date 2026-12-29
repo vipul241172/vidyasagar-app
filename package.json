@@ -1,0 +1,16 @@
+{
+  "name": "vidyasagar-app",
+  "version": "1.0.0",
+  "description": "VidyaSagar - GSEB Std 5 to 10 Educational App",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'Ready for Capacitor'"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}

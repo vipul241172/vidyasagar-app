@@ -1,4 +1,4 @@
-// www/ads.js - VidyaSagar (Sound Engine + Wallet + Student Profile + AdMob)
+// www/ads.js - VidyaSagar (Sound Engine + Wallet + Student Profile + Step-by-Step Back Button + AdMob)
 
 const AD_CONFIG = {
     bannerId: 'ca-app-pub-3940256099942544/6300978111',       // Google Test Banner ID
@@ -93,8 +93,7 @@ function updateCoinUI() {
     document.querySelectorAll('.coin-count').forEach(el => el.textContent = total);
     document.querySelectorAll('.rupee-count').forEach(el => el.textContent = getRupeeValue(total));
 }
-
-// --- 4. Capacitor AdMob & Android Back Button ---
+// --- 4. Capacitor AdMob & Step-by-Step Back Button ---
 document.addEventListener('DOMContentLoaded', async () => {
     updateCoinUI();
 
@@ -126,8 +125,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                         return;
                     }
                 }
-                if (window.location.pathname.includes('exam.html')) {
-                    window.location.href = 'index.html';
+
+                const isExamPage = window.location.pathname.includes('exam.html');
+                if (isExamPage) {
+                    if (typeof goBack === 'function') {
+                        goBack();
+                    } else {
+                        window.location.href = 'index.html';
+                    }
                 } else if (confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) {
                     App.exitApp();
                 }

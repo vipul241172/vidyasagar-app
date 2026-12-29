@@ -3,7 +3,7 @@ window.STD_6_DATA = {
     english: new Array(),
     maths: new Array()
 };
-
+f
 // --- [સત્ર 2] Unit 6: Unity in Diversity ---
 window.STD_6_DATA.english.push({
     title: "[સત્ર 2] Unit 6: Unity in Diversity",
@@ -566,6 +566,42 @@ window.STD_6_DATA.english.push({
             a_gu: "અકસ્માતથી બચવા આપણે હંમેશા રસ્તા પર સાવચેતીથી ચાલવું જોઈએ અને ટ્રાફિકના નિયમોનું પાલન કરવું જોઈએ."
         }
     ],
+        paper: [
+        {
+            section: "Section A : Write 'Who' speaks the following sentences (Textbook Page 96)",
+            items: [
+                { q: "1. 'That's the point. I also change as the time passes.'   2. 'Don't be sad, dear friend. I will ask them to use dustbins.'", a: "1. The Train   2. Shivanshi", gu: "૧. ટ્રેન બોલે છે, ૨. શિવાંશી બોલે છે." },
+                { q: "3. 'Yes.... Vande Bharat.'   4. 'Why are all the trains not clean?'", a: "3. Shivanshi   4. Shivanshi", gu: "૩. શિવાંશી બોલે છે, ૪. શિવાંશી બોલે છે." }
+            ]
+        },
+        {
+            section: "Section B : Complete the Leave Application (Textbook Page 100-101)",
+            items: [
+                { q: "Phrases: (because of a family function, standard 6 A in your school, cover up the missed lessons, her leave for three days)", a: "1. standard 6 A in your school   2. because of a family function   3. her leave for three days   4. cover up the missed lessons", gu: "રજા ચિઠ્ઠી (Leave Application) ની ખાલી જગ્યાઓ." }
+            ]
+        },
+        {
+            section: "Section C : Complete the Dialogue between Policeman and Rehana (Textbook Page 101)",
+            items: [
+                { q: "1. ________? -> I'm Rehana.   2. ________ to the fair? -> At five in the evening.   3. ________? -> I ran to that corner.   4. ________? -> In Azadnagar.", a: "1. What's your name   2. When did you come   3. How did you move away from them   4. Where do you live   5. Thank you, sir", gu: "મેળામાં ખોવાઈ ગયેલી રેહાના અને પોલીસ વચ્ચેનો સંવાદ." }
+            ]
+        },
+        {
+            section: "Section D : Arrange words to make meaningful Simile sentences (Textbook Page 102)",
+            items: [
+                { q: "1. as fast as/friend/is/a horse/my.   2. a fish/she/like/swims.   3. he/honey/as sweetly as/talks.", a: "1. My friend is as fast as a horse.   2. She swims like a fish.   3. He talks as sweetly as honey.", gu: "૧. મારો મિત્ર ઘોડા જેટલો ઝડપી છે. ૨. તે માછલીની જેમ તરે છે. ૩. તે મધ જેવું મીઠું બોલે છે." },
+                { q: "4. a lion/is/as brave as/Jitesh.   5. a mother/like/she/is.", a: "4. Jitesh is as brave as a lion.   5. She is like a mother.", gu: "૪. જીતેશ સિંહ જેટલો બહાદુર છે. ૫. તેણી માતા જેવી છે." }
+            ]
+        },
+        {
+            section: "Section E : Crossword Puzzle Answers (Textbook Page 103)",
+            items: [
+                { q: "Across: 1. Teaches subjects (7)   2. Travel by it (5)   3. Enjoyment (3)   4. Opposite of hard (4)\nDown: 1. Opposite of slow (4)   2. Opposite of answers (9)   3. Young ones of hen (6)", a: "Across: 1. TEACHER   2. TRAIN   3. FUN   4. EASY | Down: 1. FAST   2. QUESTIONS   3. CHICKS", gu: "શબ્દકોયડાના સાચા અંગ્રેજી શબ્દો." }
+            ]
+        }
+    ]
+});
+
 // --- [સત્ર 2] Unit 10: School of Skills ---
 window.STD_6_DATA.english.push({
     title: "[સત્ર 2] Unit 10: School of Skills",

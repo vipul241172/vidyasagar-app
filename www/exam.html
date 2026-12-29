@@ -23,10 +23,13 @@
         .lesson-info p { font-size: 11px; color: #64748b; font-weight: 600; }
         .lesson-arrow { background: #eff6ff; color: #2563eb; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
         .exam-card { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07); }
-        .progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #475569; }
-        .hint-btn { background: #fef3c7; color: #b45309; border: 1.5px solid #f59e0b; padding: 5px 10px; border-radius: 16px; font-size: 11px; font-weight: 800; cursor: pointer; }
-        .hint-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .question-text { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.45; margin-bottom: 12px; background: #f8fafc; padding: 11px; border-radius: 10px; border: 1px solid #e2e8f0; }
+        .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #475569; flex-wrap: wrap; }
+        .tool-btns { display: flex; gap: 6px; }
+        .hint-btn { background: #fef3c7; color: #b45309; border: 1.5px solid #f59e0b; padding: 5px 9px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer; }
+        .gu-btn { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #3b82f6; padding: 5px 9px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer; }
+        .hint-btn:disabled, .gu-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .question-text { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.45; margin-bottom: 10px; background: #f8fafc; padding: 11px; border-radius: 10px; border: 1px solid #e2e8f0; }
+        .gu-box { background: #eff6ff; border: 1.5px dashed #3b82f6; color: #1e3a8a; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; display: none; }
         .option-btn { width: 100%; text-align: left; background: #fff; border: 2px solid #cbd5e1; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #15803d; }
         .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #b91c1c; animation: shakeWrong 0.4s ease; }
@@ -40,6 +43,7 @@
         .paper-item:last-child { border-bottom: none; padding-bottom: 0; }
         .paper-q { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
         .paper-a { font-size: 12px; font-weight: 700; color: #15803d; background: #ecfdf5; padding: 5px 8px; border-radius: 6px; }
+        .paper-gu { font-size: 12px; font-weight: 700; color: #1d4ed8; background: #eff6ff; padding: 5px 8px; border-radius: 6px; margin-top: 4px; display: none; }
         .action-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 8px; }
         .action-btn.reveal { background: #f59e0b; color: #0f172a; }
         .action-btn.next-lesson { background: linear-gradient(135deg, #10b981, #059669); }
@@ -52,7 +56,7 @@
 </head>
 <body>
     <div class="top-bar">
-        <h2 id="pageTitle">ધોરણ 5 • સત્ર 1</h2>
+        <h2 id="pageTitle">ધોરણ 6 • સત્ર 2</h2>
         <span class="mode-pill" id="modeBadge">MCQ Quiz</span>
     </div>
     <div id="pointToast">+5 Points 🪙</div>
@@ -68,9 +72,13 @@
             <div class="exam-card">
                 <div class="progress-row">
                     <span id="qCounter">પ્રશ્ન 1 / 5</span>
-                    <button class="hint-btn" id="hintBtn" onclick="use5050Hint()">💡 50-50 Hint (Ad)</button>
+                    <div class="tool-btns">
+                        <button class="gu-btn" id="guBtn" onclick="unlockGujarati()" style="display:none;">🌐 ગુજરાતી અર્થ (Ad)</button>
+                        <button class="hint-btn" id="hintBtn" onclick="use5050Hint()">💡 50-50 (Ad)</button>
+                    </div>
                 </div>
                 <div class="question-text" id="qText">પ્રશ્ન લોડ થઈ રહ્યો છે...</div>
+                <div class="gu-box" id="qGuText"></div>
                 <div id="mcqContainer"></div>
                 <div id="singleContainer" style="display:none;">
                     <div class="answer-box" id="singleAnswer"></div>
@@ -82,7 +90,10 @@
 
         <div id="paperView" style="display:none;">
             <div class="exam-card">
-                <h3 id="paperTitleHeader" style="color:#1e3a8a; margin-bottom:10px; font-size:15px;"></h3>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                    <h3 id="paperTitleHeader" style="color:#1e3a8a; font-size:15px;"></h3>
+                    <button class="gu-btn" id="paperGuBtn" onclick="unlockPaperGujarati()" style="display:none;">🌐 ગુજરાતી અનુવાદ (Ad)</button>
+                </div>
                 <div id="paperContent"></div>
                 <button class="action-btn next-lesson" id="completePaperBtn" onclick="completePaperStudy()">✅ આખું પેપર પૂર્ણ થયું (+5 Points 🪙)</button>
                 <button class="action-btn" style="background:#64748b;" onclick="backToLessons()">📚 બધા પાઠનું લિસ્ટ જુઓ</button>
@@ -116,8 +127,8 @@
             <h3 style="color:#1e3a8a; margin-bottom:6px; font-size:15px;">🎬 નિયમો અને મદદ</h3>
             <p style="font-size:12px; color:#334155; line-height:1.5;">
                 1️⃣ આખા પાઠમાં <b>એક પણ ખોટો જવાબ ન પડે</b> તો જ <b>+5 Points 🪙</b> મળશે.<br>
-                2️⃣ અટવાઈ જાઓ તો <b>💡 50-50 Hint</b> વાપરો.<br>
-                3️⃣ પાછળ જવા નીચે <b>🔙 Back</b> દબાવો.
+                2️⃣ અંગ્રેજી પ્રશ્નનો ગુજરાતી અર્થ સમજવા <b>🌐 ગુજરાતી અર્થ (Ad)</b> દબાવો.<br>
+                3️⃣ અટવાઈ જાઓ તો <b>💡 50-50 (Ad)</b> વાપરો.
             </p>
             <button class="close-help" onclick="closeHelp()">સમજાઈ ગયું ✅</button>
         </div>
@@ -125,8 +136,8 @@
     <script src="ads.js"></script>
     <script>
         var params = new URLSearchParams(window.location.search);
-        var std = params.get('std') || '5';
-        var sem = params.get('sem') || '1';
+        var std = params.get('std') || '6';
+        var sem = params.get('sem') || '2';
         var sub = params.get('sub') || 'english';
         var mode = params.get('mode') || 'mcq';
 
@@ -218,6 +229,7 @@
                 listEl.appendChild(card);
             });
         }
+
         function startLesson(idx) {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             currentLessonIdx = idx;
@@ -250,6 +262,10 @@
             document.getElementById('paperView').style.display = 'block';
             document.getElementById('paperTitleHeader').textContent = '📄 ' + lesson.title;
 
+            var pGuBtn = document.getElementById('paperGuBtn');
+            if (sub === 'english') { pGuBtn.style.display = 'inline-block'; pGuBtn.disabled = false; }
+            else { pGuBtn.style.display = 'none'; }
+
             var container = document.getElementById('paperContent');
             container.innerHTML = '';
             if (lesson.paper && lesson.paper.length > 0) {
@@ -258,23 +274,24 @@
                     secDiv.className = 'paper-sec-box';
                     var itemsHtml = '<div class="paper-sec-title">' + sec.section + '</div>';
                     sec.items.forEach(function(it, i) {
-                        itemsHtml += '<div class="paper-item"><div class="paper-q">' + (i + 1) + '. ' + it.q + '</div><div class="paper-a">જવાબ: ' + it.a + '</div></div>';
+                        var guHtml = it.gu ? '<div class="paper-gu">🌐 ' + it.gu + '</div>' : '';
+                        itemsHtml += '<div class="paper-item"><div class="paper-q">' + (i + 1) + '. ' + it.q + '</div><div class="paper-a">Answer: ' + it.a + '</div>' + guHtml + '</div>';
                     });
                     secDiv.innerHTML = itemsHtml;
                     container.appendChild(secDiv);
                 });
-            } else {
-                var html = '<div class="paper-sec-box"><div class="paper-sec-title">વિભાગ A : યોગ્ય વિકલ્પ પસંદ કરી જવાબ લખો</div>';
-                (lesson.mcq || new Array()).forEach(function(m, i) {
-                    html += '<div class="paper-item"><div class="paper-q">' + (i + 1) + '. ' + m.q + '</div><div class="paper-a">જવાબ: ' + m.options[m.ans] + '</div></div>';
-                });
-                html += '</div><div class="paper-sec-box"><div class="paper-sec-title">વિભાગ B : એક વાક્યમાં જવાબ લખો</div>';
-                (lesson.single || new Array()).forEach(function(s, i) {
-                    html += '<div class="paper-item"><div class="paper-q">' + (i + 1) + '. ' + s.q + '</div><div class="paper-a">જવાબ: ' + s.a + '</div></div>';
-                });
-                html += '</div>';
-                container.innerHTML = html;
             }
+        }
+
+        function unlockPaperGujarati() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            var pGuBtn = document.getElementById('paperGuBtn');
+            pGuBtn.disabled = true;
+            var reveal = function() {
+                document.querySelectorAll('.paper-gu').forEach(function(el) { el.style.display = 'block'; });
+            };
+            if (typeof showRewardedHintAd === 'function') showRewardedHintAd(reveal);
+            else reveal();
         }
         function completePaperStudy() {
             var alreadyDone = isLessonAlreadyDone(activeLessonTitle);
@@ -298,6 +315,18 @@
             document.getElementById('qText').textContent = item.q;
             document.getElementById('nextBtn').style.display = 'none';
 
+            var guBox = document.getElementById('qGuText');
+            guBox.style.display = 'none';
+            guBox.innerHTML = '';
+
+            var guBtn = document.getElementById('guBtn');
+            if (sub === 'english' && (item.q_gu || item.a_gu)) {
+                guBtn.style.display = 'inline-block';
+                guBtn.disabled = false;
+            } else {
+                guBtn.style.display = 'none';
+            }
+
             if (mode === 'mcq') {
                 document.getElementById('hintBtn').style.display = 'inline-block';
                 document.getElementById('hintBtn').disabled = false;
@@ -317,9 +346,27 @@
                 document.getElementById('mcqContainer').style.display = 'none';
                 document.getElementById('singleContainer').style.display = 'block';
                 document.getElementById('singleAnswer').style.display = 'none';
-                document.getElementById('singleAnswer').textContent = '✅ જવાબ: ' + item.a;
+                document.getElementById('singleAnswer').textContent = '✅ Answer: ' + item.a;
                 document.getElementById('revealBtn').style.display = 'block';
             }
+        }
+
+        function unlockGujarati() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            var guBtn = document.getElementById('guBtn');
+            guBtn.disabled = true;
+            var applyGu = function() {
+                var item = activeQuestions[qIndex];
+                var guBox = document.getElementById('qGuText');
+                var text = '';
+                if (item.q_gu) text += '📌 પ્રશ્ન અર્થ: ' + item.q_gu;
+                if (item.options_gu) text += '<br>📋 વિકલ્પો: ' + item.options_gu;
+                if (item.a_gu) text += '<br>✅ જવાબ અર્થ: ' + item.a_gu;
+                guBox.innerHTML = text;
+                guBox.style.display = 'block';
+            };
+            if (typeof showRewardedHintAd === 'function') showRewardedHintAd(applyGu);
+            else applyGu();
         }
         function checkMcqAnswer(selectedIdx, btnEl) {
             if (answered) return;
@@ -380,6 +427,7 @@
             if (qIndex < activeQuestions.length) { showQuestion(); }
             else { showResult(); }
         }
+
         function showResult() {
             var alreadyDone = isLessonAlreadyDone(activeLessonTitle);
             var isPerfect = (wrongCount === 0 && score === activeQuestions.length);

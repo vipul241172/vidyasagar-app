@@ -1,0 +1,9 @@
+{
+  "appId": "com.vidyasagar.gseb",
+  "appName": "VidyaSagar",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

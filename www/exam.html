@@ -19,6 +19,7 @@
 
         #pointToast { position: fixed; top: 52px; right: 14px; background: #10b981; color: #fff; padding: 7px 14px; border-radius: 18px; font-weight: 800; font-size: 13px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); display: none; z-index: 999; animation: popFade 1.8s ease forwards; }
         @keyframes popFade { 0% { opacity: 0; transform: translateY(10px); } 20% { opacity: 1; transform: translateY(0); } 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-10px); } }
+
         .container { max-width: 480px; margin: 0 auto; padding: 10px 12px; }
 
         @keyframes cardSlideIn {
@@ -53,53 +54,72 @@
         .lesson-card:active { animation: cardTapBounce 0.25s ease; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
         .lesson-card.done-card { border-color: #86efac; border-left-color: #16a34a; background-image: linear-gradient(135deg, #ffffff 60%, #dcfce7 100%); }
 
-        .lesson-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            background: var(--card-accent, #2563eb);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: 900;
-            flex-shrink: 0;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-        }
+        .lesson-badge { width: 38px; height: 38px; border-radius: 12px; background: var(--card-accent, #2563eb); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; flex-shrink: 0; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15); }
         .lesson-info { flex: 1; min-width: 0; }
         .lesson-info h3 { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 3px; line-height: 1.3; }
         .lesson-info p { font-size: 11px; color: #475569; font-weight: 700; }
-        .lesson-arrow {
-            background: var(--card-tint, #eff6ff);
-            color: var(--card-accent, #2563eb);
-            border: 1.5px solid var(--card-border, #bfdbfe);
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 13px;
-            flex-shrink: 0;
-        }
-        .exam-card { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07); }
-        .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #475569; flex-wrap: wrap; }
+        .lesson-arrow { background: var(--card-tint, #eff6ff); color: var(--card-accent, #2563eb); border: 1.5px solid var(--card-border, #bfdbfe); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0; }
+
+        .exam-card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); border: 1.5px solid #e2e8f0; }
+        .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: #1e3a8a; flex-wrap: wrap; }
         .tool-btns { display: flex; gap: 6px; }
         .hint-btn { background: #fef3c7; color: #b45309; border: 1.5px solid #f59e0b; padding: 5px 9px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer; }
         .gu-btn { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #3b82f6; padding: 5px 9px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer; }
         .hint-btn:disabled, .gu-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        .question-text { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.45; margin-bottom: 10px; background: #f8fafc; padding: 11px; border-radius: 10px; border: 1px solid #e2e8f0; }
+        .question-text { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.45; margin-bottom: 11px; background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%); padding: 12px; border-radius: 12px; border: 2px solid #bfdbfe; border-left: 6px solid #2563eb; }
         .gu-box { background: #eff6ff; border: 1.5px dashed #3b82f6; color: #1e3a8a; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; display: none; }
 
-        .option-btn { width: 100%; text-align: left; background: #fff; border: 2px solid #cbd5e1; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #15803d; }
-        .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #b91c1c; animation: shakeWrong 0.4s ease; }
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background-image: linear-gradient(135deg, #ffffff 65%, var(--opt-tint, #eff6ff) 100%);
+            border: 2px solid var(--opt-border, #bfdbfe);
+            border-left: 6px solid var(--opt-accent, #2563eb);
+            padding: 10px 12px;
+            border-radius: 13px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 9px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
+            transition: transform 0.15s ease;
+            animation: cardSlideIn 0.3s ease backwards;
+        }
+        .option-btn:active { transform: scale(0.97); }
+        .opt-letter { width: 28px; height: 28px; border-radius: 9px; background: var(--opt-accent, #2563eb); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
+        .opt-text { flex: 1; }
+
+        @keyframes correctCelebrate {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.04); box-shadow: 0 0 18px rgba(22, 163, 74, 0.55); }
+            60% { transform: scale(0.98); }
+            100% { transform: scale(1); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3); }
+        }
+        .option-btn.correct {
+            background-image: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-color: #16a34a;
+            border-left-color: #15803d;
+            color: #14532d;
+            animation: correctCelebrate 0.55s ease;
+        }
+        .option-btn.correct .opt-letter { background: #16a34a; }
+
+        .option-btn.wrong { background-image: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-color: #dc2626; border-left-color: #b91c1c; color: #7f1d1d; animation: shakeWrong 0.4s ease; }
+        .option-btn.wrong .opt-letter { background: #dc2626; }
         @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
-        .wrong-x { font-size: 14px; margin-left: 8px; }
+        .wrong-x, .right-tick { font-size: 16px; margin-left: 6px; flex-shrink: 0; }
         .option-btn.hidden-opt { visibility: hidden; pointer-events: none; }
+
+        @keyframes sparkleFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3); }
+        }
+        .sparkle-particle { position: fixed; font-size: 20px; pointer-events: none; z-index: 9999; animation: sparkleFly 0.85s ease-out forwards; }
 
         .answer-box { background: #ecfdf5; border: 2px dashed #10b981; color: #065f46; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; display: none; }
         .paper-sec-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
@@ -121,6 +141,7 @@
         .close-help { background: #1e3a8a; color: #fff; border: none; padding: 9px 20px; border-radius: 9px; font-weight: 700; cursor: pointer; margin-top: 10px; width: 100%; font-size: 13px; }
     </style>
 </head>
+
 <body>
     <div class="top-bar">
         <h2 id="pageTitle">ધોરણ 6 • English</h2>
@@ -204,6 +225,7 @@
         </div>
     </div>
     <script src="ads.js"></script>
+
     <script>
         var params = new URLSearchParams(window.location.search);
         var std = params.get('std') || '6';
@@ -249,6 +271,7 @@
         function goHome() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); window.location.href = 'index.html'; }
         function openHelp() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); document.getElementById('helpModal').style.display = 'flex'; }
         function closeHelp() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); document.getElementById('helpModal').style.display = 'none'; }
+
         function getDoneLessons() {
             var raw = localStorage.getItem('vidyasagar_done_lessons');
             return raw ? JSON.parse(raw) : new Array();
@@ -324,6 +347,7 @@
                 listEl.appendChild(card);
             });
         }
+
         function startLesson(idx) {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             currentLessonIdx = idx;
@@ -416,6 +440,12 @@
             answered = false;
             var item = activeQuestions[qIndex];
             var letters = new Array('A', 'B', 'C', 'D');
+            var optThemes = new Array(
+                { accent: '#2563eb', tint: '#dbeafe', border: '#93c5fd' },
+                { accent: '#7c3aed', tint: '#ede9fe', border: '#c4b5fd' },
+                { accent: '#ea580c', tint: '#ffedd5', border: '#fdba74' },
+                { accent: '#0d9488', tint: '#ccfbf1', border: '#5eead4' }
+            );
             document.getElementById('qCounter').textContent = 'પ્રશ્ન ' + (qIndex + 1) + ' / ' + activeQuestions.length;
             document.getElementById('qText').textContent = cleanLabel(item.q);
             document.getElementById('nextBtn').style.display = 'none';
@@ -430,8 +460,13 @@
                 document.getElementById('mcqContainer').style.display = 'block'; document.getElementById('singleContainer').style.display = 'none';
                 var mcqEl = document.getElementById('mcqContainer'); mcqEl.innerHTML = '';
                 item.options.forEach(function(optText, optIdx) {
+                    var ot = optThemes[optIdx % optThemes.length];
                     var btn = document.createElement('button'); btn.className = 'option-btn';
-                    btn.innerHTML = '<span>' + letters[optIdx] + '. ' + optText + '</span>';
+                    btn.style.setProperty('--opt-accent', ot.accent);
+                    btn.style.setProperty('--opt-tint', ot.tint);
+                    btn.style.setProperty('--opt-border', ot.border);
+                    btn.style.animationDelay = (optIdx * 0.05) + 's';
+                    btn.innerHTML = '<span class="opt-letter">' + letters[optIdx] + '</span><span class="opt-text">' + optText + '</span>';
                     btn.onclick = function() { checkMcqAnswer(optIdx, btn); };
                     mcqEl.appendChild(btn);
                 });
@@ -442,6 +477,27 @@
                 document.getElementById('revealBtn').style.display = 'block';
             }
         }
+
+        function triggerCorrectSparkles(btnEl) {
+            var rect = btnEl.getBoundingClientRect();
+            var cx = rect.left + rect.width / 2;
+            var cy = rect.top + rect.height / 2;
+            var icons = new Array('🎉', '⭐', '✨', '🌟', '✅');
+            for (var i = 0; i < 8; i++) {
+                var sp = document.createElement('div');
+                sp.className = 'sparkle-particle';
+                sp.textContent = icons[i % icons.length];
+                sp.style.left = cx + 'px';
+                sp.style.top = cy + 'px';
+                var angle = (Math.PI * 2 * i) / 8;
+                var dist = 55 + Math.random() * 35;
+                sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                sp.style.setProperty('--ty', Math.sin(angle) * dist - 20 + 'px');
+                document.body.appendChild(sp);
+                setTimeout(function(el) { el.remove(); }, 900, sp);
+            }
+        }
+
         function unlockGujarati() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             var guBtn = document.getElementById('guBtn'); guBtn.disabled = true;
@@ -459,8 +515,22 @@
             if (answered) return;
             answered = true; document.getElementById('hintBtn').disabled = true;
             var correctIdx = activeQuestions[qIndex].ans, allBtns = document.querySelectorAll('.option-btn');
-            if (selectedIdx === correctIdx) { btnEl.classList.add('correct'); if (typeof SoundFX !== 'undefined') SoundFX.correct(); score++; }
-            else { btnEl.classList.add('wrong'); btnEl.innerHTML += '<span class="wrong-x">❌</span>'; if (typeof SoundFX !== 'undefined') SoundFX.wrong(); wrongCount++; if (allBtns[correctIdx]) allBtns[correctIdx].classList.add('correct'); }
+            if (selectedIdx === correctIdx) {
+                btnEl.classList.add('correct');
+                btnEl.innerHTML += '<span class="right-tick">🎉 ✅</span>';
+                triggerCorrectSparkles(btnEl);
+                if (typeof SoundFX !== 'undefined') SoundFX.correct();
+                score++;
+            } else {
+                btnEl.classList.add('wrong');
+                btnEl.innerHTML += '<span class="wrong-x">❌</span>';
+                if (typeof SoundFX !== 'undefined') SoundFX.wrong();
+                wrongCount++;
+                if (allBtns[correctIdx]) {
+                    allBtns[correctIdx].classList.add('correct');
+                    allBtns[correctIdx].innerHTML += '<span class="right-tick">✅</span>';
+                }
+            }
             document.getElementById('nextBtn').style.display = 'block';
         }
 
@@ -533,3 +603,4 @@
     </script>
 </body>
 </html>
+

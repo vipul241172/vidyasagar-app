@@ -6,11 +6,11 @@
     <title>VidyaSagar - Exam & Paper Solution</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: #f0f4f8; color: #1e293b; padding-bottom: 115px; min-height: 100vh; }
+        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 115px; min-height: 100vh; }
 
-        .top-bar { background: #1e3a8a; color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .top-bar { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25); }
         .top-bar h2 { font-size: 14px; font-weight: 800; }
-        .mode-pill { background: rgba(255,255,255,0.2); padding: 3px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; }
+        .mode-pill { background: rgba(255,255,255,0.22); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; }
 
         .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 6px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
         .b-nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #334155; cursor: pointer; padding: 2px 0; }
@@ -19,14 +19,71 @@
 
         #pointToast { position: fixed; top: 52px; right: 14px; background: #10b981; color: #fff; padding: 7px 14px; border-radius: 18px; font-weight: 800; font-size: 13px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); display: none; z-index: 999; animation: popFade 1.8s ease forwards; }
         @keyframes popFade { 0% { opacity: 0; transform: translateY(10px); } 20% { opacity: 1; transform: translateY(0); } 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-10px); } }
-
         .container { max-width: 480px; margin: 0 auto; padding: 10px 12px; }
-        .lesson-card { background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 9px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); display: flex; align-items: center; justify-content: space-between; cursor: pointer; border-left: 4px solid #2563eb; }
-        .lesson-card.done-card { border-left-color: #10b981; background: #f0fdf4; }
-        .lesson-info h3 { font-size: 14px; font-weight: 800; color: #1e293b; margin-bottom: 2px; }
-        .lesson-info p { font-size: 11px; color: #64748b; font-weight: 600; }
-        .lesson-arrow { background: #eff6ff; color: #2563eb; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
 
+        @keyframes cardSlideIn {
+            0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes cardTapBounce {
+            0% { transform: scale(1); }
+            45% { transform: scale(0.95); }
+            80% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .lesson-card {
+            position: relative;
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 12px 13px;
+            margin-bottom: 11px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            cursor: pointer;
+            border: 2px solid var(--card-border, #bfdbfe);
+            border-left: 7px solid var(--card-accent, #2563eb);
+            background-image: linear-gradient(135deg, #ffffff 65%, var(--card-tint, #eff6ff) 100%);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            animation: cardSlideIn 0.35s ease backwards;
+            overflow: hidden;
+        }
+        .lesson-card:active { animation: cardTapBounce 0.25s ease; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
+        .lesson-card.done-card { border-color: #86efac; border-left-color: #16a34a; background-image: linear-gradient(135deg, #ffffff 60%, #dcfce7 100%); }
+
+        .lesson-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--card-accent, #2563eb);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+        .lesson-info { flex: 1; min-width: 0; }
+        .lesson-info h3 { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 3px; line-height: 1.3; }
+        .lesson-info p { font-size: 11px; color: #475569; font-weight: 700; }
+        .lesson-arrow {
+            background: var(--card-tint, #eff6ff);
+            color: var(--card-accent, #2563eb);
+            border: 1.5px solid var(--card-border, #bfdbfe);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
         .exam-card { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07); }
         .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #475569; flex-wrap: wrap; }
         .tool-btns { display: flex; gap: 6px; }
@@ -64,10 +121,9 @@
         .close-help { background: #1e3a8a; color: #fff; border: none; padding: 9px 20px; border-radius: 9px; font-weight: 700; cursor: pointer; margin-top: 10px; width: 100%; font-size: 13px; }
     </style>
 </head>
-
 <body>
     <div class="top-bar">
-        <h2 id="pageTitle">ધોરણ 6 • સત્ર 2</h2>
+        <h2 id="pageTitle">ધોરણ 6 • English</h2>
         <span class="mode-pill" id="modeBadge">MCQ Quiz</span>
     </div>
     <div id="pointToast">+5 Points 🪙</div>
@@ -148,7 +204,6 @@
         </div>
     </div>
     <script src="ads.js"></script>
-
     <script>
         var params = new URLSearchParams(window.location.search);
         var std = params.get('std') || '6';
@@ -169,12 +224,17 @@
 
         var subLabel = sub === 'english' ? 'English' : 'Maths';
         var modeLabels = { mcq: 'MCQ Quiz', single: 'Single Sentence', paper: 'Paper Solution' };
-        document.getElementById('pageTitle').textContent = 'ધોરણ ' + std + ' • સત્ર ' + sem + ' (' + subLabel + ')';
+        document.getElementById('pageTitle').textContent = 'ધોરણ ' + std + ' • ' + subLabel;
         document.getElementById('modeBadge').textContent = modeLabels[mode] || 'Quiz';
 
         function cleanLabel(str) {
             if (!str) return '';
-            return str.replace(/\(Textbook Page[^)]*\)/gi, '').replace(/\(Page[^)]*\)/gi, '').replace(/\s+/g, ' ').trim();
+            return str
+                .replace(/\[સત્ર\s*\d+\]\s*/gi, '')
+                .replace(/\(Textbook Page[^)]*\)/gi, '')
+                .replace(/\(Page[^)]*\)/gi, '')
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
         function goBack() {
@@ -189,7 +249,6 @@
         function goHome() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); window.location.href = 'index.html'; }
         function openHelp() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); document.getElementById('helpModal').style.display = 'flex'; }
         function closeHelp() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); document.getElementById('helpModal').style.display = 'none'; }
-
         function getDoneLessons() {
             var raw = localStorage.getItem('vidyasagar_done_lessons');
             return raw ? JSON.parse(raw) : new Array();
@@ -224,24 +283,47 @@
             var listEl = document.getElementById('lessonListView');
             listEl.innerHTML = '';
             if (currentLessons.length === 0) {
-                listEl.innerHTML = '<div class="exam-card" style="text-align:center;"><p style="font-weight:700;">સત્ર ' + sem + ' નો ડેટા હમણાં જ અપડેટ થઈ રહ્યો છે.</p><button class="action-btn" onclick="goHome()">🏠 પાછા જાઓ</button></div>';
+                listEl.innerHTML = '<div class="exam-card" style="text-align:center;"><p style="font-weight:700;">આ સત્રનો ડેટા હમણાં જ અપડેટ થઈ રહ્યો છે.</p><button class="action-btn" onclick="goHome()">🏠 પાછા જાઓ</button></div>';
                 return;
             }
+
+            var themes = new Array(
+                { accent: '#2563eb', tint: '#dbeafe', border: '#93c5fd', icon: '📘' },
+                { accent: '#7c3aed', tint: '#ede9fe', border: '#c4b5fd', icon: '🏆' },
+                { accent: '#ea580c', tint: '#ffedd5', border: '#fdba74', icon: '🚀' },
+                { accent: '#0d9488', tint: '#ccfbf1', border: '#5eead4', icon: '💡' },
+                { accent: '#db2777', tint: '#fce7f3', border: '#f9a8d4', icon: '🎯' },
+                { accent: '#d97706', tint: '#fef3c7', border: '#fcd34d', icon: '📖' }
+            );
+
             currentLessons.forEach(function(lesson, idx) {
                 var isDone = isLessonAlreadyDone(lesson.title);
+                var t = themes[idx % themes.length];
                 var itemsArr = mode === 'mcq' ? lesson.mcq : lesson.single;
                 var count = itemsArr ? itemsArr.length : 0;
                 var subInfo = mode === 'paper'
                     ? 'બોર્ડ પેપર સ્ટાઇલ સોલ્યુશન (+5 Pts)'
                     : 'કુલ પ્રશ્નો: ' + count + ' (100% સાચા = +5 Pts)';
+
                 var card = document.createElement('div');
                 card.className = 'lesson-card' + (isDone ? ' done-card' : '');
-                card.innerHTML = '<div class="lesson-info"><h3>' + (isDone ? '✅ ' : '') + cleanLabel(lesson.title) + '</h3><p>' + subInfo + '</p></div><div class="lesson-arrow">➔</div>';
-                card.onclick = function() { startLesson(idx); };
+                card.style.setProperty('--card-accent', t.accent);
+                card.style.setProperty('--card-tint', t.tint);
+                card.style.setProperty('--card-border', t.border);
+                card.style.animationDelay = (idx * 0.06) + 's';
+
+                card.innerHTML =
+                    '<div class="lesson-badge">' + (isDone ? '✅' : t.icon) + '</div>' +
+                    '<div class="lesson-info"><h3>' + cleanLabel(lesson.title) + '</h3><p>' + subInfo + '</p></div>' +
+                    '<div class="lesson-arrow">➔</div>';
+
+                card.onclick = function() {
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(function() { card.style.transform = ''; startLesson(idx); }, 140);
+                };
                 listEl.appendChild(card);
             });
         }
-
         function startLesson(idx) {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             currentLessonIdx = idx;
@@ -360,7 +442,6 @@
                 document.getElementById('revealBtn').style.display = 'block';
             }
         }
-
         function unlockGujarati() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             var guBtn = document.getElementById('guBtn'); guBtn.disabled = true;
@@ -429,7 +510,7 @@
             var nextBtn = document.getElementById('nextLessonBtn');
             if (currentLessonIdx + 1 < currentLessons.length) {
                 nextBtn.style.display = 'block';
-                nextBtn.textContent = '➡️ આગળનો પાઠ: ' + cleanLabel(currentLessons[currentLessonIdx + 1].title).replace(/\[સત્ર \d\]\s*/, '');
+                nextBtn.textContent = '➡️ આગળનો પાઠ: ' + cleanLabel(currentLessons[currentLessonIdx + 1].title);
             } else { nextBtn.style.display = 'none'; }
         }
 
@@ -452,4 +533,3 @@
     </script>
 </body>
 </html>
-

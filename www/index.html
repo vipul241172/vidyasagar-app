@@ -1,1 +1,462 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VidyaSagar - વિદ્યાસાગર (Std 5 to 10)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f0f4f8;
+            color: #1e293b;
+            padding-bottom: 75px;
+            min-height: 100vh;
+        }
+
+        /* Welcome Screen */
+        #welcomeScreen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #1d4ed8, #0f172a);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            z-index: 9999;
+        }
+
+        .welcome-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        #welcomeScreen h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        #welcomeScreen p {
+            font-size: 15px;
+            color: #cbd5e1;
+            max-width: 320px;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .start-btn {
+            background: #f59e0b;
+            color: #0f172a;
+            border: none;
+            padding: 15px 36px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Top Header */
+        .top-bar {
+            background: #1e3a8a;
+            color: #fff;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            border: none;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .coin-pill {
+            background: #fef3c7;
+            color: #b45309;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .section-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Std Grid (3 Columns) */
+        .std-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .std-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 8px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 15px;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .std-btn.active {
+            background: #eff6ff;
+            border-color: #2563eb;
+            color: #1d4ed8;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Subject & Mode Grid (2 Columns) */
+        .two-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .choice-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .choice-card .icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .choice-card .label {
+            font-size: 15px;
+            font-weight: 800;
+            color: #1e293b;
+            display: block;
+        }
+
+        .choice-card .sub {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 3px;
+            display: block;
+        }
+
+        .choice-card.active {
+            background: #ecfdf5;
+            border-color: #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+        }
+
+        /* Start Exam CTA */
+        .proceed-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+            margin-top: 6px;
+        }
+
+        .proceed-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Animated Help Demo Modal */
+        #helpModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 10000;
+        }
+
+        .help-box {
+            background: #fff;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 360px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .demo-stage {
+            background: #f1f5f9;
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 14px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-step-row {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 12px;
+        }
+
+        .demo-pill {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .demo-pill.highlight {
+            background: #dbeafe;
+            border-color: #2563eb;
+            color: #1d4ed8;
+        }
+
+        .finger-pointer {
+            font-size: 28px;
+            position: absolute;
+            bottom: 10px;
+            left: 20%;
+            animation: fingerTapDemo 3.2s infinite ease-in-out;
+        }
+
+        @keyframes fingerTapDemo {
+            0%   { left: 18%; transform: scale(1); }
+            25%  { left: 18%; transform: scale(0.8); }
+            50%  { left: 50%; transform: scale(1); }
+            75%  { left: 75%; transform: scale(0.8); }
+            100% { left: 18%; transform: scale(1); }
+        }
+
+        .close-help {
+            background: #1e3a8a;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen">
+        <div class="welcome-badge">GSEB • ગુજરાતી માધ્યમ</div>
+        <h1>📚 VidyaSagar (વિદ્યાસાગર)<br>ધોરણ 5 થી 10</h1>
+        <p>અંગ્રેજી અને ગણિતના પાઠ મુજબ MCQ ટેસ્ટ અને એક વાક્યના પ્રશ્નોની સરળ પ્રેક્ટિસ કરો અને +5 Points 🪙 કમાઓ!</p>
+        <button class="start-btn" onclick="closeWelcome()">🚀 અભ્યાસ શરૂ કરો</button>
+    </div>
+
+    <!-- Top Header -->
+    <div class="top-bar">
+        <div class="top-left">
+            <button class="nav-btn" onclick="resetHome()">🏠 Home</button>
+            <button class="nav-btn" onclick="openHelp()">🎬 Help</button>
+        </div>
+        <div class="coin-pill">🪙 <span class="coin-count">10</span></div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="container">
+
+        <!-- Step 1: Standard Selection -->
+        <div class="section-card">
+            <div class="section-title">1️⃣ ધોરણ પસંદ કરો (Standard)</div>
+            <div class="std-grid" id="stdGrid">
+                <div class="std-btn active" data-std="5" onclick="selectStd(5, this)">ધોરણ 5</div>
+                <div class="std-btn" data-std="6" onclick="selectStd(6, this)">ધોરણ 6</div>
+                <div class="std-btn" data-std="7" onclick="selectStd(7, this)">ધોરણ 7</div>
+                <div class="std-btn" data-std="8" onclick="selectStd(8, this)">ધોરણ 8</div>
+                <div class="std-btn" data-std="9" onclick="selectStd(9, this)">ધોરણ 9</div>
+                <div class="std-btn" data-std="10" onclick="selectStd(10, this)">ધોરણ 10</div>
+            </div>
+        </div>
+
+        <!-- Step 2: Subject Selection -->
+        <div class="section-card">
+            <div class="section-title">2️⃣ વિષય પસંદ કરો (Subject)</div>
+            <div class="two-grid">
+                <div class="choice-card active" id="subEnglish" onclick="selectSubject('english')">
+                    <span class="icon">🔤</span>
+                    <span class="label">English</span>
+                    <span class="sub">અંગ્રેજી</span>
+                </div>
+                <div class="choice-card" id="subMaths" onclick="selectSubject('maths')">
+                    <span class="icon">📐</span>
+                    <span class="label">Maths</span>
+                    <span class="sub">ગણિત</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Exam Type Selection -->
+        <div class="section-card">
+            <div class="section-title">3️⃣ પ્રશ્નનો પ્રકાર પસંદ કરો</div>
+            <div class="two-grid">
+                <div class="choice-card active" id="modeMcq" onclick="selectMode('mcq')">
+                    <span class="icon">✅</span>
+                    <span class="label">MCQ Quiz</span>
+                    <span class="sub">4 વિકલ્પ + 💡 50-50</span>
+                </div>
+                <div class="choice-card" id="modeSingle" onclick="selectMode('single')">
+                    <span class="icon">🃏</span>
+                    <span class="label">Single Sentence</span>
+                    <span class="sub">એક વાક્યમાં જવાબ</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="proceed-btn" onclick="startExam()">📖 પાઠ પસંદ કરો અને આગળ વધો ➔</button>
+    </div>
+
+    <!-- Animated Help Demo Modal -->
+    <div id="helpModal">
+        <div class="help-box">
+            <h3 style="color:#1e3a8a; margin-bottom:6px;">🎬 VidyaSagar કેવી રીતે વાપરવી?</h3>
+            <p style="font-size:13px; color:#475569;">નીચે મુજબ 3 સરળ સ્ટેપ પસંદ કરો:</p>
+
+            <div class="demo-stage">
+                <div class="demo-step-row">
+                    <span class="demo-pill highlight">1. ધોરણ</span>
+                    <span class="demo-pill highlight">2. વિષય</span>
+                    <span class="demo-pill highlight">3. પ્રકાર</span>
+                </div>
+                <p style="font-size:12px; color:#334155; font-weight:600;">સાચા જવાબ પર મળશે +5 Points 🪙</p>
+                <div class="finger-pointer">👆</div>
+            </div>
+
+            <button class="close-help" onclick="closeHelp()">સમજાઈ ગયું ✅</button>
+        </div>
+    </div>
+
+    <script src="ads.js"></script>
+    <script>
+        let selectedStd = 5;
+        let selectedSubject = 'english';
+        let selectedMode = 'mcq';
+
+        if (sessionStorage.getItem('vidyasagar_welcomed') === 'yes') {
+            document.getElementById('welcomeScreen').style.display = 'none';
+        }
+
+        function closeWelcome() {
+            sessionStorage.setItem('vidyasagar_welcomed', 'yes');
+            document.getElementById('welcomeScreen').style.display = 'none';
+        }
+
+        function resetHome() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openHelp() {
+            document.getElementById('helpModal').style.display = 'flex';
+        }
+
+        function closeHelp() {
+            document.getElementById('helpModal').style.display = 'none';
+        }
+
+        function selectStd(std, el) {
+            selectedStd = std;
+            document.querySelectorAll('.std-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function selectSubject(sub) {
+            selectedSubject = sub;
+            document.getElementById('subEnglish').classList.toggle('active', sub === 'english');
+            document.getElementById('subMaths').classList.toggle('active', sub === 'maths');
+        }
+
+        function selectMode(mode) {
+            selectedMode = mode;
+            document.getElementById('modeMcq').classList.toggle('active', mode === 'mcq');
+            document.getElementById('modeSingle').classList.toggle('active', mode === 'single');
+        }
+
+        function startExam() {
+            const url = `exam.html?std=${selectedStd}&sub=${selectedSubject}&mode=${selectedMode}`;
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>
 

@@ -6,61 +6,62 @@
     <title>VidyaSagar - વિદ્યાસાગર</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 130px; min-height: 100vh; }
+        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 118px; min-height: 100vh; }
 
-        /* Onboarding Screen */
-        #onboardingScreen { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 9999; overflow-y: auto; }
-        .onboard-card { background: #ffffff; color: #1e293b; border-radius: 22px; padding: 22px 18px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
-        .app-logo-circle { width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
-        .onboard-card h1 { font-size: 22px; color: #1e3a8a; margin-bottom: 4px; }
-        .onboard-card p { font-size: 13px; color: #64748b; margin-bottom: 14px; }
-        .input-group { text-align: left; margin-bottom: 14px; }
-        .input-group label { display: block; font-size: 13px; font-weight: 800; color: #334155; margin-bottom: 6px; }
-        .name-input { width: 100%; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 14px; font-weight: 700; outline: none; }
-        .std-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .std-btn { background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 12px; padding: 11px 6px; font-weight: 800; font-size: 14px; color: #334155; cursor: pointer; }
+        #onboardingScreen { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+        .onboard-card { background: #ffffff; color: #1e293b; border-radius: 20px; padding: 20px 16px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
+        .app-logo-circle { width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+        .onboard-card h1 { font-size: 20px; color: #1e3a8a; margin-bottom: 3px; }
+        .onboard-card p { font-size: 12px; color: #64748b; margin-bottom: 12px; }
+        .input-group { text-align: left; margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 5px; }
+        .name-input { width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-weight: 700; outline: none; }
+        .std-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+        .std-btn { background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 10px; padding: 9px 4px; font-weight: 800; font-size: 13px; color: #334155; cursor: pointer; }
         .std-btn.active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
-        .start-btn { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: 800; border-radius: 14px; cursor: pointer; margin-top: 8px; }
+        .start-btn { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 12px; font-size: 15px; font-weight: 800; border-radius: 12px; cursor: pointer; margin-top: 6px; }
 
-        /* Top Brand Bar */
-        .top-bar { background: #1e3a8a; color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-        .brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.3px; }
-        .logout-btn { background: #ef4444; color: #fff; border: none; padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .top-bar { background: #1e3a8a; color: #fff; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .brand-title { font-size: 15px; font-weight: 900; }
+        .logout-btn { background: #ef4444; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-        /* Bottom Navigation Bar (Back, Home, Help, Wallet) */
-         .bottom-nav { position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 500px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px 16px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 8px; z-index: 900; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); }
-        .b-nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #334155; cursor: pointer; padding: 4px 0; }
-        .b-nav-item span.ico { font-size: 18px; margin-bottom: 2px; }
+        .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px 6px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
+        .b-nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #334155; cursor: pointer; padding: 2px 0; }
+        .b-nav-item span.ico { font-size: 16px; margin-bottom: 1px; }
         .b-nav-item.wallet-btn { color: #b45309; }
 
-        .container { max-width: 500px; margin: 0 auto; padding: 14px; }
-        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-        .student-hero h2 { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
-        .student-hero p { font-size: 12px; color: #dbeafe; font-weight: 600; }
-        .locked-std-badge { background: #f59e0b; color: #0f172a; padding: 8px 13px; border-radius: 14px; font-weight: 900; font-size: 14px; }
-        .section-card { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
-        .section-title { font-size: 14px; font-weight: 800; color: #1e3a8a; margin-bottom: 10px; }
-        .two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .choice-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 13px 8px; text-align: center; cursor: pointer; }
-        .choice-card .icon { font-size: 26px; display: block; margin-bottom: 4px; }
-        .choice-card .label { font-size: 14px; font-weight: 800; color: #1e293b; display: block; }
-        .choice-card .sub { font-size: 11px; color: #64748b; margin-top: 2px; display: block; }
+        .container { max-width: 480px; margin: 0 auto; padding: 10px 12px; }
+        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 14px; padding: 11px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .student-hero h2 { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+        .student-hero p { font-size: 11px; color: #dbeafe; }
+        .locked-std-badge { background: #f59e0b; color: #0f172a; padding: 6px 10px; border-radius: 10px; font-weight: 900; font-size: 13px; }
+
+        .section-card { background: #fff; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); }
+        .section-title { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 7px; }
+        .two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .choice-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer; }
+        .choice-card .icon { font-size: 20px; display: block; margin-bottom: 2px; }
+        .choice-card .label { font-size: 13px; font-weight: 800; color: #1e293b; display: block; }
+        .choice-card .sub { font-size: 10px; color: #64748b; display: block; }
         .choice-card.active { background: #ecfdf5; border-color: #10b981; }
-        .paper-card { margin-top: 10px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 13px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+
+        .paper-card { margin-top: 8px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 12px; padding: 9px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
         .paper-card.active { background: #fef3c7; border-color: #f59e0b; }
-        .paper-card .icon { font-size: 28px; }
-        .paper-card .label { font-size: 14px; font-weight: 800; color: #92400e; display: block; }
-        .paper-card .sub { font-size: 11px; color: #b45309; display: block; }
-        .proceed-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 15px; border-radius: 15px; font-size: 16px; font-weight: 800; cursor: pointer; }
+        .paper-card .icon { font-size: 22px; }
+        .paper-card .label { font-size: 13px; font-weight: 800; color: #92400e; display: block; }
+        .paper-card .sub { font-size: 10px; color: #b45309; display: block; }
+
+        .proceed-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 12px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
 
         .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000; overflow-y: auto; }
-        .modal-box { background: #fff; border-radius: 20px; width: 100%; max-width: 370px; padding: 18px; text-align: center; }
-        .wallet-balance-box { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 14px; padding: 12px; margin: 10px 0; }
-        .wallet-balance-box .pts { font-size: 22px; font-weight: 900; color: #92400e; }
-        .wallet-balance-box .rs { font-size: 15px; font-weight: 800; color: #15803d; margin-top: 2px; }
-        .qr-upload-box { border: 2px dashed #3b82f6; background: #eff6ff; border-radius: 12px; padding: 12px; margin: 8px 0; cursor: pointer; font-size: 13px; font-weight: 700; color: #1d4ed8; }
-        #qrPreview { max-width: 120px; max-height: 120px; border-radius: 10px; margin: 8px auto 0; display: none; }
-        .close-btn { background: #64748b; color: #fff; border: none; padding: 10px; border-radius: 11px; font-weight: 700; cursor: pointer; margin-top: 8px; width: 100%; }
+        .modal-box { background: #fff; border-radius: 18px; width: 100%; max-width: 360px; padding: 16px; text-align: center; }
+        .wallet-balance-box { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 12px; padding: 10px; margin: 8px 0; }
+        .wallet-balance-box .pts { font-size: 20px; font-weight: 900; color: #92400e; }
+        .wallet-balance-box .rs { font-size: 14px; font-weight: 800; color: #15803d; margin-top: 2px; }
+        .ad-bonus-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 9px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
+        .qr-upload-box { border: 2px dashed #3b82f6; background: #eff6ff; border-radius: 10px; padding: 10px; margin: 6px 0; cursor: pointer; font-size: 12px; font-weight: 700; color: #1d4ed8; }
+        #qrPreview { max-width: 110px; max-height: 110px; border-radius: 8px; margin: 6px auto 0; display: none; }
+        .close-btn { background: #64748b; color: #fff; border: none; padding: 9px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 6px; width: 100%; font-size: 13px; }
     </style>
 </head>
 <body>
@@ -152,7 +153,7 @@
                 <span class="icon">📄</span>
                 <div>
                     <span class="label">Paper Solution (બોર્ડ પેપર સ્ટાઇલ)</span>
-                    <span class="sub">ખાલી જગ્યા, જોડકાં, ખરા-ખોટા અને મોટા પ્રશ્નોનું સોલ્યુશન</span>
+                    <span class="sub">ખાલી જગ્યા, જોડકાં, ખરા-ખોટા અને પ્રશ્નોનું સોલ્યુશન</span>
                 </div>
             </div>
         </div>
@@ -160,49 +161,39 @@
         <button class="proceed-btn" onclick="startExam()">📖 પાઠ / પેપર લિસ્ટ ખોલો ➔</button>
     </div>
 
-    <!-- Bottom Navigation Bar -->
     <div class="bottom-nav">
-        <button class="b-nav-item" onclick="exitOrBackHome()">
-            <span class="ico">🔙</span><span>Back</span>
-        </button>
-        <button class="b-nav-item" onclick="SoundFX.tap(); window.scrollTo({top:0,behavior:'smooth'})">
-            <span class="ico">🏠</span><span>Home</span>
-        </button>
-        <button class="b-nav-item" onclick="openModal('helpModal')">
-            <span class="ico">🎬</span><span>Help</span>
-        </button>
-        <button class="b-nav-item wallet-btn" onclick="openModal('walletModal')">
-            <span class="ico">👛</span><span><span class="coin-count">10</span> 🪙</span>
-        </button>
+        <button class="b-nav-item" onclick="exitOrBackHome()"><span class="ico">🔙</span><span>Back</span></button>
+        <button class="b-nav-item" onclick="SoundFX.tap(); window.scrollTo({top:0,behavior:'smooth'})"><span class="ico">🏠</span><span>Home</span></button>
+        <button class="b-nav-item" onclick="openModal('helpModal')"><span class="ico">🎬</span><span>Help</span></button>
+        <button class="b-nav-item wallet-btn" onclick="openModal('walletModal')"><span class="ico">👛</span><span><span class="coin-count">10</span> 🪙</span></button>
     </div>
 
-    <!-- Wallet Modal -->
     <div id="walletModal" class="modal-overlay">
         <div class="modal-box">
-            <h3 style="color:#1e3a8a;">👛 VidyaSagar રિવોર્ડ વોલેટ</h3>
+            <h3 style="color:#1e3a8a; font-size:16px;">👛 VidyaSagar રિવોર્ડ વોલેટ</h3>
             <div class="wallet-balance-box">
                 <div class="pts"><span class="coin-count">10</span> Points 🪙</div>
                 <div class="rs">કિંમત: ₹ <span class="rupee-count">0.02</span></div>
             </div>
-            <p style="font-size:11px; color:#475569; margin-bottom:8px;"><b>1000 Points = ₹2</b> • ઓછામાં ઓછા <b>5000 Points (₹10)</b> થયે નામ અને QR Code અપલોડ કરો.</p>
-            <input type="text" id="redeemStudentName" class="name-input" placeholder="વિદ્યાર્થીનું પૂરું નામ" style="margin-bottom:8px; font-size:13px;">
+            <button class="ad-bonus-btn" onclick="watchAdForBonus()">🎬 Ad જુઓ અને +5 Points 🪙 મેળવો</button>
+            <p style="font-size:11px; color:#475569; margin-bottom:6px;"><b>1000 Points = ₹2</b> • <b>5000 Points (₹10)</b> થયે નામ અને QR Code અપલોડ કરો.</p>
+            <input type="text" id="redeemStudentName" class="name-input" placeholder="વિદ્યાર્થીનું પૂરું નામ" style="margin-bottom:6px; font-size:13px;">
             <div class="qr-upload-box" onclick="document.getElementById('qrFileInput').click()">
                 📷 પેમેન્ટ QR Code ફોટો અપલોડ કરો
                 <input type="file" id="qrFileInput" accept="image/*" style="display:none;" onchange="previewQr(event)">
                 <img id="qrPreview" alt="QR Preview">
             </div>
-            <button class="start-btn" id="redeemSubmitBtn" style="padding:11px; font-size:14px;" onclick="requestWithdraw()">💸 રિડીમ રિક્વેસ્ટ મોકલો</button>
+            <button class="start-btn" id="redeemSubmitBtn" style="padding:10px; font-size:14px;" onclick="requestWithdraw()">💸 રિડીમ રિક્વેસ્ટ મોકલો</button>
             <button class="close-btn" onclick="closeModal('walletModal')">બંધ કરો</button>
         </div>
     </div>
 
-    <!-- Help Modal -->
     <div id="helpModal" class="modal-overlay">
         <div class="modal-box">
-            <h3 style="color:#1e3a8a; margin-bottom:8px;">🎬 VidyaSagar કેવી રીતે વાપરવી?</h3>
-            <p style="font-size:13px; color:#334155; line-height:1.6;">
+            <h3 style="color:#1e3a8a; margin-bottom:8px; font-size:16px;">🎬 VidyaSagar કેવી રીતે વાપરવી?</h3>
+            <p style="font-size:12px; color:#334155; line-height:1.6;">
                 1️⃣ સત્ર (1/2), વિષય અને પ્રકાર પસંદ કરો.<br>
-                2️⃣ દરેક સાચા જવાબ પર <b>+5 Points 🪙</b> મેળવો.<br>
+                2️⃣ આખા પાઠના <b>100% સાચા જવાબ</b> આપવા પર <b>+5 Points 🪙</b> મળશે (એક પણ ખોટો જવાબ પડશે તો પોઈન્ટ્સ નહીં મળે).<br>
                 3️⃣ અટવાઈ જાઓ તો <b>💡 50-50 Hint</b> વાપરો!
             </p>
             <button class="close-btn" style="background:#1e3a8a;" onclick="closeModal('helpModal')">સમજાઈ ગયું ✅</button>
@@ -245,33 +236,24 @@
             document.getElementById('redeemStudentName').value = name;
         }
 
-        function selectSemester(sem) {
-            SoundFX.tap();
-            selectedSem = sem;
-            document.getElementById('sem1Btn').classList.toggle('active', sem === 1);
-            document.getElementById('sem2Btn').classList.toggle('active', sem === 2);
-        }
-
-        function selectSubject(sub) {
-            SoundFX.tap();
-            selectedSubject = sub;
-            document.getElementById('subEnglish').classList.toggle('active', sub === 'english');
-            document.getElementById('subMaths').classList.toggle('active', sub === 'maths');
-        }
-
-        function selectMode(mode) {
-            SoundFX.tap();
-            selectedMode = mode;
-            document.getElementById('modeMcq').classList.toggle('active', mode === 'mcq');
-            document.getElementById('modeSingle').classList.toggle('active', mode === 'single');
-            document.getElementById('modePaper').classList.toggle('active', mode === 'paper');
-        }
+        function selectSemester(sem) { SoundFX.tap(); selectedSem = sem; document.getElementById('sem1Btn').classList.toggle('active', sem === 1); document.getElementById('sem2Btn').classList.toggle('active', sem === 2); }
+        function selectSubject(sub) { SoundFX.tap(); selectedSubject = sub; document.getElementById('subEnglish').classList.toggle('active', sub === 'english'); document.getElementById('subMaths').classList.toggle('active', sub === 'maths'); }
+        function selectMode(mode) { SoundFX.tap(); selectedMode = mode; document.getElementById('modeMcq').classList.toggle('active', mode === 'mcq'); document.getElementById('modeSingle').classList.toggle('active', mode === 'single'); document.getElementById('modePaper').classList.toggle('active', mode === 'paper'); }
 
         function startExam() {
             SoundFX.tap();
             const profile = getStudentProfile();
             const stdToLoad = profile ? profile.std : 5;
             window.location.href = `exam.html?std=${stdToLoad}&sem=${selectedSem}&sub=${selectedSubject}&mode=${selectedMode}`;
+        }
+
+        function watchAdForBonus() {
+            SoundFX.tap();
+            showRewardedHintAd(() => {
+                addCoins(5);
+                SoundFX.coin();
+                alert('🎉 અભિનંદન! તમને +5 Points 🪙 બોનસ મળ્યા છે!');
+            });
         }
 
         function exitOrBackHome() {
@@ -288,11 +270,7 @@
             const file = event.target.files[0];
             if (file) {
                 const reader = new FileReader();
-                reader.onload = e => {
-                    const img = document.getElementById('qrPreview');
-                    img.src = e.target.result;
-                    img.style.display = 'block';
-                };
+                reader.onload = e => { const img = document.getElementById('qrPreview'); img.src = e.target.result; img.style.display = 'block'; };
                 reader.readAsDataURL(file);
             }
         }
@@ -325,13 +303,8 @@
                 deductCoins(5000);
                 alert('✅ તમારી ₹10 ની રિડીમ રિક્વેસ્ટ અને QR Code Email દ્વારા મોકલાઈ ગયા છે!');
                 closeModal('walletModal');
-            } catch (err) {
-                SoundFX.wrong();
-                alert('ઇન્ટરનેટ કનેક્શન તપાસો.');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = '💸 રિડીમ રિક્વેસ્ટ મોકલો';
-            }
+            } catch (err) { SoundFX.wrong(); alert('ઇન્ટરનેટ કનેક્શન તપાસો.'); }
+            finally { btn.disabled = false; btn.textContent = '💸 રિડીમ રિક્વેસ્ટ મોકલો'; }
         }
     </script>
 </body>

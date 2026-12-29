@@ -20,27 +20,69 @@
         .std-btn { background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 10px; padding: 8px 4px; font-weight: 800; font-size: 13px; color: #334155; cursor: pointer; }
         .std-btn.active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
         .start-btn { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 11px; font-size: 15px; font-weight: 800; border-radius: 12px; cursor: pointer; margin-top: 5px; }
-        .top-bar { background: #1e3a8a; color: #fff; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-        .brand-wrap { display: flex; flex-direction: column; text-align: left; }
-        .brand-title { font-size: 15px; font-weight: 900; line-height: 1.2; }
-        .brand-author { font-size: 10px; font-weight: 700; color: #fde68a; margin-top: 1px; letter-spacing: 0.3px; }
-        .logout-btn { background: #ef4444; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-        .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr 1.6fr; padding: 4px 6px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
+        .top-bar {
+            background: linear-gradient(90deg, #1e1b4b 0%, #312e81 45%, #6d28d9 100%);
+            color: #fff;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #f59e0b;
+            box-shadow: 0 3px 12px rgba(49, 46, 129, 0.35);
+        }
+        .brand-wrap { display: flex; flex-direction: column; text-align: left; }
+        .brand-title { font-size: 15px; font-weight: 900; line-height: 1.2; background: linear-gradient(90deg, #ffffff, #fde68a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .brand-author { font-size: 10px; font-weight: 800; color: #fbcfe8; margin-top: 1px; letter-spacing: 0.4px; }
+        .logout-btn { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; border: 1px solid #fca5a5; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+
+        .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: 1fr 1fr 1fr 1.65fr; padding: 4px 6px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
         .b-nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #334155; cursor: pointer; padding: 2px 0; }
         .b-nav-item span.ico { font-size: 15px; margin-bottom: 1px; }
-        .b-nav-item.reward-ad-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-radius: 10px; padding: 3px 4px; font-size: 9.5px; line-height: 1.15; text-align: center; }
+        .b-nav-item.reward-ad-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-radius: 10px; padding: 3px 4px; font-size: 9.5px; line-height: 1.15; text-align: center; box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3); }
 
         .container { max-width: 480px; margin: 0 auto; padding: 8px 12px; }
-        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+        .student-hero {
+            background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 50%, #7e22ce 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 9px 10px;
+            margin-bottom: 8px;
+            display: grid;
+            grid-template-columns: 0.85fr auto 0.85fr;
+            align-items: center;
+            gap: 4px;
+            border: 1.5px solid #93c5fd;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+        }
         .hero-left { text-align: left; overflow: hidden; }
-        .hero-left h2 { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hero-left h2 { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .hero-left p { font-size: 9px; color: #dbeafe; margin-top: 2px; }
-        .hero-center { text-align: center; }
-        .hero-brand-big { font-size: 17px; font-weight: 900; color: #ffffff; letter-spacing: 0.3px; line-height: 1.15; }
-        .hero-std-sub { display: inline-block; background: rgba(255,255,255,0.2); color: #fde68a; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-top: 2px; }
+
+        .hero-center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .hero-title-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .hero-brand-big { font-size: 16.5px; font-weight: 900; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.25); letter-spacing: 0.3px; }
+        .hero-std-sub { display: inline-block; background: rgba(255,255,255,0.22); color: #fde68a; font-size: 10.5px; font-weight: 800; padding: 2px 9px; border-radius: 6px; margin-top: 3px; border: 1px solid rgba(253, 230, 138, 0.4); }
+
+        @keyframes pageFlipAnim {
+            0%, 100% { transform: scaleX(1) skewY(0deg); }
+            50% { transform: scaleX(0.35) skewY(-8deg); }
+        }
+        .flip-leaf { transform-origin: left center; animation: pageFlipAnim 1.4s ease-in-out infinite; }
+
+        @keyframes saraswatiFloat {
+            0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 3px rgba(253, 224, 71, 0.7)); }
+            50% { transform: translateY(-2.5px) scale(1.06); filter: drop-shadow(0 0 7px rgba(253, 224, 71, 1)); }
+        }
+        .saraswati-anim { animation: saraswatiFloat 2.2s ease-in-out infinite; }
+
         .hero-right { display: flex; justify-content: flex-end; }
-        .top-wallet-btn { background: #f59e0b; color: #0f172a; border: none; padding: 6px 9px; border-radius: 9px; font-weight: 900; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.15; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        .top-wallet-btn { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; border: 1.5px solid #fef08a; padding: 5px 8px; border-radius: 10px; font-weight: 900; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.2; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+        .coin-row { display: inline-flex; align-items: center; gap: 3px; font-weight: 900; color: #78350f; }
+
         .section-card { background: #fff; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
         .section-title { font-size: 12px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; }
         .smart-select { width: 100%; padding: 8px 10px; border: 2px solid #3b82f6; border-radius: 10px; font-size: 13px; font-weight: 800; color: #1e3a8a; background: #eff6ff; outline: none; cursor: pointer; }
@@ -76,6 +118,7 @@
         .close-btn { background: #64748b; color: #fff; border: none; padding: 9px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 6px; width: 100%; font-size: 13px; }
     </style>
 </head>
+
 <body>
     <div id="onboardingScreen" style="display:none;">
         <div class="onboard-card">
@@ -104,24 +147,56 @@
     <div class="top-bar">
         <div class="brand-wrap">
             <div class="brand-title">🎓 VidyaSagar (વિદ્યાસાગર)</div>
-            <div class="brand-author">By : Vipul Chauhan</div>
+            <div class="brand-author">✨ By : Vipul Chauhan</div>
         </div>
         <button class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
     </div>
+
     <div class="container">
         <div class="student-hero">
             <div class="hero-left">
                 <h2 id="welcomeStudentName">નમસ્તે! 👋</h2>
                 <p>સ્માર્ટ અભ્યાસ</p>
             </div>
+
             <div class="hero-center">
-                <div class="hero-brand-big">Vidhyasagar</div>
+                <div class="hero-title-row">
+                    <!-- Left: Animated Flipping Book SVG -->
+                    <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                        <rect x="2" y="5" width="11" height="18" rx="2" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5"/>
+                        <rect x="15" y="5" width="11" height="18" rx="2" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+                        <path class="flip-leaf" d="M14 5 L24 6.5 L24 22.5 L14 23 Z" fill="#fde047" stroke="#d97706" stroke-width="1.2"/>
+                        <line x1="14" y1="4" x2="14" y2="24" stroke="#b45309" stroke-width="1.8"/>
+                    </svg>
+
+                    <div class="hero-brand-big">Vidhyasagar</div>
+
+                    <!-- Right: Animated Maa Saraswati (Goddess of Knowledge) SVG -->
+                    <svg class="saraswati-anim" width="26" height="26" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" fill="rgba(253,224,71,0.22)" stroke="#fde047" stroke-width="1.3"/>
+                        <!-- Halo & Mukut -->
+                        <circle cx="16" cy="10.5" r="4.2" fill="#fed7aa"/>
+                        <path d="M13 7 L16 3 L19 7 Z" fill="#fbbf24"/>
+                        <!-- Saree & Body -->
+                        <path d="M9.5 24 C10.5 16.5, 21.5 16.5, 22.5 24 Z" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2"/>
+                        <!-- Veena -->
+                        <line x1="10" y1="22" x2="22" y2="12" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="10" cy="22" r="2.3" fill="#f59e0b"/>
+                        <circle cx="22" cy="12" r="1.8" fill="#f59e0b"/>
+                        <!-- Lotus Base -->
+                        <path d="M8 25.5 Q16 29 24 25.5 Q16 23.5 8 25.5 Z" fill="#f472b6"/>
+                    </svg>
+                </div>
                 <div class="hero-std-sub" id="lockedStdBadge">ધોરણ 6</div>
             </div>
+
             <div class="hero-right">
                 <button class="top-wallet-btn" onclick="openModal('walletModal')">
                     <span>👛 Wallet</span>
-                    <span><span class="coin-count">10</span> 🪙</span>
+                    <span class="coin-row">
+                        <span class="coin-count">10</span>
+                        <svg width="13" height="13" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#fef08a" stroke="#b45309" stroke-width="2"/><text x="10" y="14" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">₹</text></svg>
+                    </span>
                 </button>
             </div>
         </div>
@@ -147,6 +222,7 @@
                 </label>
             </div>
         </div>
+
         <div class="section-card">
             <div class="section-title">3️⃣ અભ્યાસ અને પરીક્ષાનો પ્રકાર</div>
             <div class="two-grid">
@@ -179,13 +255,14 @@
 
         <button class="proceed-btn" onclick="startExam()">📖 પાઠ / પેપર લિસ્ટ ખોલો ➔</button>
     </div>
+
     <div class="bottom-nav">
         <button class="b-nav-item" onclick="exitOrBackHome()"><span class="ico">🔙</span><span>Back</span></button>
         <button class="b-nav-item" onclick="SoundFX.tap(); window.scrollTo({top:0,behavior:'smooth'})"><span class="ico">🏠</span><span>Home</span></button>
         <button class="b-nav-item" onclick="openModal('helpModal')"><span class="ico">❓</span><span>Help</span></button>
         <button class="b-nav-item reward-ad-btn" onclick="watchAdForBonus()">
             <span>🎬 Ad જુઓ અને</span>
-            <span>Reward મેળવો (+5 🪙)</span>
+            <span>Reward મેળવો (+5 Pts)</span>
         </button>
     </div>
 
@@ -193,10 +270,10 @@
         <div class="modal-box">
             <h3 style="color:#1e3a8a; font-size:16px;">👛 VidyaSagar રિવોર્ડ વોલેટ</h3>
             <div class="wallet-balance-box">
-                <div class="pts"><span class="coin-count">10</span> Points 🪙</div>
+                <div class="pts"><span class="coin-count">10</span> Points</div>
                 <div class="rs">કિંમત: ₹ <span class="rupee-count">0.02</span></div>
             </div>
-            <button class="ad-bonus-btn" onclick="watchAdForBonus()">🎬 Ad જુઓ અને +5 Points 🪙 મેળવો</button>
+            <button class="ad-bonus-btn" onclick="watchAdForBonus()">🎬 Ad જુઓ અને +5 Points મેળવો</button>
             <p style="font-size:11px; color:#475569; margin-bottom:6px;"><b>1000 Points = ₹2</b> • <b>5000 Points (₹10)</b> થયે નામ અને QR Code અપલોડ કરો.</p>
             <input type="text" id="redeemStudentName" class="name-input" placeholder="વિદ્યાર્થીનું પૂરું નામ" style="margin-bottom:6px; font-size:13px;">
             <div class="qr-upload-box" onclick="document.getElementById('qrFileInput').click()">
@@ -214,12 +291,13 @@
             <h3 style="color:#1e3a8a; margin-bottom:8px; font-size:16px;">🎬 VidyaSagar કેવી રીતે વાપરવી?</h3>
             <p style="font-size:12px; color:#334155; line-height:1.6;">
                 1️⃣ સત્ર (1/2) એકવાર પસંદ કરશો એટલે તે ડિફોલ્ટ સેવ રહેશે.<br>
-                2️⃣ આખા પાઠના <b>100% સાચા જવાબ</b> આપવા પર <b>+5 Points 🪙</b> મળશે.<br>
-                3️⃣ નીચે <b>🎬 Ad જુઓ અને Reward મેળવો</b> પર ક્લિક કરીને પણ <b>+5 Points 🪙</b> મેળવી શકાય છે.
+                2️⃣ આખા પાઠના <b>100% સાચા જવાબ</b> આપવા પર <b>+5 Points</b> મળશે.<br>
+                3️⃣ નીચે <b>🎬 Ad જુઓ અને Reward મેળવો</b> પર ક્લિક કરીને પણ <b>+5 Points</b> મેળવી શકાય છે.
             </p>
             <button class="close-btn" style="background:#1e3a8a;" onclick="closeModal('helpModal')">સમજાઈ ગયું ✅</button>
         </div>
     </div>
+
     <script src="ads.js"></script>
     <script>
         var ADMIN_EMAIL = "YOUR_EMAIL@gmail.com";
@@ -295,7 +373,7 @@
             showRewardedHintAd(function() {
                 addCoins(5);
                 SoundFX.coin();
-                alert('🎉 અભિનંદન! તમને +5 Points 🪙 રિવોર્ડ મળ્યા છે!');
+                alert('🎉 અભિનંદન! તમને +5 Points રિવોર્ડ મળ્યા છે!');
             });
         }
 
@@ -335,3 +413,4 @@
     </script>
 </body>
 </html>
+

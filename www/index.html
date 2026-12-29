@@ -6,52 +6,52 @@
     <title>VidyaSagar - વિદ્યાસાગર</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 118px; min-height: 100vh; }
+        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 112px; min-height: 100vh; }
 
         #onboardingScreen { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
-        .onboard-card { background: #ffffff; color: #1e293b; border-radius: 20px; padding: 20px 16px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
-        .app-logo-circle { width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
-        .onboard-card h1 { font-size: 20px; color: #1e3a8a; margin-bottom: 3px; }
+        .onboard-card { background: #ffffff; color: #1e293b; border-radius: 20px; padding: 18px 15px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.35); }
+        .app-logo-circle { width: 54px; height: 54px; border-radius: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-size: 26px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+        .onboard-card h1 { font-size: 19px; color: #1e3a8a; margin-bottom: 3px; }
         .onboard-card p { font-size: 12px; color: #64748b; margin-bottom: 12px; }
-        .input-group { text-align: left; margin-bottom: 12px; }
-        .input-group label { display: block; font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 5px; }
-        .name-input { width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-weight: 700; outline: none; }
+        .input-group { text-align: left; margin-bottom: 11px; }
+        .input-group label { display: block; font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 4px; }
+        .name-input { width: 100%; padding: 9px 12px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-weight: 700; outline: none; }
         .std-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-        .std-btn { background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 10px; padding: 9px 4px; font-weight: 800; font-size: 13px; color: #334155; cursor: pointer; }
+        .std-btn { background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 10px; padding: 8px 4px; font-weight: 800; font-size: 13px; color: #334155; cursor: pointer; }
         .std-btn.active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
-        .start-btn { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 12px; font-size: 15px; font-weight: 800; border-radius: 12px; cursor: pointer; margin-top: 6px; }
-
-        .top-bar { background: #1e3a8a; color: #fff; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+        .start-btn { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 11px; font-size: 15px; font-weight: 800; border-radius: 12px; cursor: pointer; margin-top: 5px; }
+        .top-bar { background: #1e3a8a; color: #fff; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
         .brand-title { font-size: 15px; font-weight: 900; }
         .logout-btn { background: #ef4444; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-        .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px 6px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
+        .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 6px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
         .b-nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #334155; cursor: pointer; padding: 2px 0; }
-        .b-nav-item span.ico { font-size: 16px; margin-bottom: 1px; }
+        .b-nav-item span.ico { font-size: 15px; margin-bottom: 1px; }
         .b-nav-item.wallet-btn { color: #b45309; }
 
-        .container { max-width: 480px; margin: 0 auto; padding: 10px 12px; }
-        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 14px; padding: 11px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .student-hero h2 { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
-        .student-hero p { font-size: 11px; color: #dbeafe; }
-        .locked-std-badge { background: #f59e0b; color: #0f172a; padding: 6px 10px; border-radius: 10px; font-weight: 900; font-size: 13px; }
+        .container { max-width: 480px; margin: 0 auto; padding: 8px 12px; }
+        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 12px; padding: 9px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .student-hero h2 { font-size: 14px; font-weight: 800; margin-bottom: 1px; }
+        .student-hero p { font-size: 10px; color: #dbeafe; }
+        .locked-std-badge { background: #f59e0b; color: #0f172a; padding: 5px 9px; border-radius: 9px; font-weight: 900; font-size: 12px; }
 
-        .section-card { background: #fff; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05); }
-        .section-title { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 7px; }
-        .two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .choice-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer; }
-        .choice-card .icon { font-size: 20px; display: block; margin-bottom: 2px; }
-        .choice-card .label { font-size: 13px; font-weight: 800; color: #1e293b; display: block; }
-        .choice-card .sub { font-size: 10px; color: #64748b; display: block; }
+        .section-card { background: #fff; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+        .section-title { font-size: 12px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; }
+        .smart-select { width: 100%; padding: 8px 10px; border: 2px solid #3b82f6; border-radius: 10px; font-size: 13px; font-weight: 800; color: #1e3a8a; background: #eff6ff; outline: none; cursor: pointer; }
+        .two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+        .choice-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; padding: 6px 5px; text-align: center; cursor: pointer; }
+        .choice-card .icon { font-size: 18px; display: block; margin-bottom: 1px; }
+        .choice-card .label { font-size: 12px; font-weight: 800; color: #1e293b; display: block; }
+        .choice-card .sub { font-size: 9px; color: #64748b; display: block; }
         .choice-card.active { background: #ecfdf5; border-color: #10b981; }
 
-        .paper-card { margin-top: 8px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 12px; padding: 9px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .paper-card { margin-top: 6px; background: #fffbeb; border: 2px solid #fde68a; border-radius: 10px; padding: 7px 9px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
         .paper-card.active { background: #fef3c7; border-color: #f59e0b; }
-        .paper-card .icon { font-size: 22px; }
-        .paper-card .label { font-size: 13px; font-weight: 800; color: #92400e; display: block; }
-        .paper-card .sub { font-size: 10px; color: #b45309; display: block; }
+        .paper-card .icon { font-size: 19px; }
+        .paper-card .label { font-size: 12px; font-weight: 800; color: #92400e; display: block; }
+        .paper-card .sub { font-size: 9px; color: #b45309; display: block; }
 
-        .proceed-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 12px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
+        .proceed-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 10px; border-radius: 11px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25); }
 
         .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.82); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000; overflow-y: auto; }
         .modal-box { background: #fff; border-radius: 18px; width: 100%; max-width: 360px; padding: 16px; text-align: center; }
@@ -93,30 +93,21 @@
         <div class="brand-title">🎓 VidyaSagar (વિદ્યાસાગર)</div>
         <button class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
     </div>
-
     <div class="container">
         <div class="student-hero">
             <div>
                 <h2 id="welcomeStudentName">નમસ્તે, વિદ્યાર્થી! 👋</h2>
                 <p>સત્ર, વિષય અને પરીક્ષા પ્રકાર પસંદ કરો</p>
             </div>
-            <div class="locked-std-badge" id="lockedStdBadge">ધોરણ 5</div>
+            <div class="locked-std-badge" id="lockedStdBadge">ધોરણ 6</div>
         </div>
 
         <div class="section-card">
-            <div class="section-title">1️⃣ સત્ર પસંદ કરો (Select Semester)</div>
-            <div class="two-grid">
-                <div class="choice-card active" id="sem1Btn" onclick="selectSemester(1)">
-                    <span class="icon">📘</span>
-                    <span class="label">સત્ર 1 (Sem 1)</span>
-                    <span class="sub">પ્રથમ સત્ર અભ્યાસક્રમ</span>
-                </div>
-                <div class="choice-card" id="sem2Btn" onclick="selectSemester(2)">
-                    <span class="icon">📙</span>
-                    <span class="label">સત્ર 2 (Sem 2)</span>
-                    <span class="sub">દ્વિતીય સત્ર અભ્યાસક્રમ</span>
-                </div>
-            </div>
+            <div class="section-title">1️⃣ સત્ર પસંદ કરો (Default Semester)</div>
+            <select id="semDropdown" class="smart-select" onchange="changeSemester(this.value)">
+                <option value="1">📘 સત્ર 1 (Semester 1 - પ્રથમ સત્ર)</option>
+                <option value="2">📙 સત્ર 2 (Semester 2 - દ્વિતીય સત્ર)</option>
+            </select>
         </div>
 
         <div class="section-card">
@@ -134,7 +125,6 @@
                 </div>
             </div>
         </div>
-
         <div class="section-card">
             <div class="section-title">3️⃣ અભ્યાસ અને પરીક્ષાનો પ્રકાર</div>
             <div class="two-grid">
@@ -156,11 +146,17 @@
                     <span class="sub">ખાલી જગ્યા, જોડકાં, ખરા-ખોટા અને પ્રશ્નોનું સોલ્યુશન</span>
                 </div>
             </div>
+            <div id="paperTypeBox" style="display:none; margin-top:7px;">
+                <select id="paperTypeDropdown" class="smart-select" style="border-color:#f59e0b; background:#fffbeb; color:#92400e;" onchange="changePaperType(this.value)">
+                    <option value="all">📋 બધા પાઠનું પેપર સોલ્યુશન (All Units)</option>
+                    <option value="imp">⭐ Final Exam IMP & Long Questions</option>
+                    <option value="supp">📖 Supplementary Reading Solution</option>
+                </select>
+            </div>
         </div>
 
         <button class="proceed-btn" onclick="startExam()">📖 પાઠ / પેપર લિસ્ટ ખોલો ➔</button>
     </div>
-
     <div class="bottom-nav">
         <button class="b-nav-item" onclick="exitOrBackHome()"><span class="ico">🔙</span><span>Back</span></button>
         <button class="b-nav-item" onclick="SoundFX.tap(); window.scrollTo({top:0,behavior:'smooth'})"><span class="ico">🏠</span><span>Home</span></button>
@@ -192,64 +188,90 @@
         <div class="modal-box">
             <h3 style="color:#1e3a8a; margin-bottom:8px; font-size:16px;">🎬 VidyaSagar કેવી રીતે વાપરવી?</h3>
             <p style="font-size:12px; color:#334155; line-height:1.6;">
-                1️⃣ સત્ર (1/2), વિષય અને પ્રકાર પસંદ કરો.<br>
-                2️⃣ આખા પાઠના <b>100% સાચા જવાબ</b> આપવા પર <b>+5 Points 🪙</b> મળશે (એક પણ ખોટો જવાબ પડશે તો પોઈન્ટ્સ નહીં મળે).<br>
-                3️⃣ અટવાઈ જાઓ તો <b>💡 50-50 Hint</b> વાપરો!
+                1️⃣ સત્ર (1/2) એકવાર પસંદ કરશો એટલે તે ડિફોલ્ટ સેવ રહેશે.<br>
+                2️⃣ આખા પાઠના <b>100% સાચા જવાબ</b> આપવા પર <b>+5 Points 🪙</b> મળશે.<br>
+                3️⃣ અંગ્રેજી પ્રશ્નનો ગુજરાતી અર્થ સમજવા <b>🌐 ગુજરાતી અર્થ (Ad)</b> વાપરો.
             </p>
             <button class="close-btn" style="background:#1e3a8a;" onclick="closeModal('helpModal')">સમજાઈ ગયું ✅</button>
         </div>
     </div>
     <script src="ads.js"></script>
     <script>
-        const ADMIN_EMAIL = "YOUR_EMAIL@gmail.com";
-        let onboardStd = 5;
-        let selectedSem = 1;
-        let selectedSubject = 'english';
-        let selectedMode = 'mcq';
+        var ADMIN_EMAIL = "YOUR_EMAIL@gmail.com";
+        var onboardStd = 6;
+        var selectedSem = parseInt(localStorage.getItem('vidyasagar_default_sem') || '1', 10);
+        var selectedSubject = localStorage.getItem('vidyasagar_default_sub') || 'english';
+        var selectedMode = 'mcq';
+        var selectedPaperType = 'all';
 
-        window.addEventListener('DOMContentLoaded', () => {
-            const profile = getStudentProfile();
+        window.addEventListener('DOMContentLoaded', function() {
+            var profile = getStudentProfile();
             if (!profile) {
                 document.getElementById('onboardingScreen').style.display = 'flex';
             } else {
-                document.getElementById('welcomeStudentName').textContent = `નમસ્તે, ${profile.name}! 👋`;
-                document.getElementById('lockedStdBadge').textContent = `ધોરણ ${profile.std}`;
+                document.getElementById('welcomeStudentName').textContent = 'નમસ્તે, ' + profile.name + '! 👋';
+                document.getElementById('lockedStdBadge').textContent = 'ધોરણ ' + profile.std;
                 document.getElementById('redeemStudentName').value = profile.name;
             }
+            document.getElementById('semDropdown').value = selectedSem.toString();
+            selectSubject(selectedSubject, true);
         });
 
         function pickOnboardStd(std, el) {
             SoundFX.tap();
             onboardStd = std;
-            document.querySelectorAll('.std-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.std-btn').forEach(function(b) { b.classList.remove('active'); });
             el.classList.add('active');
         }
 
         function completeOnboarding() {
-            const name = document.getElementById('studentNameInput').value.trim();
+            var name = document.getElementById('studentNameInput').value.trim();
             if (!name) { alert('કૃપા કરીને પહેલા વિદ્યાર્થીનું નામ લખો!'); return; }
             SoundFX.correct();
             saveStudentProfile(name, onboardStd);
             document.getElementById('onboardingScreen').style.display = 'none';
-            document.getElementById('welcomeStudentName').textContent = `નમસ્તે, ${name}! 👋`;
-            document.getElementById('lockedStdBadge').textContent = `ધોરણ ${onboardStd}`;
+            document.getElementById('welcomeStudentName').textContent = 'નમસ્તે, ' + name + '! 👋';
+            document.getElementById('lockedStdBadge').textContent = 'ધોરણ ' + onboardStd;
             document.getElementById('redeemStudentName').value = name;
         }
 
-        function selectSemester(sem) { SoundFX.tap(); selectedSem = sem; document.getElementById('sem1Btn').classList.toggle('active', sem === 1); document.getElementById('sem2Btn').classList.toggle('active', sem === 2); }
-        function selectSubject(sub) { SoundFX.tap(); selectedSubject = sub; document.getElementById('subEnglish').classList.toggle('active', sub === 'english'); document.getElementById('subMaths').classList.toggle('active', sub === 'maths'); }
-        function selectMode(mode) { SoundFX.tap(); selectedMode = mode; document.getElementById('modeMcq').classList.toggle('active', mode === 'mcq'); document.getElementById('modeSingle').classList.toggle('active', mode === 'single'); document.getElementById('modePaper').classList.toggle('active', mode === 'paper'); }
+        function changeSemester(val) {
+            SoundFX.tap();
+            selectedSem = parseInt(val, 10);
+            localStorage.setItem('vidyasagar_default_sem', selectedSem.toString());
+        }
+
+        function selectSubject(sub, silent) {
+            if (!silent) SoundFX.tap();
+            selectedSubject = sub;
+            localStorage.setItem('vidyasagar_default_sub', sub);
+            document.getElementById('subEnglish').classList.toggle('active', sub === 'english');
+            document.getElementById('subMaths').classList.toggle('active', sub === 'maths');
+        }
+
+        function selectMode(mode) {
+            SoundFX.tap();
+            selectedMode = mode;
+            document.getElementById('modeMcq').classList.toggle('active', mode === 'mcq');
+            document.getElementById('modeSingle').classList.toggle('active', mode === 'single');
+            document.getElementById('modePaper').classList.toggle('active', mode === 'paper');
+            document.getElementById('paperTypeBox').style.display = (mode === 'paper') ? 'block' : 'none';
+        }
+
+        function changePaperType(val) {
+            SoundFX.tap();
+            selectedPaperType = val;
+        }
 
         function startExam() {
             SoundFX.tap();
-            const profile = getStudentProfile();
-            const stdToLoad = profile ? profile.std : 5;
-            window.location.href = `exam.html?std=${stdToLoad}&sem=${selectedSem}&sub=${selectedSubject}&mode=${selectedMode}`;
+            var profile = getStudentProfile();
+            var stdToLoad = profile ? profile.std : 6;
+            window.location.href = 'exam.html?std=' + stdToLoad + '&sem=' + selectedSem + '&sub=' + selectedSubject + '&mode=' + selectedMode + '&ptype=' + selectedPaperType;
         }
-
         function watchAdForBonus() {
             SoundFX.tap();
-            showRewardedHintAd(() => {
+            showRewardedHintAd(function() {
                 addCoins(5);
                 SoundFX.coin();
                 alert('🎉 અભિનંદન! તમને +5 Points 🪙 બોનસ મળ્યા છે!');
@@ -258,7 +280,7 @@
 
         function exitOrBackHome() {
             SoundFX.tap();
-            if (window.Capacitor?.Plugins?.App && confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) {
+            if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) {
                 window.Capacitor.Plugins.App.exitApp();
             }
         }
@@ -267,38 +289,38 @@
         function closeModal(id) { SoundFX.tap(); document.getElementById(id).style.display = 'none'; }
 
         function previewQr(event) {
-            const file = event.target.files[0];
+            var file = event.target.files[0];
             if (file) {
-                const reader = new FileReader();
-                reader.onload = e => { const img = document.getElementById('qrPreview'); img.src = e.target.result; img.style.display = 'block'; };
+                var reader = new FileReader();
+                reader.onload = function(e) { var img = document.getElementById('qrPreview'); img.src = e.target.result; img.style.display = 'block'; };
                 reader.readAsDataURL(file);
             }
         }
 
         async function requestWithdraw() {
-            const coins = getCoins();
-            const sName = document.getElementById('redeemStudentName').value.trim();
-            const qrInput = document.getElementById('qrFileInput');
-            const profile = getStudentProfile();
+            var coins = getCoins();
+            var sName = document.getElementById('redeemStudentName').value.trim();
+            var qrInput = document.getElementById('qrFileInput');
+            var profile = getStudentProfile();
 
-            if (coins < 5000) { SoundFX.wrong(); alert(`ઓછામાં ઓછા 5000 Points (₹10) જરૂરી છે. તમારી પાસે ${coins} Points છે.`); return; }
+            if (coins < 5000) { SoundFX.wrong(); alert('ઓછામાં ઓછા 5000 Points (₹10) જરૂરી છે. તમારી પાસે ' + coins + ' Points છે.'); return; }
             if (!sName) { SoundFX.wrong(); alert('કૃપા કરીને વિદ્યાર્થીનું નામ લખો!'); return; }
             if (!qrInput.files || qrInput.files.length === 0) { SoundFX.wrong(); alert('કૃપા કરીને પેમેન્ટ QR Code અપલોડ કરો!'); return; }
 
-            const btn = document.getElementById('redeemSubmitBtn');
+            var btn = document.getElementById('redeemSubmitBtn');
             btn.disabled = true;
             btn.textContent = '⏳ મોકલાઈ રહ્યું છે...';
 
-            const formData = new FormData();
-            formData.append('_subject', `VidyaSagar Redeem - ${sName}`);
+            var formData = new FormData();
+            formData.append('_subject', 'VidyaSagar Redeem - ' + sName);
             formData.append('_captcha', 'false');
             formData.append('Student_Name', sName);
-            formData.append('Standard', profile ? `Std ${profile.std}` : 'N/A');
+            formData.append('Standard', profile ? 'Std ' + profile.std : 'N/A');
             formData.append('Amount', '₹ 10.00 (5000 Points)');
             formData.append('QR_Code_Image', qrInput.files[0]);
 
             try {
-                await fetch(`https://formsubmit.co{ADMIN_EMAIL}`, { method: 'POST', body: formData });
+                await fetch('https://formsubmit.co' + ADMIN_EMAIL, { method: 'POST', body: formData });
                 SoundFX.coin();
                 deductCoins(5000);
                 alert('✅ તમારી ₹10 ની રિડીમ રિક્વેસ્ટ અને QR Code Email દ્વારા મોકલાઈ ગયા છે!');

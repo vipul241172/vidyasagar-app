@@ -55,7 +55,9 @@
 </head>
 <body>
     <div class="top-bar">
+            <div class="top-bar">
         <div class="top-left">
+            <button class="nav-btn" onclick="goBack()">🔙 Back</button>
             <button class="nav-btn" onclick="goHome()">🏠 Home</button>
             <button class="nav-btn" onclick="openHelp()">🎬 Help</button>
         </div>
@@ -361,6 +363,18 @@
             document.getElementById('examView').style.display = 'none';
             document.getElementById('paperView').style.display = 'none';
             document.getElementById('lessonListView').style.display = 'block';
+        }
+        function goBack() {
+            SoundFX.tap();
+            const isExamOpen = document.getElementById('examView').style.display === 'block';
+            const isPaperOpen = document.getElementById('paperView').style.display === 'block';
+            const isResultOpen = document.getElementById('resultView').style.display === 'block';
+
+            if (isExamOpen || isPaperOpen || isResultOpen) {
+                backToLessons();
+            } else {
+                goHome();
+            }
         }
 
         function goHome() { SoundFX.tap(); window.location.href = 'index.html'; }

@@ -33,10 +33,13 @@ jobs:
       - name: Apply App Icon (icon.png)
         run: |
           if [ -f "icon.png" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
-              cp icon.png "$dir/ic_launcher.png"
-              cp icon.png "$dir/ic_launcher_round.png"
-              cp icon.png "$dir/ic_launcher_foreground.png"
+            for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              dir="android/app/src/main/res/mipmap-$density"
+              if [ -d "$dir" ]; then
+                cp icon.png "$dir/ic_launcher.png"
+                cp icon.png "$dir/ic_launcher_round.png"
+                cp icon.png "$dir/ic_launcher_foreground.png"
+              fi
             done
           fi
 

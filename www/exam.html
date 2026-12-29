@@ -7,41 +7,32 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: #f0f4f8; color: #1e293b; padding-bottom: 135px; min-height: 100vh; }
-
-        /* Top Bar */
         .top-bar { background: #1e3a8a; color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
         .top-bar h2 { font-size: 15px; font-weight: 800; }
         .mode-pill { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; }
-
-        /* Bottom Navigation Bar */
-        .bottom-nav { position: fixed; bottom: 54px; left: 0; right: 0; background: #ffffff; border-top: 2px solid #e2e8f0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px; z-index: 900; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); }
+        .bottom-nav { position: fixed; bottom: 54px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 500px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px 16px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 8px; z-index: 900; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); }
         .b-nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #334155; cursor: pointer; padding: 4px 0; }
         .b-nav-item span.ico { font-size: 18px; margin-bottom: 2px; }
         .b-nav-item.coin-tab { color: #b45309; }
-
-        #pointToast { position: fixed; top: 58px; right: 16px; background: #10b981; color: #fff; padding: 8px 16px; border-radius: 20px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); display: none; z-index: 999; animation: popFade 1.5s ease forwards; }
+        #pointToast { position: fixed; top: 58px; right: 16px; background: #10b981; color: #fff; padding: 8px 16px; border-radius: 20px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); display: none; z-index: 999; animation: popFade 1.8s ease forwards; }
         @keyframes popFade { 0% { opacity: 0; transform: translateY(10px); } 20% { opacity: 1; transform: translateY(0); } 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-10px); } }
-
         .container { max-width: 500px; margin: 0 auto; padding: 14px; }
         .lesson-card { background: #fff; border-radius: 14px; padding: 15px; margin-bottom: 11px; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06); display: flex; align-items: center; justify-content: space-between; cursor: pointer; border-left: 5px solid #2563eb; }
         .lesson-card.done-card { border-left-color: #10b981; background: #f0fdf4; }
         .lesson-info h3 { font-size: 15px; font-weight: 800; color: #1e293b; margin-bottom: 3px; }
         .lesson-info p { font-size: 12px; color: #64748b; font-weight: 600; }
         .lesson-arrow { background: #eff6ff; color: #2563eb; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
-
         .exam-card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
         .progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 700; color: #475569; }
         .hint-btn { background: #fef3c7; color: #b45309; border: 1.5px solid #f59e0b; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer; }
         .hint-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .question-text { font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.5; margin-bottom: 16px; background: #f8fafc; padding: 13px; border-radius: 12px; border: 1px solid #e2e8f0; }
-
         .option-btn { width: 100%; text-align: left; background: #fff; border: 2px solid #cbd5e1; padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #15803d; }
         .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #b91c1c; animation: shakeWrong 0.4s ease; }
         @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-5px); } }
         .wrong-x { font-size: 15px; margin-left: 8px; }
         .option-btn.hidden-opt { visibility: hidden; pointer-events: none; }
-
         .answer-box { background: #ecfdf5; border: 2px dashed #10b981; color: #065f46; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; display: none; }
         .paper-sec-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
         .paper-sec-title { background: #1e3a8a; color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; display: inline-block; margin-bottom: 8px; }
@@ -49,13 +40,11 @@
         .paper-item:last-child { border-bottom: none; padding-bottom: 0; }
         .paper-q { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
         .paper-a { font-size: 13px; font-weight: 700; color: #15803d; background: #ecfdf5; padding: 6px 9px; border-radius: 7px; }
-
         .action-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 9px; }
         .action-btn.reveal { background: #f59e0b; color: #0f172a; }
         .action-btn.next-lesson { background: linear-gradient(135deg, #10b981, #059669); }
         .result-box { text-align: center; padding: 20px 14px; }
         .score-circle { width: 105px; height: 105px; border-radius: 50%; background: #eff6ff; border: 5px solid #2563eb; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 14px auto; font-weight: 800; color: #1d4ed8; font-size: 21px; }
-
         #helpModal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000; }
         .help-box { background: #fff; border-radius: 18px; width: 100%; max-width: 360px; padding: 20px; text-align: center; }
         .close-help { background: #1e3a8a; color: #fff; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 12px; width: 100%; }
@@ -66,7 +55,7 @@
         <h2 id="pageTitle">ધોરણ 5 • સત્ર 1</h2>
         <span class="mode-pill" id="modeBadge">MCQ Quiz</span>
     </div>
-    <div id="pointToast">+5 Points 🪙</div>
+    <div id="pointToast">+15 Points 🪙</div>
 
     <div class="container">
         <div id="lessonListView"></div>
@@ -91,14 +80,14 @@
             <div class="exam-card">
                 <h3 id="paperTitleHeader" style="color:#1e3a8a; margin-bottom:12px; font-size:16px;"></h3>
                 <div id="paperContent"></div>
-                <button class="action-btn next-lesson" onclick="completePaperStudy()">✅ પેપર અભ્યાસ પૂર્ણ (+10 Points 🪙)</button>
+                <button class="action-btn next-lesson" id="completePaperBtn" onclick="completePaperStudy()">✅ આખું પેપર પૂર્ણ થયું (+15 Points 🪙)</button>
                 <button class="action-btn" style="background:#64748b;" onclick="backToLessons()">📚 બધા પાઠનું લિસ્ટ જુઓ</button>
             </div>
         </div>
 
         <div id="resultView" style="display:none;">
             <div class="exam-card result-box">
-                <h2 style="color:#1e3a8a; margin-bottom:6px;">🎉 અભિનંદન! ટેસ્ટ પૂર્ણ થઈ</h2>
+                <h2 style="color:#1e3a8a; margin-bottom:6px;">🎉 અભિનંદન! આખો પાઠ પૂર્ણ થયો</h2>
                 <p style="color:#64748b; font-size:13px;" id="resultLessonName"></p>
                 <div class="score-circle">
                     <span id="finalScore">0/0</span>
@@ -111,27 +100,18 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation Bar -->
     <div class="bottom-nav">
-        <button class="b-nav-item" onclick="goBack()">
-            <span class="ico">🔙</span><span>Back</span>
-        </button>
-        <button class="b-nav-item" onclick="goHome()">
-            <span class="ico">🏠</span><span>Home</span>
-        </button>
-        <button class="b-nav-item" onclick="openHelp()">
-            <span class="ico">🎬</span><span>Help</span>
-        </button>
-        <div class="b-nav-item coin-tab">
-            <span class="ico">🪙</span><span><span class="coin-count">10</span> Pts</span>
-        </div>
+        <button class="b-nav-item" onclick="goBack()"><span class="ico">🔙</span><span>Back</span></button>
+        <button class="b-nav-item" onclick="goHome()"><span class="ico">🏠</span><span>Home</span></button>
+        <button class="b-nav-item" onclick="openHelp()"><span class="ico">🎬</span><span>Help</span></button>
+        <div class="b-nav-item coin-tab"><span class="ico">🪙</span><span><span class="coin-count">10</span> Pts</span></div>
     </div>
 
     <div id="helpModal">
         <div class="help-box">
             <h3 style="color:#1e3a8a; margin-bottom:8px;">🎬 ટેસ્ટ કેવી રીતે આપવી?</h3>
             <p style="font-size:13px; color:#334155; line-height:1.6;">
-                1️⃣ પાઠ પસંદ કરી સાચો વિકલ્પ દબાવો.<br>
+                1️⃣ આખો પાઠ પૂરો કર્યા પછી <b>+15 Points 🪙</b> મળશે.<br>
                 2️⃣ અટવાઈ જાઓ તો <b>💡 50-50 Hint</b> વાપરો!<br>
                 3️⃣ પાછળ જવા નીચે <b>🔙 Back</b> દબાવો.
             </p>
@@ -178,7 +158,12 @@
         }
 
         function getDoneLessons() {
-            return JSON.parse(localStorage.getItem('vidyasagar_done_lessons') || '[]');
+            const raw = localStorage.getItem('vidyasagar_done_lessons');
+            return raw ? JSON.parse(raw) : [];
+        }
+
+        function isLessonAlreadyDone(title) {
+            return getDoneLessons().includes(`${std}_${sem}_${sub}_${mode}_${title}`);
         }
 
         function markLessonDone(title) {
@@ -197,15 +182,13 @@
                 listEl.innerHTML = `<div class="exam-card" style="text-align:center;"><p style="font-weight:700;">સત્ર ${sem} નો ડેટા હમણાં જ અપડેટ થઈ રહ્યો છે.</p><button class="action-btn" onclick="goHome()">🏠 પાછા જાઓ</button></div>`;
                 return;
             }
-            const doneList = getDoneLessons();
             currentLessons.forEach((lesson, idx) => {
-                const isDone = doneList.includes(`${std}_${sem}_${sub}_${mode}_${lesson.title}`);
+                const isDone = isLessonAlreadyDone(lesson.title);
                 const itemsArr = mode === 'mcq' ? lesson.mcq : lesson.single;
                 const count = itemsArr ? itemsArr.length : 0;
                 const subInfo = mode === 'paper'
-                    ? 'બોર્ડ પેપર સ્ટાઇલ પ્રશ્ન-જવાબ સોલ્યુશન'
-                    : `કુલ પ્રશ્નો: ${count}`;
-
+                    ? 'બોર્ડ પેપર સ્ટાઇલ સોલ્યુશન (પૂર્ણ કરતા +15 Pts)'
+                    : `કુલ પ્રશ્નો: ${count} (પૂર્ણ કરતા +15 Pts)`;
                 const card = document.createElement('div');
                 card.className = `lesson-card ${isDone ? 'done-card' : ''}`;
                 card.innerHTML = `<div class="lesson-info"><h3>${isDone ? '✅ ' : ''}${lesson.title}</h3><p>${subInfo}</p></div><div class="lesson-arrow">➔</div>`;
@@ -213,6 +196,7 @@
                 listEl.appendChild(card);
             });
         }
+
         function startLesson(idx) {
             SoundFX.tap();
             currentLessonIdx = idx;
@@ -264,7 +248,7 @@
                 mcqList.forEach((m, i) => {
                     html += `<div class="paper-item"><div class="paper-q">${i + 1}. ${m.q}</div><div class="paper-a">જવાબ: ${m.options[m.ans]}</div></div>`;
                 });
-                html += `</div><div class="paper-sec-box"><div class="paper-sec-title">વિભાગ B : નીચેના પ્રશ્નોના એક વાક્યમાં જવાબ લખો</div>`;
+                html += `</div><div class="paper-sec-box"><div class="paper-sec-title">વિભાગ B : એક વાક્યમાં જવાબ લખો</div>`;
                 singleList.forEach((s, i) => {
                     html += `<div class="paper-item"><div class="paper-q">${i + 1}. ${s.q}</div><div class="paper-a">જવાબ: ${s.a}</div></div>`;
                 });
@@ -274,13 +258,18 @@
         }
 
         function completePaperStudy() {
-            SoundFX.coin();
-            addCoins(10);
+            const alreadyDone = isLessonAlreadyDone(activeLessonTitle);
             markLessonDone(activeLessonTitle);
-            showToast('+10 Points 🪙');
+            if (!alreadyDone) {
+                addCoins(15);
+                SoundFX.coin();
+                showToast('+15 Points 🪙');
+            } else {
+                SoundFX.correct();
+                showToast('પેપર રિવિઝન પૂર્ણ ✅');
+            }
             showInterstitialAd(() => backToLessons());
         }
-
         function showQuestion() {
             answered = false;
             const item = activeQuestions[qIndex];
@@ -311,6 +300,7 @@
                 document.getElementById('revealBtn').style.display = 'block';
             }
         }
+
         function checkMcqAnswer(selectedIdx, btnEl) {
             if (answered) return;
             answered = true;
@@ -322,7 +312,6 @@
                 btnEl.classList.add('correct');
                 SoundFX.correct();
                 score++;
-                rewardPoints();
             } else {
                 btnEl.classList.add('wrong');
                 btnEl.innerHTML += `<span class="wrong-x">❌</span>`;
@@ -348,14 +337,18 @@
             answered = true;
             SoundFX.correct();
             score++;
-            rewardPoints();
             document.getElementById('singleAnswer').style.display = 'block';
             document.getElementById('revealBtn').style.display = 'none';
             document.getElementById('nextBtn').style.display = 'block';
         }
 
-        function rewardPoints() { addCoins(5); SoundFX.coin(); showToast('+5 Points 🪙'); }
-        function showToast(msg) { const t = document.getElementById('pointToast'); t.textContent = msg; t.style.display = 'none'; void t.offsetWidth; t.style.display = 'block'; }
+        function showToast(msg) {
+            const t = document.getElementById('pointToast');
+            t.textContent = msg;
+            t.style.display = 'none';
+            void t.offsetWidth;
+            t.style.display = 'block';
+        }
 
         function nextQuestion() {
             SoundFX.tap();
@@ -365,12 +358,23 @@
         }
 
         function showResult() {
+            const alreadyDone = isLessonAlreadyDone(activeLessonTitle);
             markLessonDone(activeLessonTitle);
             document.getElementById('examView').style.display = 'none';
             document.getElementById('resultView').style.display = 'block';
             document.getElementById('resultLessonName').textContent = activeLessonTitle;
             document.getElementById('finalScore').textContent = `${score} / ${activeQuestions.length}`;
-            document.getElementById('earnedPointsMsg').textContent = `તમે આ પાઠમાંથી કુલ +${score * 5} Points 🪙 મેળવ્યા!`;
+
+            if (!alreadyDone && score > 0) {
+                addCoins(15);
+                SoundFX.coin();
+                showToast('+15 Points 🪙');
+                document.getElementById('earnedPointsMsg').textContent = `🎉 આખો પાઠ પૂર્ણ કરવા બદલ +15 Points 🪙 વોલેટમાં ઉમેરાયા!`;
+            } else if (alreadyDone) {
+                document.getElementById('earnedPointsMsg').textContent = `✅ આ પાઠ તમે અગાઉ પૂર્ણ કરી ચૂક્યા છો (રિવિઝન પૂર્ણ).`;
+            } else {
+                document.getElementById('earnedPointsMsg').textContent = `પોઈન્ટ્સ મેળવવા ઓછામાં ઓછો 1 સાચો જવાબ આપો.`;
+            }
 
             const nextBtn = document.getElementById('nextLessonBtn');
             if (currentLessonIdx + 1 < currentLessons.length) {

@@ -30,6 +30,16 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Apply App Icon (icon.png)
+        run: |
+          if [ -f "icon.png" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp icon.png "$dir/ic_launcher.png"
+              cp icon.png "$dir/ic_launcher_round.png"
+              cp icon.png "$dir/ic_launcher_foreground.png"
+            done
+          fi
+
       - name: Configure AdMob App ID in AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"

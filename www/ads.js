@@ -1,4 +1,4 @@
-// www/ads.js - VidyaSagar App (AdMob + Coins + Android Back Button)
+// www/ads.js - VidyaSagar (Sound Engine + Wallet + Student Profile + AdMob)
 
 const AD_CONFIG = {
     bannerId: 'ca-app-pub-3940256099942544/6300978111',       // Google Test Banner ID
@@ -6,35 +6,101 @@ const AD_CONFIG = {
     rewardedId: 'ca-app-pub-3940256099942544/5224354917'      // Google Test Rewarded ID
 };
 
-// --- 1. Coins Management System ---
+// --- 1. Built-in Offline Sound Effects (Web Audio API) ---
+const SoundFX = {
+    ctx: null,
+    init() {
+        if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+        }
+    },
+    playTone(freq, type, duration, delay = 0) {
+        try {
+            this.init();
+            if (!this.ctx) return;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+            gain.gain.setValueAtTime(0.15, this.ctx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(this.ctx.currentTime + delay);
+            osc.stop(this.ctx.currentTime + delay + duration);
+        } catch (e) {}
+    },
+    tap() { this.playTone(520, 'sine', 0.08); },
+    correct() {
+        this.playTone(587.33, 'triangle', 0.14, 0);
+        this.playTone(880, 'triangle', 0.25, 0.12);
+    },
+    wrong() {
+        this.playTone(220, 'sawtooth', 0.18, 0);
+        this.playTone(165, 'sawtooth', 0.28, 0.14);
+    },
+    coin() {
+        this.playTone(987.77, 'sine', 0.1, 0);
+        this.playTone(1318.51, 'sine', 0.22, 0.08);
+    }
+};
+
+// --- 2. Student Profile & Lock System ---
+function getStudentProfile() {
+    const raw = localStorage.getItem('vidyasagar_student');
+    return raw ? JSON.parse(raw) : null;
+}
+
+function saveStudentProfile(name, std) {
+    localStorage.setItem('vidyasagar_student', JSON.stringify({ name: name.trim(), std: std.toString() }));
+}
+
+function logoutStudent() {
+    SoundFX.tap();
+    if (confirm('શું તમે બીજું ધોરણ પસંદ કરવા માટે Logout કરવા માંગો છો? (તમારા પોઈન્ટ્સ સુરક્ષિત રહેશે)')) {
+        localStorage.removeItem('vidyasagar_student');
+        window.location.href = 'index.html';
+    }
+}
+
+// --- 3. Wallet & Coins System (1000 Points = ₹2) ---
 function getCoins() {
     return parseInt(localStorage.getItem('vidyasagar_coins') || '10', 10);
 }
 
 function addCoins(amount) {
-    const current = getCoins();
-    const updated = current + amount;
+    const updated = getCoins() + amount;
     localStorage.setItem('vidyasagar_coins', updated.toString());
     updateCoinUI();
     return updated;
 }
 
-function updateCoinUI() {
-    const coinEls = document.querySelectorAll('.coin-count');
-    const total = getCoins();
-    coinEls.forEach(el => {
-        el.textContent = total;
-    });
+function deductCoins(amount) {
+    const current = getCoins();
+    if (current < amount) return false;
+    localStorage.setItem('vidyasagar_coins', (current - amount).toString());
+    updateCoinUI();
+    return true;
 }
 
-// --- 2. Capacitor AdMob & Back Button Setup ---
+function getRupeeValue(coins) {
+    return ((coins / 1000) * 2).toFixed(2);
+}
+
+function updateCoinUI() {
+    const total = getCoins();
+    document.querySelectorAll('.coin-count').forEach(el => el.textContent = total);
+    document.querySelectorAll('.rupee-count').forEach(el => el.textContent = getRupeeValue(total));
+}
+
+// --- 4. Capacitor AdMob & Android Back Button ---
 document.addEventListener('DOMContentLoaded', async () => {
     updateCoinUI();
 
     if (window.Capacitor && window.Capacitor.Plugins) {
         const { AdMob, App } = window.Capacitor.Plugins;
 
-        // Initialize AdMob & Show Banner
         if (AdMob) {
             try {
                 await AdMob.initialize({ requestTrackingAuthorization: true });
@@ -47,77 +113,57 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
                 prepareInterstitial();
                 prepareRewarded();
-            } catch (e) {
-                console.log('AdMob Init Error:', e);
-            }
+            } catch (e) {}
         }
 
-        // Android Hardware Back Button Handler
         if (App) {
             App.addListener('backButton', () => {
-                const helpModal = document.getElementById('helpModal');
-                if (helpModal && helpModal.style.display === 'flex') {
-                    helpModal.style.display = 'none';
-                    return;
-                }
-
-                const isExamPage = window.location.pathname.includes('exam.html');
-                if (isExamPage) {
-                    window.location.href = 'index.html';
-                } else {
-                    if (confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) {
-                        App.exitApp();
+                const modals = ['helpModal', 'walletModal'];
+                for (const id of modals) {
+                    const m = document.getElementById(id);
+                    if (m && m.style.display === 'flex') {
+                        m.style.display = 'none';
+                        return;
                     }
+                }
+                if (window.location.pathname.includes('exam.html')) {
+                    window.location.href = 'index.html';
+                } else if (confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) {
+                    App.exitApp();
                 }
             });
         }
     }
 });
 
-// --- 3. Interstitial Ad (Quiz પૂરી થયા પછી) ---
 async function prepareInterstitial() {
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+    if (window.Capacitor?.Plugins?.AdMob) {
         try {
-            await window.Capacitor.Plugins.AdMob.prepareInterstitial({
-                adId: AD_CONFIG.interstitialId,
-                isTesting: true
-            });
-        } catch (e) {
-            console.log('Interstitial Prepare Error:', e);
-        }
+            await window.Capacitor.Plugins.AdMob.prepareInterstitial({ adId: AD_CONFIG.interstitialId, isTesting: true });
+        } catch (e) {}
     }
 }
 
 async function showInterstitialAd(callback) {
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+    if (window.Capacitor?.Plugins?.AdMob) {
         try {
             await window.Capacitor.Plugins.AdMob.showInterstitial();
             prepareInterstitial();
             if (callback) callback();
-        } catch (e) {
-            if (callback) callback();
-        }
-    } else {
-        if (callback) callback();
-    }
+        } catch (e) { if (callback) callback(); }
+    } else { if (callback) callback(); }
 }
 
-// --- 4. Rewarded Ad (💡 50-50 Hint માટે) ---
 async function prepareRewarded() {
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+    if (window.Capacitor?.Plugins?.AdMob) {
         try {
-            await window.Capacitor.Plugins.AdMob.prepareRewardVideoAd({
-                adId: AD_CONFIG.rewardedId,
-                isTesting: true
-            });
-        } catch (e) {
-            console.log('Rewarded Prepare Error:', e);
-        }
+            await window.Capacitor.Plugins.AdMob.prepareRewardVideoAd({ adId: AD_CONFIG.rewardedId, isTesting: true });
+        } catch (e) {}
     }
 }
 
 async function showRewardedHintAd(onRewardSuccess) {
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+    if (window.Capacitor?.Plugins?.AdMob) {
         const AdMob = window.Capacitor.Plugins.AdMob;
         try {
             const listener = await AdMob.addListener('onRewardedVideoAdReward', () => {
@@ -126,11 +172,6 @@ async function showRewardedHintAd(onRewardSuccess) {
             });
             await AdMob.showRewardVideoAd();
             prepareRewarded();
-        } catch (e) {
-            if (onRewardSuccess) onRewardSuccess();
-        }
-    } else {
-        if (onRewardSuccess) onRewardSuccess();
-    }
+        } catch (e) { if (onRewardSuccess) onRewardSuccess(); }
+    } else { if (onRewardSuccess) onRewardSuccess(); }
 }
-

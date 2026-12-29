@@ -21,7 +21,9 @@
         .std-btn.active { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
         .start-btn { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border: none; padding: 11px; font-size: 15px; font-weight: 800; border-radius: 12px; cursor: pointer; margin-top: 5px; }
         .top-bar { background: #1e3a8a; color: #fff; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-        .brand-title { font-size: 15px; font-weight: 900; }
+        .brand-wrap { display: flex; flex-direction: column; text-align: left; }
+        .brand-title { font-size: 15px; font-weight: 900; line-height: 1.2; }
+        .brand-author { font-size: 10px; font-weight: 700; color: #fde68a; margin-top: 1px; letter-spacing: 0.3px; }
         .logout-btn { background: #ef4444; color: #fff; border: none; padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
         .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 6px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
@@ -30,7 +32,7 @@
         .b-nav-item.wallet-btn { color: #b45309; }
 
         .container { max-width: 480px; margin: 0 auto; padding: 8px 12px; }
-        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 12px; padding: 9px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .student-hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
         .student-hero h2 { font-size: 14px; font-weight: 800; margin-bottom: 1px; }
         .student-hero p { font-size: 10px; color: #dbeafe; }
         .locked-std-badge { background: #f59e0b; color: #0f172a; padding: 5px 9px; border-radius: 9px; font-weight: 900; font-size: 12px; }
@@ -38,9 +40,14 @@
         .section-card { background: #fff; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
         .section-title { font-size: 12px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; }
         .smart-select { width: 100%; padding: 8px 10px; border: 2px solid #3b82f6; border-radius: 10px; font-size: 13px; font-weight: 800; color: #1e3a8a; background: #eff6ff; outline: none; cursor: pointer; }
+
+        .radio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+        .radio-option { display: flex; align-items: center; gap: 7px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; padding: 7px 9px; cursor: pointer; font-size: 12px; font-weight: 800; color: #1e293b; }
+        .radio-option input[type="radio"] { accent-color: #10b981; width: 16px; height: 16px; cursor: pointer; }
+        .radio-option.active { background: #ecfdf5; border-color: #10b981; color: #065f46; }
         .two-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
         .choice-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; padding: 6px 5px; text-align: center; cursor: pointer; }
-        .choice-card .icon { font-size: 18px; display: block; margin-bottom: 1px; }
+        .choice-card .icon { font-size: 17px; display: block; margin-bottom: 1px; }
         .choice-card .label { font-size: 12px; font-weight: 800; color: #1e293b; display: block; }
         .choice-card .sub { font-size: 9px; color: #64748b; display: block; }
         .choice-card.active { background: #ecfdf5; border-color: #10b981; }
@@ -90,7 +97,10 @@
     </div>
 
     <div class="top-bar">
-        <div class="brand-title">🎓 VidyaSagar (વિદ્યાસાગર)</div>
+        <div class="brand-wrap">
+            <div class="brand-title">🎓 VidyaSagar (વિદ્યાસાગર)</div>
+            <div class="brand-author">By : Vipul Chauhan</div>
+        </div>
         <button class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
     </div>
     <div class="container">
@@ -111,18 +121,16 @@
         </div>
 
         <div class="section-card">
-            <div class="section-title">2️⃣ વિષય પસંદ કરો (Subject)</div>
-            <div class="two-grid">
-                <div class="choice-card active" id="subEnglish" onclick="selectSubject('english')">
-                    <span class="icon">🔤</span>
-                    <span class="label">English</span>
-                    <span class="sub">માત્ર અંગ્રેજી</span>
-                </div>
-                <div class="choice-card" id="subMaths" onclick="selectSubject('maths')">
-                    <span class="icon">📐</span>
-                    <span class="label">Maths</span>
-                    <span class="sub">માત્ર ગણિત</span>
-                </div>
+            <div class="section-title">2️⃣ વિષય પસંદ કરો (Select Subject)</div>
+            <div class="radio-grid" id="subjectRadioGrid">
+                <label class="radio-option active" id="lbl_english">
+                    <input type="radio" name="subRadio" value="english" checked onchange="selectSubject('english')">
+                    <span>🔤 English (અંગ્રેજી)</span>
+                </label>
+                <label class="radio-option" id="lbl_maths">
+                    <input type="radio" name="subRadio" value="maths" onchange="selectSubject('maths')">
+                    <span>📐 Maths (ગણિત)</span>
+                </label>
             </div>
         </div>
         <div class="section-card">
@@ -206,9 +214,8 @@
 
         window.addEventListener('DOMContentLoaded', function() {
             var profile = getStudentProfile();
-            if (!profile) {
-                document.getElementById('onboardingScreen').style.display = 'flex';
-            } else {
+            if (!profile) { document.getElementById('onboardingScreen').style.display = 'flex'; }
+            else {
                 document.getElementById('welcomeStudentName').textContent = 'નમસ્તે, ' + profile.name + '! 👋';
                 document.getElementById('lockedStdBadge').textContent = 'ધોરણ ' + profile.std;
                 document.getElementById('redeemStudentName').value = profile.name;
@@ -218,8 +225,7 @@
         });
 
         function pickOnboardStd(std, el) {
-            SoundFX.tap();
-            onboardStd = std;
+            SoundFX.tap(); onboardStd = std;
             document.querySelectorAll('.std-btn').forEach(function(b) { b.classList.remove('active'); });
             el.classList.add('active');
         }
@@ -227,8 +233,7 @@
         function completeOnboarding() {
             var name = document.getElementById('studentNameInput').value.trim();
             if (!name) { alert('કૃપા કરીને પહેલા વિદ્યાર્થીનું નામ લખો!'); return; }
-            SoundFX.correct();
-            saveStudentProfile(name, onboardStd);
+            SoundFX.correct(); saveStudentProfile(name, onboardStd);
             document.getElementById('onboardingScreen').style.display = 'none';
             document.getElementById('welcomeStudentName').textContent = 'નમસ્તે, ' + name + '! 👋';
             document.getElementById('lockedStdBadge').textContent = 'ધોરણ ' + onboardStd;
@@ -236,8 +241,7 @@
         }
 
         function changeSemester(val) {
-            SoundFX.tap();
-            selectedSem = parseInt(val, 10);
+            SoundFX.tap(); selectedSem = parseInt(val, 10);
             localStorage.setItem('vidyasagar_default_sem', selectedSem.toString());
         }
 
@@ -245,23 +249,22 @@
             if (!silent) SoundFX.tap();
             selectedSubject = sub;
             localStorage.setItem('vidyasagar_default_sub', sub);
-            document.getElementById('subEnglish').classList.toggle('active', sub === 'english');
-            document.getElementById('subMaths').classList.toggle('active', sub === 'maths');
+            document.querySelectorAll('.radio-option').forEach(function(lbl) { lbl.classList.remove('active'); });
+            var activeLbl = document.getElementById('lbl_' + sub);
+            if (activeLbl) activeLbl.classList.add('active');
+            var radioEl = document.querySelector('input[name="subRadio"][value="' + sub + '"]');
+            if (radioEl) radioEl.checked = true;
         }
 
         function selectMode(mode) {
-            SoundFX.tap();
-            selectedMode = mode;
+            SoundFX.tap(); selectedMode = mode;
             document.getElementById('modeMcq').classList.toggle('active', mode === 'mcq');
             document.getElementById('modeSingle').classList.toggle('active', mode === 'single');
             document.getElementById('modePaper').classList.toggle('active', mode === 'paper');
             document.getElementById('paperTypeBox').style.display = (mode === 'paper') ? 'block' : 'none';
         }
 
-        function changePaperType(val) {
-            SoundFX.tap();
-            selectedPaperType = val;
-        }
+        function changePaperType(val) { SoundFX.tap(); selectedPaperType = val; }
 
         function startExam() {
             SoundFX.tap();
@@ -269,20 +272,15 @@
             var stdToLoad = profile ? profile.std : 6;
             window.location.href = 'exam.html?std=' + stdToLoad + '&sem=' + selectedSem + '&sub=' + selectedSubject + '&mode=' + selectedMode + '&ptype=' + selectedPaperType;
         }
+
         function watchAdForBonus() {
             SoundFX.tap();
-            showRewardedHintAd(function() {
-                addCoins(5);
-                SoundFX.coin();
-                alert('🎉 અભિનંદન! તમને +5 Points 🪙 બોનસ મળ્યા છે!');
-            });
+            showRewardedHintAd(function() { addCoins(5); SoundFX.coin(); alert('🎉 અભિનંદન! તમને +5 Points 🪙 બોનસ મળ્યા છે!'); });
         }
 
         function exitOrBackHome() {
             SoundFX.tap();
-            if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) {
-                window.Capacitor.Plugins.App.exitApp();
-            }
+            if (window.Capacitor?.Plugins?.App && confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) { window.Capacitor.Plugins.App.exitApp(); }
         }
 
         function openModal(id) { SoundFX.tap(); updateCoinUI(); document.getElementById(id).style.display = 'flex'; }
@@ -298,33 +296,18 @@
         }
 
         async function requestWithdraw() {
-            var coins = getCoins();
-            var sName = document.getElementById('redeemStudentName').value.trim();
-            var qrInput = document.getElementById('qrFileInput');
-            var profile = getStudentProfile();
-
+            var coins = getCoins(), sName = document.getElementById('redeemStudentName').value.trim(), qrInput = document.getElementById('qrFileInput'), profile = getStudentProfile();
             if (coins < 5000) { SoundFX.wrong(); alert('ઓછામાં ઓછા 5000 Points (₹10) જરૂરી છે. તમારી પાસે ' + coins + ' Points છે.'); return; }
             if (!sName) { SoundFX.wrong(); alert('કૃપા કરીને વિદ્યાર્થીનું નામ લખો!'); return; }
             if (!qrInput.files || qrInput.files.length === 0) { SoundFX.wrong(); alert('કૃપા કરીને પેમેન્ટ QR Code અપલોડ કરો!'); return; }
-
-            var btn = document.getElementById('redeemSubmitBtn');
-            btn.disabled = true;
-            btn.textContent = '⏳ મોકલાઈ રહ્યું છે...';
-
+            var btn = document.getElementById('redeemSubmitBtn'); btn.disabled = true; btn.textContent = '⏳ મોકલાઈ રહ્યું છે...';
             var formData = new FormData();
-            formData.append('_subject', 'VidyaSagar Redeem - ' + sName);
-            formData.append('_captcha', 'false');
-            formData.append('Student_Name', sName);
-            formData.append('Standard', profile ? 'Std ' + profile.std : 'N/A');
-            formData.append('Amount', '₹ 10.00 (5000 Points)');
-            formData.append('QR_Code_Image', qrInput.files[0]);
-
+            formData.append('_subject', 'VidyaSagar Redeem - ' + sName); formData.append('_captcha', 'false');
+            formData.append('Student_Name', sName); formData.append('Standard', profile ? 'Std ' + profile.std : 'N/A');
+            formData.append('Amount', '₹ 10.00 (5000 Points)'); formData.append('QR_Code_Image', qrInput.files[0]);
             try {
                 await fetch('https://formsubmit.co' + ADMIN_EMAIL, { method: 'POST', body: formData });
-                SoundFX.coin();
-                deductCoins(5000);
-                alert('✅ તમારી ₹10 ની રિડીમ રિક્વેસ્ટ અને QR Code Email દ્વારા મોકલાઈ ગયા છે!');
-                closeModal('walletModal');
+                SoundFX.coin(); deductCoins(5000); alert('✅ તમારી ₹10 ની રિડીમ રિક્વેસ્ટ મોકલાઈ ગઈ છે!'); closeModal('walletModal');
             } catch (err) { SoundFX.wrong(); alert('ઇન્ટરનેટ કનેક્શન તપાસો.'); }
             finally { btn.disabled = false; btn.textContent = '💸 રિડીમ રિક્વેસ્ટ મોકલો'; }
         }

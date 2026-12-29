@@ -1,475 +1,253 @@
-// www/data/std6.js - VidyaSagar (GSEB Std 6 Complete Syllabus: Sem 1 & Sem 2)
+// www/data/std6.js - VidyaSagar (GSEB Std 6 Latest NEP 2020 Syllabus)
 
 window.STD_6_DATA = {
     english: [
         {
-            title: "[સત્ર 1] Unit 1: Where Were You? (તમે ક્યાં હતા?)",
+            title: "[સત્ર 1] Unit 1: Health is Wealth (સ્વાસ્થ્ય એ જ સંપત્તિ છે)",
             mcq: [
-                { q: "'There were five in the bed' - અહીં 'Bed' નો ગુજરાતી અર્થ શું થાય?", options: ["ખુરશી", "પલંગ / પથારી", "ટેબલ", "કબાટ"], ans: 1 },
-                { q: "'Roll over' નો ગુજરાતી અર્થ શું થાય?", options: ["ગબડવું / પડખું ફરવું", "કૂદકો મારવો", "દોડવું", "ઊભા થવું"], ans: 0 },
-                { q: "જય, સંજય, રેશ્મા, સોના અને મોના ક્યાં હતા? (Where were they?)", options: ["બગીચામાં (In the garden)", "શાળામાં (In the school)", "બજારમાં (In the market)", "ઘરમાં (At home)"], ans: 0 },
-                { q: "'Yesterday' એટલે કયો દિવસ?", options: ["આજે (Today)", "ગઈકાલે (Yesterday)", "આવતીકાલે (Tomorrow)", "રવિવારે"], ans: 1 },
-                { q: "'Last year' નો ગુજરાતી અર્થ શું થાય?", options: ["આવતા વર્ષે", "ગયા વર્ષે", "આ મહિને", "ગયા અઠવાડિયે"], ans: 1 }
+                { q: "What is our real wealth according to the unit? (આ પાઠ મુજબ આપણી સાચી સંપત્તિ શું છે?)", options: ["Money (પૈસા)", "Good Health (સારું સ્વાસ્થ્ય)", "Big House (મોટું ઘર)", "Gold (સોનું)"], ans: 1 },
+                { q: "Which food gives us vitamins and minerals? (કયો ખોરાક આપણને વિટામિન અને ખનિજ આપે છે?)", options: ["Junk food (જંક ફૂડ)", "Green vegetables and fruits (લીલા શાકભાજી અને ફળો)", "Cold drinks (ઠંડા પીણાં)", "Chocolates (ચોકલેટ)"], ans: 1 },
+                { q: "What should we do every morning to stay fit? (ફિટ રહેવા માટે આપણે દરરોજ સવારે શું કરવું જોઈએ?)", options: ["Sleep late (મોડા સુધી સૂવું)", "Exercise and Yoga (કસરત અને યોગ)", "Watch TV (ટીવી જોવું)", "Eat sweets (મીઠાઈ ખાવી)"], ans: 1 },
+                { q: "What is the Gujarati meaning of 'Wealth'? ('Wealth' નો ગુજરાતી અર્થ શું થાય?)", options: ["ગરીબી", "સંપત્તિ / ધન", "બીમારી", "મહેનત"], ans: 1 },
+                { q: "How many glasses of water should we drink daily? (આપણે દરરોજ કેટલા ગ્લાસ પાણી પીવું જોઈએ?)", options: ["1-2 glasses", "8-10 glasses (૮ થી ૧૦ ગ્લાસ)", "Only 1 glass", "No water"], ans: 1 }
             ],
             single: [
-                { q: "'Where were you yesterday?' નો ગુજરાતી અર્થ શું થાય?", a: "તમે ગઈકાલે ક્યાં હતા?" },
-                { q: "'Was' અને 'Were' કયા કાળના ક્રિયાપદો છે?", a: "ભૂતકાળ (Simple Past Tense) ના." },
-                { q: "'I was at home.' નું ગુજરાતી કરો.", a: "હું ઘરે હતો / હતી." },
-                { q: "'They were in the library.' નો અર્થ લખો.", a: "તેઓ પુસ્તકાલયમાં હતા." }
+                { q: "Why is health called wealth? (સ્વાસ્થ્યને સંપત્તિ શા માટે કહેવામાં આવે છે?)", a: "Because a healthy person can enjoy life and work well. (કારણ કે સ્વસ્થ વ્યક્તિ જીવનનો આનંદ માણી શકે છે અને સારું કામ કરી શકે છે.)" },
+                { q: "Write two healthy habits. (બે સારી આદતો લખો.)", a: "1. Wake up early (વહેલા ઊઠવું), 2. Eat balanced diet (સમતોલ આહાર લેવો)." },
+                { q: "What should we avoid eating? (આપણે શું ખાવાનું ટાળવું જોઈએ?)", a: "We should avoid junk food and stale food. (આપણે જંક ફૂડ અને વાસી ખોરાક ટાળવો જોઈએ.)" }
             ],
             paper: [
                 {
-                    section: "વિભાગ A : Was અથવા Were વડે ખાલી જગ્યા પૂરો (Grammar)",
+                    section: "Section A : Write Gujarati meanings of English words (શબ્દાર્થ)",
                     items: [
-                        { q: "1. I _____ in the classroom yesterday.   2. We _____ at the zoo last Sunday.", a: "1. was (એકવચન સાથે)   2. were (બહુવચન સાથે)" },
-                        { q: "3. He _____ sick last week.   4. You _____ absent yesterday.", a: "3. was   4. were" }
+                        { q: "1. Health   2. Wealth   3. Exercise   4. Balanced diet", a: "1. સ્વાસ્થ્ય   2. સંપત્તિ   3. કસરત   4. સમતોલ આહાર" }
                     ]
                 },
                 {
-                    section: "વિભાગ B : અંગ્રેજી શબ્દોના ગુજરાતી અર્થ લખો",
+                    section: "Section B : Fill in the blanks with 'Should' or 'Should not'",
                     items: [
-                        { q: "1. Garden   2. Yesterday   3. Library   4. Circus", a: "1. બગીચો   2. ગઈકાલે   3. પુસ્તકાલય   4. સર્કસ" }
+                        { q: "1. We _______ eat fresh fruits daily.   2. We _______ eat junk food.", a: "1. should (ખાવું જોઈએ)   2. should not (ન ખાવું જોઈએ)" }
                     ]
                 }
             ]
         },
         {
-            title: "[સત્ર 1] Unit 2: Two Moons (બે ચંદ્ર - A Ship of Desert)",
+            title: "[સત્ર 1] Unit 2: Manners Matter (સારા સંસ્કાર / શિષ્ટાચાર મહત્વના છે)",
             mcq: [
-                { q: "'Ship of the desert' (રણનું વહાણ) કોને કહેવામાં આવે છે?", options: ["ઘોડો (Horse)", "ઊંટ (Camel)", "હાથી (Elephant)", "સિંહ (Lion)"], ans: 1 },
-                { q: "ઊંટ એકસાથે કેટલા બોટલ પાણી પી શકે છે?", options: ["૫૦ બોટલ", "૧૦૦ બોટલ", "૨૦૦ બોટલ", "૧૦ બોટલ"], ans: 2 },
-                { q: "'Thorns' નો ગુજરાતી અર્થ શું થાય?", options: ["પાંદડાં", "કાંટા", "ફૂલો", "મૂળ"], ans: 1 },
-                { q: "'Hump' (ખૂંધ) નો ઉપયોગ ઊંટ શા માટે કરે છે?", options: ["ખોરાકનો સંગ્રહ કરવા", "પાણી પીવા", "દોડવા", "સૂવા"], ans: 0 },
-                { q: "'King of the forest' (જંગલનો રાજા) કોણ છે?", options: ["વાઘ (Tiger)", "સિંહ (Lion)", "હાથી (Elephant)", "ચિત્તો (Leopard)"], ans: 1 }
+                { q: "Which magic word do we use when someone helps us? (કોઈ આપણી મદદ કરે ત્યારે કયો જાદુઈ શબ્દ વાપરીએ છીએ?)", options: ["Sorry (માફ કરશો)", "Thank you (આભાર)", "Please (કૃપા કરીને)", "Excuse me"], ans: 1 },
+                { q: "What do we say when we make a mistake? (આપણાથી ભૂલ થાય ત્યારે આપણે શું કહીએ છીએ?)", options: ["Thank you", "Sorry (માફ કરશો)", "Welcome", "Hello"], ans: 1 },
+                { q: "What should we say before asking for something? (કંઈક માંગતા પહેલા શું કહેવું જોઈએ?)", options: ["Please (કૃપા કરીને)", "Goodbye", "Sorry", "Stop"], ans: 0 },
+                { q: "What is the meaning of 'Manners'? ('Manners' નો ગુજરાતી અર્થ શું થાય?)", options: ["શિષ્ટાચાર / સારી રીતભાત", "ગુસ્સો", "રમત", "ભણતર"], ans: 0 },
+                { q: "How should we behave with elders? (આપણે વડીલો સાથે કેવું વર્તન કરવું જોઈએ?)", options: ["Rudely (તોછડાઈથી)", "Politely and respectfully (નમ્રતા અને આદરથી)", "Loudly (મોટેથી)", "Carelessly"], ans: 1 }
             ],
             single: [
-                { q: "'Desert' નો ગુજરાતી અર્થ શું થાય?", a: "રણ (રેતાળ પ્રદેશ)." },
-                { q: "ઊંટની ચામડી કેવી હોય છે? (How is the camel's skin?)", a: "જાડી (Thick)." },
-                { q: "ઊંટ પાણી વગર કેટલા અઠવાડિયા સુધી રહી શકે છે?", a: "બે અઠવાડિયા (Two weeks) સુધી." },
-                { q: "'Padded feet' નો ગુજરાતી અર્થ શું થાય?", a: "ગાદીવાળા પગ." }
+                { q: "Write three magic words of good manners. (સારા શિષ્ટાચારના ત્રણ જાદુઈ શબ્દો લખો.)", a: "Please (કૃપા કરીને), Sorry (માફ કરશો), and Thank you (આભાર)." },
+                { q: "What do we say when someone says 'Thank you' to us? (કોઈ આપણને 'Thank you' કહે ત્યારે શું જવાબ આપવો જોઈએ?)", a: "You are welcome. (તમારું સ્વાગત છે.)" },
+                { q: "What is the opposite of 'Polite'? ('Polite' નો વિરોધી શબ્દ શું થાય?)", a: "Rude / Impolite (અવિવેકી / તોછડું)." }
             ],
             paper: [
                 {
-                    section: "વિભાગ A : ખરાં (True) કે ખોટાં (False) જણાવો",
+                    section: "Section A : Match the situation with Magic Words (જોડકાં)",
                     items: [
-                        { q: "1. The camel is called the ship of the desert.   2. Thorns prick the camel's thick tongue.", a: "1. True (ખરું)   2. False (ખોટું - કાંટા ઊંટની જાડી જીભને વાગતા નથી)" }
-                    ]
-                },
-                {
-                    section: "વિભાગ B : નીચેના પ્રશ્નોના જવાબ લખો (Q & A)",
-                    items: [
-                        { q: "Where does the camel store food? (ઊંટ ખોરાકનો સંગ્રહ ક્યાં કરે છે?)", a: "The camel stores food in its hump. (ઊંટ તેની ખૂંધમાં ખોરાકનો સંગ્રહ કરે છે.)" }
+                        { q: "1. You hurt someone by mistake   2. You receive a gift   3. You want a pencil", a: "1. Sorry   2. Thank you   3. Please give me a pencil" }
                     ]
                 }
             ]
         },
         {
-            title: "[સત્ર 1] Unit 3: Fought and Won (લડ્યા અને જીત્યા)",
+            title: "[સત્ર 1] Unit 3: Strength of Nature (પ્રકૃતિની શક્તિ)",
             mcq: [
-                { q: "બિરજુ કેવો છોકરો હતો? (What kind of boy was Birju?)", options: ["બહાદુર (Brave)", "ડરપોક (Coward)", "આળસુ (Lazy)", "ક્રૂર (Cruel)"], ans: 1 },
-                { q: "'Dacoits' નો ગુજરાતી અર્થ શું થાય?", options: ["સૈનિકો", "ડાકુઓ / લૂંટારા", "વેપારીઓ", "ખેડૂતો"], ans: 1 },
-                { q: "બિરજુએ ડાકુઓને પકડવા માટે શાનો ઉપયોગ કર્યો?", options: ["તલવાર (Sword)", "વાઘ", "તાર (Wire) અને યુક્તિ", "બંદૂક"], ans: 2 },
-                { q: "'Sarpanch' નો ગુજરાતી અર્થ શું થાય?", options: ["ગામના મુખી / સરપંચ", "શિક્ષક", "ડૉક્ટર", "પોલીસ"], ans: 0 },
-                { q: "'Fought' કયા ક્રિયાપદનું ભૂતકાળનું રૂપ છે?", options: ["Fight (લડવું)", "Find (શોધવું)", "Fly (ઊડવું)", "Fall (પડવું)"], ans: 0 }
+                { q: "What gives us light, heat, and energy on Earth? (પૃથ્વી પર આપણને પ્રકાશ, ગરમી અને ઊર્જા કોણ આપે છે?)", options: ["The Moon (ચંદ્ર)", "The Sun (સૂર્ય)", "The Stars (તારા)", "Clouds (વાદળો)"], ans: 1 },
+                { q: "How do trees help us? (વૃક્ષો આપણને કેવી રીતે મદદ કરે છે?)", options: ["They give oxygen and rain (ઓક્સિજન અને વરસાદ આપે છે)", "They create pollution", "They block roads", "None of these"], ans: 0 },
+                { q: "What is the meaning of 'Nature'? ('Nature' નો ગુજરાતી અર્થ શું થાય?)", options: ["પ્રકૃતિ / કુદરત", "શહેર", "યંત્ર", "વિજ્ઞાન"], ans: 0 },
+                { q: "Which gas do trees absorb from the air? (વૃક્ષો હવામાંથી કયો વાયુ શોષી લે છે?)", options: ["Oxygen", "Carbon dioxide (કાર્બન ડાયોક્સાઇડ)", "Nitrogen", "Hydrogen"], ans: 1 },
+                { q: "What happens if we cut too many trees? (જો આપણે વધુ પડતા વૃક્ષો કાપીએ તો શું થાય?)", options: ["More rain", "Global warming and less rain (ગરમી વધે અને વરસાદ ઘટે)", "More oxygen", "Cool weather"], ans: 1 }
             ],
             single: [
-                { q: "'Brave' અને 'Coward' નો ગુજરાતી અર્થ લખો.", a: "Brave = બહાદુર, Coward = ડરપોક." },
-                { q: "બિરજુ કયા ગામમાં રહેતો હતો?", a: "સુરજપુર (Surajpur) ગામમાં." },
-                { q: "'Surajpur was a small village.' નો ગુજરાતી અર્થ કરો.", a: "સુરજપુર એક નાનું ગામ હતું." },
-                { q: "ડાકુઓએ સરપંચને શું મોકલ્યું હતું?", a: "ધમકીભરી ચિઠ્ઠી (A note)." }
+                { q: "Name four elements of nature. (પ્રકૃતિના ચાર તત્વોના નામ લખો.)", a: "Sun (સૂર્ય), Water (પાણી), Air (હવા), and Trees (વૃક્ષો)." },
+                { q: "Why should we save water? (આપણે પાણી શા માટે બચાવવું જોઈએ?)", a: "Because water is essential for all living beings. (કારણ કે પાણી બધા સજીવો માટે અનિવાર્ય છે.)" },
+                { q: "What is the meaning of 'Strength'? ('Strength' નો અર્થ શું થાય?)", a: "શક્તિ / તાકાત." }
             ],
             paper: [
                 {
-                    section: "વિભાગ A : ભૂતકાળના રૂપો લખો (Past Tense Forms)",
+                    section: "Section A : Write True or False (ખરાં કે ખોટાં જણાવો)",
                     items: [
-                        { q: "1. Fight ➔ _____   2. Win ➔ _____   3. Catch ➔ _____   4. Come ➔ _____", a: "1. Fought   2. Won   3. Caught   4. Came" }
-                    ]
-                },
-                {
-                    section: "વિભાગ B : નીચેના પ્રશ્નોના જવાબ લખો",
-                    items: [
-                        { q: "How many young men did Birju ask for? (બિરજુએ કેટલા યુવાનો માંગ્યા?)", a: "Birju asked for ten strong young men. (બિરજુએ દસ મજબૂત યુવાનો માંગ્યા.)" }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 1] Unit 4: Watch Your Watch (તમારી ઘડિયાળ જુઓ)",
-            mcq: [
-                { q: "'The Sparrow's Swing' - 'Sparrow' નો ગુજરાતી અર્થ શું થાય?", options: ["કાગડો", "ચકલી", "પોપટ", "કબૂતર"], ans: 1 },
-                { q: "ઘડિયાળમાં નાનો કાંટો શું બતાવે છે?", options: ["મિનિટ", "કલાક (Hour)", "સેકન્ડ", "તારીખ"], ans: 1 },
-                { q: "'Half past three' એટલે ઘડિયાળમાં કેટલા વાગ્યા કહેવાય?", options: ["૩:૩૦ (સાડા ત્રણ)", "૩:૧૫ (સવા ત્રણ)", "૨:૪૫ (પોણા ત્રણ)", "૩:૦૦ (ત્રણ)"], ans: 0 },
-                { q: "'Quarter past five' એટલે કેટલા વાગ્યા?", options: ["૫:૧૫ (સવા પાંચ)", "૫:૩૦ (સાડા પાંચ)", "૪:૪૫ (પોણા પાંચ)", "૫:૦૦ (પાંચ)"], ans: 0 },
-                { q: "'Quarter to eight' નો ગુજરાતી સમય શું થાય?", options: ["૭:૪૫ (પોણા આઠ)", "૮:૧૫ (સવા આઠ)", "૮:૩૦ (સાડા આઠ)", "૮:૦૦ (આઠ)"], ans: 0 }
-            ],
-            single: [
-                { q: "'Swing' નો ગુજરાતી અર્થ શું થાય?", a: "હિંચકો." },
-                { q: "૧ કલાકમાં કેટલી મિનિટ હોય છે?", a: "૬૦ મિનિટ (Sixty minutes)." },
-                { q: "'Ten o'clock' એટલે કેટલા વાગ્યા?", a: "બરાબર ૧૦ વાગ્યા." },
-                { q: "'Clock' અને 'Watch' વચ્ચે શું તફાવત છે?", a: "Clock = દીવાલ ઘડિયાળ, Watch = કાંડા ઘડિયાળ." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : સમયને અંગ્રેજી શબ્દોમાં લખો (Time in Words)",
-                    items: [
-                        { q: "1. 4:30   2. 6:15   3. 9:45", a: "1. Half past four   2. Quarter past six   3. Quarter to ten" }
+                        { q: "1. Trees give us oxygen.   2. We should waste water.", a: "1. True (ખરું)   2. False (ખોટું)" }
                     ]
                 }
             ]
         },
 
         {
-            title: "[સત્ર 2] Unit 1: Taste of India (ભારતનો સ્વાદ - Avial)",
+            title: "[સત્ર 1] Unit 4: Circle of Love (પ્રેમનું વર્તુળ / પરિવાર)",
             mcq: [
-                { q: "ત્રાવણકોરના મહારાજાએ શાનું આયોજન કર્યું હતું?", options: ["ભવ્ય ભોજન સમારંભ (Grand dinner)", "રમતગમત", "સંગીત સંધ્યા", "મેળો"], ans: 0 },
-                { q: "રસોઈયાએ વધેલા શાકભાજીના ટુકડામાંથી કઈ નવી વાનગી બનાવી?", options: ["અવિયલ (Avial)", "ખીચડી", "ઢોસા", "લાડુ"], ans: 0 },
-                { q: "'Vegetable scraps' નો ગુજરાતી અર્થ શું થાય?", options: ["શાકભાજીના વધેલા ટુકડા", "ફળોનો રસ", "મીઠાઈ", "અનાજ"], ans: 0 },
-                { q: "'Curry leaves' એટલે શું?", options: ["મીઠો લીમડો (કઢીપત્તા)", "તુલસી", "ફુદીનો", "ધાણા"], ans: 0 },
-                { q: "અવિયલ (Avial) કયા રાજ્યની પ્રખ્યાત વાનગી બની?", options: ["કેરળ (Kerala)", "ગુજરાત", "પંજાબ", "રાજસ્થાન"], ans: 0 }
+                { q: "Who are our first teachers in life? (જીવનમાં આપણા પ્રથમ શિક્ષક કોણ હોય છે?)", options: ["Friends (મિત્રો)", "Parents (માતા-પિતા)", "Neighbours (પડોશીઓ)", "Shopkeepers"], ans: 1 },
+                { q: "What binds a family together? (પરિવારને એકસાથે શું જોડી રાખે છે?)", options: ["Love and care (પ્રેમ અને કાળજી)", "Anger (ગુસ્સો)", "Money only", "Fighting"], ans: 0 },
+                { q: "Who tells us moral stories at home? (ઘરે આપણને બોધપાઠ આપતી વાર્તાઓ કોણ કહે છે?)", options: ["Grandparents (દાદા-દાદી)", "Strangers", "Postman", "Driver"], ans: 0 },
+                { q: "What is the Gujarati meaning of 'Affection'? ('Affection' નો અર્થ શું થાય?)", options: ["સ્નેહ / લાગણી", "નફરત", "ભય", "દુઃખ"], ans: 0 }
             ],
             single: [
-                { q: "'Delicious' નો ગુજરાતી અર્થ શું થાય?", a: "સ્વાદિષ્ટ." },
-                { q: "રસોઈયાએ શાકભાજીમાં કયું તેલ રેડ્યું હતું?", a: "નાળિયેરનું તેલ (Coconut oil)." },
-                { q: "'Curd' અને 'Garlic' નો ગુજરાતી અર્થ લખો.", a: "Curd = દહીં, Garlic = લસણ." },
-                { q: "'Feast' નો અર્થ શું થાય?", a: "મિજબાની / ભોજન સમારંભ." }
+                { q: "What makes a family happy? (પરિવારને શું ખુશ રાખે છે?)", a: "Sharing, caring, and helping each other. (એકબીજાને મદદ કરવી અને પ્રેમથી રહેવું.)" },
+                { q: "Write names of family members in English. (પરિવારના સભ્યોના નામ લખો.)", a: "Father, Mother, Grandfather, Grandmother, Brother, and Sister." },
+                { q: "What is the opposite of 'Love'? ('Love' નો વિરોધી શબ્દ શું થાય?)", a: "Hate (નફરત)." }
             ],
             paper: [
                 {
-                    section: "વિભાગ A : મસાલા અને વાનગીના નામ (અંગ્રેજી + ગુજરાતી)",
+                    section: "Section A : Write Opposite Words (વિરોધી શબ્દો લખો)",
                     items: [
-                        { q: "1. Coconut   2. Curd   3. Garlic   4. Green chillies", a: "1. નાળિયેર   2. દહીં   3. લસણ   4. લીલા મરચાં" }
-                    ]
-                },
-                {
-                    section: "વિભાગ B : નીચેના પ્રશ્નોના જવાબ લખો",
-                    items: [
-                        { q: "Who ordered a grand dinner? (ભવ્ય ભોજનનો હુકમ કોણે કર્યો હતો?)", a: "The Maharaja of Travancore ordered a grand dinner." }
+                        { q: "1. Love × _____   2. Happy × _____   3. Give × _____", a: "1. Hate   2. Sad   3. Take" }
                     ]
                 }
             ]
         },
         {
-            title: "[સત્ર 2] Unit 2: A Ship Can Walk (વહાણ ચાલી શકે છે)",
+            title: "[સત્ર 1] Unit 5: Around the World (વિશ્વની સફર)",
             mcq: [
-                { q: "કયું પ્રાણી કાંટા ખાઈ શકે છે?", options: ["ઊંટ (Camel)", "સિંહ (Lion)", "ગાય (Cow)", "બકરી (Goat)"], ans: 0 },
-                { q: "'Roar' (ગર્જના કરવી) કોનો અવાજ છે?", options: ["સિંહ (Lion)", "કૂતરો (Dog)", "બિલાડી (Cat)", "ઘોડો (Horse)"], ans: 0 },
-                { q: "'Fortnight' એટલે કેટલા દિવસનો સમય?", options: ["૧૫ દિવસ (બે અઠવાડિયા)", "૭ દિવસ", "૩૦ દિવસ", "૧૦ દિવસ"], ans: 0 },
-                { q: "જંગલનો રાજા કોણ છે અને રણનું વહાણ કોણ છે?", options: ["સિંહ અને ઊંટ", "વાઘ અને ઘોડો", "હાથી અને ઊંટ", "ચિત્તો અને ગધેડો"], ans: 0 }
+                { q: "Which is the largest continent in the world? (વિશ્વનો સૌથી મોટો ખંડ કયો છે?)", options: ["Africa (આફ્રિકા)", "Asia (એશિયા)", "Europe (યુરોપ)", "Australia (ઓસ્ટ્રેલિયા)"], ans: 1 },
+                { q: "In which continent is India located? (ભારત કયા ખંડમાં આવેલું છે?)", options: ["Asia (એશિયા)", "Africa", "America", "Europe"], ans: 0 },
+                { q: "Which monument in India is one of the Seven Wonders of the World? (ભારતનું કયું સ્મારક વિશ્વની સાત અજાયબીઓમાંનું એક છે?)", options: ["Red Fort", "Taj Mahal (તાજમહેલ)", "Qutub Minar", "Gateway of India"], ans: 1 },
+                { q: "What is the meaning of 'Globe'? ('Globe' નો ગુજરાતી અર્થ શું થાય?)", options: ["પૃથ્વીનો ગોળો", "ચંદ્ર", "સૂર્ય", "નકશો"], ans: 0 }
             ],
             single: [
-                { q: "'Mane' નો ગુજરાતી અર્થ શું થાય?", a: "કેશવાળી (સિંહની ગરદન પરના વાળ)." },
-                { q: "'Interrupt' નો અર્થ શું થાય?", a: "વચ્ચે બોલવું / ખલેલ પહોંચાડવી." },
-                { q: "ઊંટ એક કલાકમાં રણમાં કેટલું ચાલી શકે છે?", a: "લગભગ ૮૦ કિમી (80 km) જેટલું." }
+                { q: "How many continents are there in the world? (વિશ્વમાં કુલ કેટલા ખંડો છે?)", a: "Seven continents (સાત ખંડો)." },
+                { q: "What is the capital of India? (ભારતની રાજધાની કઈ છે?)", a: "New Delhi (નવી દિલ્હી)." },
+                { q: "Why do people travel around the world? (લોકો વિશ્વની મુસાફરી શા માટે કરે છે?)", a: "To see new places and learn about different cultures. (નવા સ્થળો જોવા અને વિવિધ સંસ્કૃતિઓ જાણવા માટે.)" }
             ],
             paper: [
                 {
-                    section: "વિભાગ A : વિશેષણોની સરખામણી (Degrees of Comparison)",
+                    section: "Section A : Write names of Continents (ખંડોના નામ લખો)",
                     items: [
-                        { q: "1. Fast ➔ Faster ➔ _______   2. Thick ➔ Thicker ➔ _______", a: "1. Fastest   2. Thickest" }
+                        { q: "Write any four continents of the world. (વિશ્વના કોઈ પણ ચાર ખંડોના નામ લખો.)", a: "1. Asia (એશિયા), 2. Europe (યુરોપ), 3. Africa (આફ્રિકા), 4. Australia (ઓસ્ટ્રેલિયા)" }
+                    ]
+                }
+            ]
+        },
+
+        {
+            title: "[સત્ર 2] Unit 6: Unity in Diversity (વિવિધતામાં એકતા)",
+            mcq: [
+                { q: "What is the famous slogan about India's culture? (ભારતની સંસ્કૃતિ વિશેનું પ્રખ્યાત સૂત્ર કયું છે?)", options: ["Unity in Diversity (વિવિધતામાં એકતા)", "Work is Worship", "Time is Money", "Health is Wealth"], ans: 0 },
+                { q: "Which festival is known as the 'Festival of Lights'? (કયો તહેવાર 'પ્રકાશના પર્વ' તરીકે ઓળખાય છે?)", options: ["Holi (હોળી)", "Diwali (દિવાળી)", "Eid (ઈદ)", "Onam (ઓણમ)"], ans: 1 },
+                { q: "What is the meaning of 'Diversity'? ('Diversity' નો ગુજરાતી અર્થ શું થાય?)", options: ["વિવિધતા / ભિન્નતા", "સમાનતા", "એકતા", "શાંતિ"], ans: 0 },
+                { q: "Garba is the famous folk dance of which state? (ગરબા કયા રાજ્યનું પ્રખ્યાત લોકનૃત્ય છે?)", options: ["Punjab (પંજાબ)", "Gujarat (ગુજરાત)", "Kerala (કેરળ)", "Assam (આસામ)"], ans: 1 }
+            ],
+            single: [
+                { q: "Why is India called a land of 'Unity in Diversity'? (ભારતને 'વિવિધતામાં એકતા' ધરાવતો દેશ શા માટે કહેવાય છે?)", a: "Because people of different religions, languages, and cultures live together peacefully. (કારણ કે વિવિધ ધર્મ, ભાષા અને સંસ્કૃતિના લોકો શાંતિથી સાથે રહે છે.)" },
+                { q: "Name four national or regional festivals of India. (ભારતના ચાર તહેવારોના નામ લખો.)", a: "Diwali, Holi, Eid, and Christmas." }
+            ],
+            paper: [
+                {
+                    section: "Section A : Match States with their Folk Dances (જોડકાં)",
+                    items: [
+                        { q: "1. Gujarat   2. Punjab   3. Kerala   4. Maharashtra", a: "1. Garba   2. Bhangra   3. Kathakali   4. Lavani" }
                     ]
                 }
             ]
         },
         {
-            title: "[સત્ર 2] Unit 3: In Future (ભવિષ્યમાં - Good Citizens)",
+            title: "[સત્ર 2] Unit 7: Be a Champion (ચેમ્પિયન બનો)",
             mcq: [
-                { q: "સિદ્ધાર્થ ભવિષ્યમાં શું બનવા માંગે છે?", options: ["શિક્ષક (Teacher)", "ડૉક્ટર (Doctor)", "વૈજ્ઞાનિક (Scientist)", "પાયલોટ (Pilot)"], ans: 0 },
-                { q: "ઈવા ભવિષ્યમાં શું બનવા માંગે છે?", options: ["ટ્રેકિંગ ઓર્ગેનાઈઝર (Trekking organizer)", "નર્સ", "વકીલ", "પોલીસ"], ans: 0 },
-                { q: "નિતિન શું બનવા માંગે છે?", options: ["ખેડૂત (Farmer)", "ડ્રાઈવર", "દુકાનદાર", "એન્જિનિયર"], ans: 0 },
-                { q: "'Will' અને 'Shall' કયા કાળમાં વપરાય છે?", options: ["ભવિષ્યકાળ (Simple Future Tense)", "ભૂતકાળ", "વર્તમાનકાળ", "એકપણ નહીં"], ans: 0 }
+                { q: "What qualities are needed to become a true champion? (સાચા ચેમ્પિયન બનવા માટે કયા ગુણો જરૂરી છે?)", options: ["Hard work and dedication (સખત મહેનત અને સમર્પણ)", "Laziness (આળસ)", "Anger (ગુસ્સો)", "Giving up easily (હાર માની લેવી)"], ans: 0 },
+                { q: "What is the Gujarati meaning of 'Champion'? ('Champion' નો અર્થ શું થાય?)", options: ["વિજેતા / શ્રેષ્ઠ ખેલાડી", "દર્શક", "હારનાર", "મિત્ર"], ans: 0 },
+                { q: "Which sport is Sachin Tendulkar famous for? (સચિન તેંડુલકર કઈ રમત માટે પ્રખ્યાત છે?)", options: ["Hockey (હોકી)", "Cricket (ક્રિકેટ)", "Badminton (બેડમિન્ટન)", "Chess (શતરંજ)"], ans: 1 },
+                { q: "What does 'Practice makes a man perfect' mean? (આ કહેવતનો અર્થ શું થાય?)", options: ["મહાવરો માણસને નિપુણ બનાવે છે", "સમય કોઈની રાહ જોતો નથી", "સંપ ત્યાં જંપ", "આરોગ્ય એ જ સંપત્તિ"], ans: 0 }
             ],
             single: [
-                { q: "'Environment' નો ગુજરાતી અર્થ શું થાય?", a: "પર્યાવરણ." },
-                { q: "'Organic farming' એટલે શું?", a: "સજીવ ખેતી (રાસાયણિક ખાતર વગરની ખેતી)." },
-                { q: "'I will become a doctor.' નું ગુજરાતી કરો.", a: "હું ડૉક્ટર બનીશ." }
+                { q: "What should we learn from defeat in a game? (રમતમાં હાર થાય ત્યારે આપણે શું શીખવું જોઈએ?)", a: "We should learn from our mistakes and try harder next time. (આપણી ભૂલોમાંથી શીખવું જોઈએ અને ફરી વધુ મહેનત કરવી જોઈએ.)" },
+                { q: "Name two outdoor games and two indoor games. (બે મેદાની અને બે ઘરની અંદર રમાતી રમતોના નામ લખો.)", a: "Outdoor: Cricket, Kabaddi; Indoor: Chess, Carrom." }
             ],
             paper: [
                 {
-                    section: "વિભાગ A : ભવિષ્યકાળ (will) વડે ખાલી જગ્યા પૂરો",
+                    section: "Section A : Write Gujarati meanings of Sports words",
                     items: [
-                        { q: "1. Tomorrow we _______ go to Rajkot.   2. She _______ sing a song.", a: "1. will   2. will" }
+                        { q: "1. Victory   2. Defeat   3. Team spirit   4. Courage", a: "1. વિજય   2. હાર   3. ટીમ ભાવના   4. હિંમત" }
                     ]
                 }
             ]
         },
         {
-            title: "[સત્ર 2] Unit 4: Will You Wake Up? (શું તમે જાગશો?)",
+            title: "[સત્ર 2] Unit 8: I am Capable (હું સક્ષમ છું)",
             mcq: [
-                { q: "મોટું વાંદરું (Big monkey) શું કરી રહ્યું હતું?", options: ["સૂઈ રહ્યું હતું (Sleeping)", "નાચી રહ્યું હતું", "ખાઈ રહ્યું હતું", "કૂદી રહ્યું હતું"], ans: 0 },
-                { q: "'Wake up' નો ગુજરાતી અર્થ શું થાય?", options: ["જાગવું / ઊઠવું", "સૂઈ જવું", "બેસવું", "દોડવું"], ans: 0 },
-                { q: "'Chattering' કોનો અવાજ છે?", options: ["વાંદરાઓનો (Monkeys)", "પક્ષીઓનો", "હાથીનો", "સિંહનો"], ans: 0 },
-                { q: "'Naughty' નો ગુજરાતી અર્થ શું થાય?", options: ["તોફાની", "શાંત", "હોશિયાર", "ડરપોક"], ans: 0 }
+                { q: "What is the meaning of 'Capable'? ('Capable' નો ગુજરાતી અર્થ શું થાય?)", options: ["સક્ષમ / લાયક", "અશક્ત", "ડરપોક", "આળસુ"], ans: 0 },
+                { q: "What gives us self-confidence? (આપણને આત્મવિશ્વાસ શેનાથી મળે છે?)", options: ["Positive thinking and practice (હકારાત્મક વિચાર અને મહાવરો)", "Fear (ડર)", "Complaining (ફરિયાદ કરવી)", "Sleeping"], ans: 0 },
+                { q: "Which modal verb shows ability in 'I ___ swim'? ('હું તરી શકું છું' માટે કયો શબ્દ વપરાય?)", options: ["can", "cannot", "must not", "should not"], ans: 0 },
+                { q: "What is the opposite of 'Capable'? ('Capable' નો વિરોધી શબ્દ શું થાય?)", options: ["Incapable (અસક્ષમ)", "Strong (મજબૂત)", "Smart (હોશિયાર)", "Brave (બહાદુર)"], ans: 0 }
             ],
             single: [
-                { q: "'Tail' નો ગુજરાતી અર્થ શું થાય?", a: "પૂંછડી." },
-                { q: "'Branch' એટલે શું?", a: "ઝાડની ડાળી." },
-                { q: "'Wake up' નો વિરોધી શબ્દ (Opposite) શું થાય?", a: "Sleep (સૂઈ જવું)." }
+                { q: "What does 'I am capable' mean? ('I am capable' નો અર્થ શું થાય?)", a: "It means I have the ability and confidence to do good work. (તેનો અર્થ છે કે મારામાં સારું કામ કરવાની ક્ષમતા અને આત્મવિશ્વાસ છે.)" },
+                { q: "Make two sentences using 'can'. ('can' નો ઉપયોગ કરીને બે વાક્યો બનાવો.)", a: "1. I can speak English.   2. Birds can fly in the sky." }
             ],
             paper: [
                 {
-                    section: "વિભાગ A : વિરોધી શબ્દો લખો (Opposite Words)",
+                    section: "Section A : Fill in the blanks with 'can' or 'cannot'",
                     items: [
-                        { q: "1. Big × _____   2. Up × _____   3. Day × _____   4. Laugh × _____", a: "1. Small   2. Down   3. Night   4. Cry" }
+                        { q: "1. A fish _______ swim in water.   2. An elephant _______ fly in the sky.", a: "1. can (તરી શકે છે)   2. cannot (ઊડી શકતો નથી)" }
+                    ]
+                }
+            ]
+        },
+
+        {
+            title: "[સત્ર 2] Unit 9: Techno-Tour (ટેકનો-ટૂર / વિજ્ઞાન અને ટેકનોલોજી)",
+            mcq: [
+                { q: "Which device helps us search information on the internet? (ઇન્ટરનેટ પર માહિતી શોધવા કયું સાધન મદદ કરે છે?)", options: ["Computer and Smartphone (કમ્પ્યુટર અને સ્માર્ટફોન)", "Hammer (હથોડી)", "Bicycle (સાયકલ)", "Clock (ઘડિયાળ)"], ans: 0 },
+                { q: "What is the full form of 'e-mail'? ('e-mail' નું પૂરું નામ શું છે?)", options: ["Electronic Mail (ઇલેક્ટ્રોનિક મેઇલ)", "Easy Mail", "English Mail", "Express Mail"], ans: 0 },
+                { q: "How should we use technology? (આપણે ટેકનોલોજીનો ઉપયોગ કેવી રીતે કરવો જોઈએ?)", options: ["Wisely and safely (સમજદારીપૂર્વક અને સુરક્ષિત રીતે)", "Carelessly", "All day without rest", "To harm others"], ans: 0 },
+                { q: "What is the meaning of 'Tour'? ('Tour' નો ગુજરાતી અર્થ શું થાય?)", options: ["પ્રવાસ / મુલાકાત", "ઘર", "પરીક્ષા", "પુસ્તક"], ans: 0 }
+            ],
+            single: [
+                { q: "Name three modern gadgets. (ત્રણ આધુનિક ગેજેટ્સના નામ લખો.)", a: "Smartphone, Laptop, and Tablet." },
+                { q: "Write one advantage of the internet in education. (શિક્ષણમાં ઇન્ટરનેટનો એક ફાયદો લખો.)", a: "Students can learn new topics and watch educational videos easily. (વિદ્યાર્થીઓ નવા વિષયો સરળતાથી શીખી શકે છે.)" }
+            ],
+            paper: [
+                {
+                    section: "Section A : Write uses of Technology (ટેકનોલોજીના ઉપયોગો)",
+                    items: [
+                        { q: "1. Computer   2. GPS   3. Internet", a: "1. Data processing & learning   2. Finding directions (રસ્તો શોધવા)   3. Online communication & information" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "[સત્ર 2] Unit 10: School of Skills (કૌશલ્યોની શાળા)",
+            mcq: [
+                { q: "What do we learn in a 'School of Skills'? ('કૌશલ્યોની શાળા' માં આપણે શું શીખીએ છીએ?)", options: ["Practical life skills and creativity (વ્યવહારુ જીવન કૌશલ્યો અને સર્જનાત્મકતા)", "Only sleeping", "Fighting", "Wasting time"], ans: 0 },
+                { q: "What is the Gujarati meaning of 'Skill'? ('Skill' નો અર્થ શું થાય?)", options: ["કૌશલ્ય / આવડત", "પગાર", "રજા", "ભૂલ"], ans: 0 },
+                { q: "Which of the following is a useful skill? (નીચેનામાંથી કયું એક ઉપયોગી કૌશલ્ય છે?)", options: ["Communication and teamwork (વાતચીત અને ટીમવર્ક)", "Being lazy", "Telling lies", "Breaking things"], ans: 0 }
+            ],
+            single: [
+                { q: "Why are life skills important for students? (વિદ્યાર્થીઓ માટે જીવન કૌશલ્યો શા માટે મહત્વના છે?)", a: "Because skills help us solve real-life problems and become independent. (કારણ કે કૌશલ્યો આપણને જીવનની સમસ્યાઓ ઉકેલવામાં અને આત્મનિર્ભર બનવામાં મદદ કરે છે.)" },
+                { q: "Name three creative skills. (ત્રણ સર્જનાત્મક કૌશલ્યોના નામ લખો.)", a: "Drawing (ચિત્રકામ), Gardening (બાગકામ), and Craft making (હસ્તકલા)." }
+            ],
+            paper: [
+                {
+                    section: "Section A : Match Skills with Activities (જોડકાં)",
+                    items: [
+                        { q: "1. Gardening   2. Painting   3. Public Speaking", a: "1. Planting trees   2. Drawing with colours   3. Speaking confidently" }
+                    ]
+                }
+            ]
+        },
+        {
+            title: "[સત્ર 2] Supplementary Reading (1 to 5 Stories)",
+            mcq: [
+                { q: "In the story '17 Camels', how were the camels divided among three sons? ('17 Camels' વાર્તામાં ઊંટ કેવી રીતે વહેંચાયા?)", options: ["With the help of a wise man's 1 extra camel (બુદ્ધિશાળી માણસના ૧ વધારાના ઊંટની મદદથી)", "By selling all camels", "By fighting", "They were not divided"], ans: 0 },
+                { q: "In 'Onam', which state celebrates the Onam festival? ('Onam' તહેવાર કયા રાજ્યમાં ઉજવાય છે?)", options: ["Kerala (કેરળ)", "Gujarat (ગુજરાત)", "Rajasthan (રાજસ્થાન)", "Bihar (બિહાર)"], ans: 0 },
+                { q: "What is the famous boat race during Onam called? (ઓણમ દરમિયાન યોજાતી પ્રખ્યાત નૌકા સ્પર્ધાને શું કહેવાય છે?)", options: ["Vallam Kali (વલ્લમ કલી)", "Kite festival", "Car race", "Horse race"], ans: 0 },
+                { q: "What is the meaning of 'Witty' in 'Witty Simpleton'? ('Witty' નો ગુજરાતી અર્થ શું થાય?)", options: ["ચતુર / હાજરજવાબી", "મૂર્ખ", "ગુસ્સાવાળો", "ઉદાસ"], ans: 0 }
+            ],
+            single: [
+                { q: "Name the five stories of Supplementary Reading. (Supplementary Reading ની પાંચ વાર્તાઓના નામ લખો.)", a: "1. Rats, Cats and Cows, 2. 17 Camels, 3. A Tough Test, 4. Witty Simpleton, 5. Onam." },
+                { q: "Who was King Mahabali associated with? (રાજા મહાબલી કયા તહેવાર સાથે જોડાયેલા છે?)", a: "Onam festival of Kerala. (કેરળના ઓણમ તહેવાર સાથે.)" }
+            ],
+            paper: [
+                {
+                    section: "Section A : Story Moral & Facts (વાર્તા આધારિત પ્રશ્નો)",
+                    items: [
+                        { q: "1. How many camels were there in the beginning in '17 Camels'?   2. Where is Onam celebrated?", a: "1. 17 camels (17 ઊંટ)   2. In Kerala (કેરળમાં)" }
                     ]
                 }
             ]
         }
     ],
 
-    maths: [
-        {
-            title: "[સત્ર 1] પાઠ 1: સંખ્યા પરિચય",
-            mcq: [
-                { q: "1 મિલિયન (1 Million) બરાબર ભારતીય પદ્ધતિ મુજબ કેટલા લાખ થાય?", options: ["1 લાખ", "10 લાખ", "100 લાખ", "1 કરોડ"], ans: 1 },
-                { q: "રોમન અંકમાં 'L' કઈ સંખ્યા દર્શાવે છે?", options: ["10", "50", "100", "500"], ans: 1 },
-                { q: "4 અંકની સૌથી મોટી સંખ્યા કઈ છે?", options: ["1000", "9999", "9000", "9990"], ans: 1 },
-                { q: "1 કિલોમીટર બરાબર કેટલા મીટર થાય?", options: ["100 મીટર", "1000 મીટર", "10 મીટર", "10,000 મીટર"], ans: 1 }
-            ],
-            single: [
-                { q: "રોમન અંકમાં 'C' અને 'D' ની કિંમત કેટલી થાય?", a: "C = 100 અને D = 500." },
-                { q: "1 કરોડ બરાબર કેટલા મિલિયન થાય?", a: "10 મિલિયન." },
-                { q: "5 અંકની સૌથી નાની સંખ્યા કઈ છે?", a: "10,000 (દસ હજાર)." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : રોમન અંકમાં લખો (2 ગુણ)",
-                    items: [
-                        { q: "1. 49   2. 95   3. 73", a: "1. XLIX   2. XCV   3. LXXIII" }
-                    ]
-                },
-                {
-                    section: "વિભાગ B : વ્યવહારુ દાખલો ગણો (3 ગુણ)",
-                    items: [
-                        { q: "એક વેપારી પાસે ₹78,592 હતા. તેણે ₹1,200 ના એક એવા 40 રેડિયો ખરીદવા ઓર્ડર આપ્યો, તો ખરીદી પછી તેની પાસે કેટલા રૂપિયા બાકી રહે?", a: "40 રેડિયોની કિંમત = 40 × 1200 = ₹48,000; બાકી રકમ = 78,592 - 48,000 = ₹30,592." }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 1] પાઠ 2: પૂર્ણ સંખ્યાઓ",
-            mcq: [
-                { q: "સૌથી નાની પૂર્ણ સંખ્યા (Whole Number) કઈ છે?", options: ["0", "1", "-1", "2"], ans: 0 },
-                { q: "સૌથી નાની પ્રાકૃતિક સંખ્યા (Natural Number) કઈ છે?", options: ["0", "1", "2", "10"], ans: 1 },
-                { q: "સરવાળા માટે તટસ્થ સંખ્યા (Additive Identity) કઈ છે?", options: ["1", "0", "10", "-1"], ans: 1 },
-                { q: "ગુણાકાર માટે તટસ્થ સંખ્યા (Multiplicative Identity) કઈ છે?", options: ["0", "1", "2", "10"], ans: 1 }
-            ],
-            single: [
-                { q: "10999 પછી તરત આવતી પ્રાકૃતિક સંખ્યા કઈ છે?", a: "11000." },
-                { q: "શું દરેક પ્રાકૃતિક સંખ્યા એ પૂર્ણ સંખ્યા છે?", a: "હા, દરેક પ્રાકૃતિક સંખ્યા પૂર્ણ સંખ્યા છે." },
-                { q: "કોઈ પણ સંખ્યાને 0 વડે ભાગતા શું મળે?", a: "અવ્યાખ્યાયિત (શૂન્ય વડે ભાગાકાર શક્ય નથી)." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : ગુણધર્મનો ઉપયોગ કરી સરવાળો-ગુણાકાર કરો (2 ગુણ)",
-                    items: [
-                        { q: "1. 837 + 208 + 363   2. 4 × 166 × 25", a: "1. (837 + 363) + 208 = 1200 + 208 = 1408; 2. (4 × 25) × 166 = 100 × 166 = 16600." }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 1] પાઠ 3: સંખ્યા સાથે રમત",
-            mcq: [
-                { q: "સૌથી નાની અવિભાજ્ય સંખ્યા (Prime Number) કઈ છે?", options: ["1", "2", "3", "5"], ans: 1 },
-                { q: "એકમાત્ર બેકી અવિભાજ્ય સંખ્યા કઈ છે?", options: ["2", "4", "6", "8"], ans: 0 },
-                { q: "કઈ સંખ્યા વિભાજ્ય પણ નથી અને અવિભાજ્ય પણ નથી?", options: ["0", "1", "2", "4"], ans: 1 },
-                { q: "12 અને 18 નો ગુ.સા.અ. (HCF) કેટલો થાય?", options: ["2", "3", "6", "36"], ans: 2 }
-            ],
-            single: [
-                { q: "1 થી 100 વચ્ચે કુલ કેટલી અવિભાજ્ય સંખ્યાઓ આવેલી છે?", a: "25 અવિભાજ્ય સંખ્યાઓ." },
-                { q: "સૌથી નાની વિભાજ્ય સંખ્યા (Composite Number) કઈ છે?", a: "4 (ચાર)." },
-                { q: "જે સંખ્યાના માત્ર બે જ અવયવ (1 અને સંખ્યા પોતે) હોય તેને શું કહેવાય?", a: "અવિભાજ્ય સંખ્યા." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : ગુ.સા.અ. અને લ.સા.અ. શોધો (3 ગુણ)",
-                    items: [
-                        { q: "18, 24 અને 32 નો લ.સા.અ. (LCM) શોધો.", a: "અવિભાજ્ય અવયવીકરણની રીતે લ.સા.અ. = 2 × 2 × 2 × 2 × 2 × 3 × 3 = 288." }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 1] પાઠ 4: ભૂમિતિના પાયાના ખ્યાલો",
-            mcq: [
-                { q: "એક બિંદુમાંથી કેટલી રેખાઓ પસાર થઈ શકે?", options: ["એક", "બે", "અસંખ્ય", "શૂન્ય"], ans: 2 },
-                { q: "બે બિંદુઓમાંથી પસાર થતી કેટલી રેખાઓ દોરી શકાય?", options: ["અનન્ય (માત્ર એક)", "બે", "ત્રણ", "અસંખ્ય"], ans: 0 },
-                { q: "ત્રિકોણના ત્રણેય ખૂણાના માપનો સરવાળો કેટલો થાય?", options: ["90°", "180°", "270°", "360°"], ans: 1 },
-                { q: "વર્તુળની સૌથી મોટી જીવા (Chord) કઈ છે?", options: ["ત્રિજ્યા", "વ્યાસ (Diameter)", "ચાપ", "પરિઘ"], ans: 1 }
-            ],
-            single: [
-                { q: "જેને બે અંત્યબિંદુઓ (End points) હોય તેને શું કહેવાય?", a: "રેખાખંડ (Line Segment)." },
-                { q: "જેને એક જ અંત્યબિંદુ હોય અને બીજી તરફ અનંત સુધી વિસ્તરે તેને શું કહેવાય?", a: "કિરણ (Ray)." },
-                { q: "વર્તુળના વ્યાસ અને ત્રિજ્યા વચ્ચે શું સંબંધ છે?", a: "વ્યાસ = 2 × ત્રિજ્યા." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : ખાલી જગ્યા પૂરો (1 ગુણ)",
-                    items: [
-                        { q: "1. ચતુષ્કોણને _______ બાજુઓ અને _______ વિકર્ણો હોય છે.", a: "4 બાજુઓ અને 2 વિકર્ણો." }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 1] પાઠ 5: પાયાના આકારોની સમજૂતી",
-            mcq: [
-                { q: "સરળકોણ (Straight Angle) નું માપ કેટલું હોય છે?", options: ["90°", "180°", "270°", "360°"], ans: 1 },
-                { q: "180° થી મોટા અને 360° થી નાના ખૂણાને શું કહેવાય?", options: ["લઘુકોણ", "ગુરુકોણ", "પ્રતિબિંબ કોણ (Reflex Angle)", "કાટકોણ"], ans: 2 },
-                { q: "જે ત્રિકોણની ત્રણેય બાજુઓના માપ સરખા હોય તેને શું કહેવાય?", options: ["સમબાજુ ત્રિકોણ", "સમદ્વિબાજુ ત્રિકોણ", "વિષમબાજુ ત્રિકોણ", "કાટકોણ ત્રિકોણ"], ans: 0 }
-            ],
-            single: [
-                { q: "ઘડિયાળનો કાંટો 12 થી શરૂ કરીને ફરી 12 પર આવે તો કેટલા અંશ ફરે?", a: "360° (એક પૂર્ણ આંટો)." },
-                { q: "લંબચોરસના દરેક ખૂણાનું માપ કેટલું હોય છે?", a: "90° (કાટકોણ)." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : ત્રિકોણના પ્રકાર જણાવો (2 ગુણ)",
-                    items: [
-                        { q: "1. બાજુઓ: 7 સેમી, 8 સેમી, 9 સેમી   2. ખૂણા: 90°, 45°, 45°", a: "1. વિષમબાજુ ત્રિકોણ   2. કાટકોણ સમદ્વિબાજુ ત્રિકોણ" }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 1] પાઠ 6: પૂર્ણાંક સંખ્યાઓ",
-            mcq: [
-                { q: "સંખ્યારેખા પર 0 ની ડાબી બાજુ કઈ સંખ્યાઓ આવેલી હોય છે?", options: ["ધન પૂર્ણાંક", "ઋણ પૂર્ણાંક", "અપૂર્ણાંક", "પ્રાકૃતિક"], ans: 1 },
-                { q: "(-5) + (-3) નો સરવાળો કેટલો થાય?", options: ["8", "-8", "2", "-2"], ans: 1 },
-                { q: "-10 અને -2 માં કઈ સંખ્યા મોટી છે?", options: ["-10", "-2", "બંને સરખી", "નક્કી ન થઈ શકે"], ans: 1 }
-            ],
-            single: [
-                { q: "સૌથી મોટો ઋણ પૂર્ણાંક કયો છે?", a: "-1 (માઇનસ એક)." },
-                { q: "(-7) ની વિરોધી સંખ્યા કઈ છે?", a: "+7 (સાત)." },
-                { q: "(-15) + 15 નો જવાબ શું આવે?", a: "0 (શૂન્ય)." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : કિંમત શોધો (2 ગુણ)",
-                    items: [
-                        { q: "1. (-12) + 18   2. (-20) - (-15)", a: "1. +6   2. -20 + 15 = -5" }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 2] પાઠ 7: અપૂર્ણાંક સંખ્યાઓ",
-            mcq: [
-                { q: "જે અપૂર્ણાંકમાં અંશ છેદ કરતાં નાનો હોય તેને શું કહેવાય?", options: ["શુદ્ધ અપૂર્ણાંક", "અશુદ્ધ અપૂર્ણાંક", "મિશ્ર અપૂર્ણાંક", "દશાંશ અપૂર્ણાંક"], ans: 0 },
-                { q: "7/4 ને મિશ્ર અપૂર્ણાંકમાં કેવી રીતે લખાય?", options: ["1 પૂર્ણાંક 3/4", "2 પૂર્ણાંક 1/4", "1 પૂર્ણાંક 1/4", "3 પૂર્ણાંક 1/4"], ans: 0 },
-                { q: "2/5 + 1/5 નો સરવાળો કેટલો થાય?", options: ["3/10", "3/5", "2/25", "1/5"], ans: 1 }
-            ],
-            single: [
-                { q: "15/20 નું અતિસંક્ષિપ્ત રૂપ (Simplest Form) શું થાય?", a: "3/4 (અંશ અને છેદને 5 વડે ભાગતા)." },
-                { q: "જે અપૂર્ણાંકોના છેદ સરખા હોય તેને કેવા અપૂર્ણાંક કહેવાય?", a: "સમચ્છેદી અપૂર્ણાંક (Like Fractions)." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : દાખલા ગણો (3 ગુણ)",
-                    items: [
-                        { q: "સરવાળો કરો: 2/3 + 1/4", a: "છેદનો લ.સા.અ. 12 લેતા = (8 + 3) / 12 = 11/12." }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 2] પાઠ 8: દશાંશ સંખ્યાઓ",
-            mcq: [
-                { q: "7/10 ને દશાંશ સ્વરૂપમાં કેવી રીતે લખાય?", options: ["0.07", "0.7", "7.0", "0.71"], ans: 1 },
-                { q: "25 પૈસાને દશાંશ રૂપિયામાં કેવી રીતે દર્શાવાય?", options: ["₹2.5", "₹0.25", "₹0.025", "₹25.0"], ans: 1 },
-                { q: "1.5 + 2.5 નો સરવાળો કેટલો થાય?", options: ["3.0", "4.0", "3.10", "4.5"], ans: 1 }
-            ],
-            single: [
-                { q: "15 મિલીમીટર બરાબર કેટલા સેન્ટીમીટર થાય?", a: "1.5 સેમી." },
-                { q: "2 કિગ્રા 500 ગ્રામ ને દશાંશ કિગ્રામાં લખો.", a: "2.500 કિગ્રા (અથવા 2.5 કિગ્રા)." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : વ્યવહારુ દાખલો (3 ગુણ)",
-                    items: [
-                        { q: "રશીદે ગણિતની ચોપડી માટે ₹35.75 અને વિજ્ઞાનની ચોપડી માટે ₹32.60 ખર્ચ્યા, તો તેણે કુલ કેટલો ખર્ચ કર્યો?", a: "કુલ ખર્ચ = 35.75 + 32.60 = ₹68.35." }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 2] પાઠ 9: માહિતીનું નિયમન",
-            mcq: [
-                { q: "એકઠી કરેલી સંખ્યાત્મક હકીકતોને શું કહેવાય?", options: ["માહિતી (Data)", "સમીકરણ", "ગુણોત્તર", "પરિમિતિ"], ans: 0 },
-                { q: "ચિત્રાલેખ (Pictograph) માં જો 1 ચિત્ર = 10 વિદ્યાર્થી હોય, તો 45 વિદ્યાર્થી માટે કેટલા ચિત્રો દોરવા પડે?", options: ["4 પૂરા અને 1 અડધું", "5 પૂરા", "4 પૂરા", "3 પૂરા અને 1 અડધું"], ans: 0 }
-            ],
-            single: [
-                { q: "આવૃત્તિ ચિહ્ન (Tally Marks) માં 5 દર્શાવવા માટે કેટલી ઊભી અને કેટલી આડી લીટી વપરાય છે?", a: "4 ઊભી લીટી અને 1 ત્રાસી (આડી) લીટી." },
-                { q: "સ્તંભ આલેખ (Bar Graph) માં બધા સ્તંભની પહોળાઈ કેવી હોય છે?", a: "એકસરખી (સમાન)." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : આલેખ આધારિત પ્રશ્નો (2 ગુણ)",
-                    items: [
-                        { q: "જો સ્તંભ આલેખમાં પ્રમાણમાપ 1 એકમ લંબાઈ = 50 પુસ્તકો હોય, તો 300 પુસ્તકો દર્શાવતા સ્તંભની ઊંચાઈ કેટલી થાય?", a: "ઊંચાઈ = 300 ÷ 50 = 6 એકમ." }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 2] પાઠ 10: માપન",
-            mcq: [
-                { q: "નિયમિત ષટ્કોણ (Regular Hexagon) ની પરિમિતિ શોધવાનું સૂત્ર કયું છે?", options: ["4 × બાજુ", "5 × બાજુ", "6 × બાજુ", "8 × બાજુ"], ans: 2 },
-                { q: "10 મીટર લંબાઈ અને 8 મીટર પહોળાઈ ધરાવતા ઓરડાનું ક્ષેત્રફળ કેટલું થાય?", options: ["18 ચો.મી.", "36 ચો.મી.", "80 ચો.મી.", "40 ચો.મી."], ans: 2 },
-                { q: "એક સમબાજુ ત્રિકોણની પરિમિતિ 30 સેમી હોય, તો તેની દરેક બાજુની લંબાઈ કેટલી થાય?", options: ["10 સેમી", "15 સેમી", "5 સેમી", "90 સેમી"], ans: 0 }
-            ],
-            single: [
-                { q: "નિયમિત પંચકોણની પરિમિતિ શોધવાનું સૂત્ર લખો.", a: "5 × બાજુની લંબાઈ." },
-                { q: "1 ચોરસ મીટર બરાબર કેટલા ચોરસ સેમી થાય?", a: "10,000 ચો.સેમી (100 × 100)." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : વ્યવહારુ દાખલો (3 ગુણ)",
-                    items: [
-                        { q: "250 મીટર બાજુવાળા ચોરસ બગીચાની ફરતે વાડ કરવાનો ખર્ચ ₹20 પ્રતિ મીટર લેખે કેટલો થાય?", a: "પરિમિતિ = 4 × 250 = 1000 મીટર; કુલ ખર્ચ = 1000 × 20 = ₹20,000." }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 2] પાઠ 11: બીજગણિત",
-            mcq: [
-                { q: "ચલ (Variable) ની કિંમત કેવી હોય છે?", options: ["ચોક્કસ (નિશ્ચિત)", "બદલાતી રહેતી (અનિશ્ચિત)", "હંમેશા 0", "હંમેશા 1"], ans: 1 },
-                { q: "જો x + 5 = 12 હોય, તો x ની કિંમત કેટલી થાય?", options: ["5", "7", "12", "17"], ans: 1 },
-                { q: "3m = 21 સમીકરણનો ઉકેલ (m ની કિંમત) શું મળે?", options: ["3", "7", "18", "24"], ans: 1 }
-            ],
-            single: [
-                { q: "સરિતાની હાલની ઉંમર y વર્ષ હોય, તો 5 વર્ષ પછી તેની ઉંમર કેટલી થશે?", a: "(y + 5) વર્ષ." },
-                { q: "'x ના 4 ગણામાંથી 3 બાદ કરતા' અભિવ્યક્તિ લખો.", a: "4x - 3" }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : સમીકરણ ઉકેલો (2 ગુણ)",
-                    items: [
-                        { q: "1. p - 4 = 10   2. y / 3 = 6", a: "1. p = 10 + 4 = 14   2. y = 6 × 3 = 18" }
-                    ]
-                }
-            ]
-        },
-        {
-            title: "[સત્ર 2] પાઠ 12: ગુણોત્તર અને પ્રમાણ",
-            mcq: [
-                { q: "20 અને 40 નો ગુણોત્તર (Ratio) શું થાય?", options: ["1:2", "2:1", "1:4", "4:1"], ans: 0 },
-                { q: "ગુણોત્તર શોધવા માટે બંને રાશિઓના એકમો કેવા હોવા જોઈએ?", options: ["અલગ-અલગ", "એકસરખા (સમાન)", "મોટા", "નાના"], ans: 1 },
-                { q: "જો 5 પેનની કિંમત ₹50 હોય, તો 8 પેનની કિંમત કેટલી થાય? (એકાત્મક પદ્ધતિ)", options: ["₹60", "₹70", "₹80", "₹90"], ans: 2 }
-            ],
-            single: [
-                { q: "30 મિનિટ અને 1.5 કલાક (90 મિનિટ) નો ગુણોત્તર શોધો.", a: "30 : 90 = 1 : 3" },
-                { q: "જ્યારે બે ગુણોત્તરો સરખા હોય ત્યારે તે ચારેય સંખ્યાઓ શામાં છે તેમ કહેવાય?", a: "પ્રમાણમાં (In Proportion) છે." }
-            ],
-            paper: [
-                {
-                    section: "વિભાગ A : એકાત્મક પદ્ધતિનો દાખલો (3 ગુણ)",
-                    items: [
-                        { q: "એક મોટરબાઈક 5 લિટર પેટ્રોલમાં 220 કિમી અંતર કાપે છે, તો 1.5 લિટર પેટ્રોલમાં તે કેટલું અંતર કાપશે?", a: "1 લિટરમાં અંતર = 220 ÷ 5 = 44 કિમી; 1.5 લિટરમાં અંતર = 44 × 1.5 = 66 કિમી." }
-                    ]
-                }
-            ]
-        }
-    ]
-};

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VidyaSagar - વિદ્યાસાગર</title>
+    <title>VidhyaSagar - વિદ્યાસાગર</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 112px; min-height: 100vh; }
@@ -89,7 +89,7 @@
     <div id="onboardingScreen" style="display:none;">
         <div class="onboard-card">
             <div class="app-logo-circle">🎓</div>
-            <h1>VidyaSagar (વિદ્યાસાગર)</h1>
+            <h1>VidhyaSagar (વિદ્યાસાગર)</h1>
             <p>GSEB ગુજરાતી માધ્યમ • સ્માર્ટ અભ્યાસ એપ</p>
             <div class="input-group">
                 <label>✍️ વિદ્યાર્થીનું નામ લખો:</label>
@@ -112,7 +112,7 @@
 
     <div class="top-bar">
         <div class="brand-wrap">
-            <div class="brand-title">🎓 VidyaSagar (વિદ્યાસાગર)</div>
+            <div class="brand-title">🎓 VidhyaSagar (વિદ્યાસાગર)</div>
             <div class="brand-author">✨ By : Vipul Chauhan</div>
         </div>
         <button class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
@@ -225,7 +225,7 @@
 
     <div id="walletModal" class="modal-overlay">
         <div class="modal-box">
-            <h3 style="color:#1e3a8a; font-size:16px;">👛 VidyaSagar Study Coins</h3>
+            <h3 style="color:#1e3a8a; font-size:16px;">👛 VidhyaSagar Study Coins</h3>
             <div class="wallet-balance-box">
                 <div class="pts"><span class="coin-count">10</span> Study Points</div>
                 <div class="sub-txt" id="dailyAdStatusText">આજની Bonus Ad: 0 / 5 વપરાઈ ગઈ છે</div>
@@ -243,7 +243,7 @@
 
     <div id="helpModal" class="modal-overlay">
         <div class="modal-box">
-            <h3 style="color:#1e3a8a; margin-bottom:8px; font-size:16px;">🎬 VidyaSagar કેવી રીતે વાપરવી?</h3>
+            <h3 style="color:#1e3a8a; margin-bottom:8px; font-size:16px;">🎬 VidhyaSagar કેવી રીતે વાપરવી?</h3>
             <p style="font-size:12px; color:#334155; line-height:1.6;">
                 1️⃣ સત્ર (1/2) એકવાર પસંદ કરશો એટલે તે ડિફોલ્ટ સેવ રહેશે.<br>
                 2️⃣ ક્વિઝમાં દરેક સાચા જવાબ પર <b>+2 Points</b> મળશે.<br>
@@ -258,8 +258,8 @@
         var MAX_DAILY_ADS = 5;
         var AD_COOLDOWN_MS = 5 * 60 * 1000;
         var onboardStd = 6;
-        var selectedSem = parseInt(localStorage.getItem('vidyasagar_default_sem') || '1', 10);
-        var selectedSubject = localStorage.getItem('vidyasagar_default_sub') || 'english';
+        var selectedSem = parseInt(localStorage.getItem('vidhyasagar_default_sem') || '1', 10);
+        var selectedSubject = localStorage.getItem('vidhyasagar_default_sub') || 'english';
         var selectedMode = 'mcq';
         var selectedPaperType = 'all';
 
@@ -276,14 +276,14 @@
 
         function getTodayAdData() {
             var today = new Date().toDateString();
-            var savedDate = localStorage.getItem('vidyasagar_ad_date');
-            var count = parseInt(localStorage.getItem('vidyasagar_ad_count') || '0', 10);
+            var savedDate = localStorage.getItem('vidhyasagar_ad_date');
+            var count = parseInt(localStorage.getItem('vidhyasagar_ad_count') || '0', 10);
             if (savedDate !== today) {
                 count = 0;
-                localStorage.setItem('vidyasagar_ad_date', today);
-                localStorage.setItem('vidyasagar_ad_count', '0');
+                localStorage.setItem('vidhyasagar_ad_date', today);
+                localStorage.setItem('vidhyasagar_ad_count', '0');
             }
-            var lastTime = parseInt(localStorage.getItem('vidyasagar_last_ad_time') || '0', 10);
+            var lastTime = parseInt(localStorage.getItem('vidhyasagar_last_ad_time') || '0', 10);
             return { today: today, count: count, lastTime: lastTime };
         }
 
@@ -315,9 +315,9 @@
 
             showRewardedHintAd(function() {
                 var newCount = info.count + 1;
-                localStorage.setItem('vidyasagar_ad_date', info.today);
-                localStorage.setItem('vidyasagar_ad_count', newCount.toString());
-                localStorage.setItem('vidyasagar_last_ad_time', Date.now().toString());
+                localStorage.setItem('vidhyasagar_ad_date', info.today);
+                localStorage.setItem('vidhyasagar_ad_count', newCount.toString());
+                localStorage.setItem('vidhyasagar_last_ad_time', Date.now().toString());
                 addCoins(5);
                 SoundFX.coin();
                 if (document.getElementById('dailyAdStatusText')) {
@@ -342,12 +342,12 @@
             document.getElementById('lockedStdBadge').textContent = 'ધોરણ ' + onboardStd;
         }
 
-        function changeSemester(val) { SoundFX.tap(); selectedSem = parseInt(val, 10); localStorage.setItem('vidyasagar_default_sem', selectedSem.toString()); }
+        function changeSemester(val) { SoundFX.tap(); selectedSem = parseInt(val, 10); localStorage.setItem('vidhyasagar_default_sem', selectedSem.toString()); }
 
         function selectSubject(sub, silent) {
             if (!silent) SoundFX.tap();
             selectedSubject = sub;
-            localStorage.setItem('vidyasagar_default_sub', sub);
+            localStorage.setItem('vidhyasagar_default_sub', sub);
             document.querySelectorAll('.radio-option').forEach(function(lbl) { lbl.classList.remove('active'); });
             var activeLbl = document.getElementById('lbl_' + sub);
             if (activeLbl) activeLbl.classList.add('active');
@@ -374,7 +374,7 @@
 
         function exitOrBackHome() {
             SoundFX.tap();
-            if (window.Capacitor?.Plugins?.App && confirm('શું તમે VidyaSagar એપ બંધ કરવા માંગો છો?')) { window.Capacitor.Plugins.App.exitApp(); }
+            if (window.Capacitor?.Plugins?.App && confirm('શું તમે VidhyaSagar એપ બંધ કરવા માંગો છો?')) { window.Capacitor.Plugins.App.exitApp(); }
         }
 
         function openModal(id) { SoundFX.tap(); updateCoinUI(); document.getElementById(id).style.display = 'flex'; }

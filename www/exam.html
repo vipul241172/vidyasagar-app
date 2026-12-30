@@ -3,164 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VidyaSagar - Exam & PDF Reader</title>
+    <title>VidhyaSagar - Exam & PDF Reader</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 115px; min-height: 100vh; }
+        body { background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%); color: #1e293b; padding-bottom: 112px; min-height: 100vh; }
 
-        .top-bar { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25); }
-        .top-bar h2 { font-size: 14px; font-weight: 800; }
-        .mode-pill { background: rgba(255,255,255,0.22); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+        .top-header { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25); }
+        .header-title h1 { font-size: 14px; font-weight: 800; }
+        .header-title p { font-size: 11px; color: #dbeafe; }
 
-        .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 6px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
+        .bottom-nav { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px 14px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px 4px; z-index: 900; box-shadow: 0 -3px 10px rgba(0,0,0,0.08); }
         .b-nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #334155; cursor: pointer; padding: 2px 0; }
         .b-nav-item span.ico { font-size: 15px; margin-bottom: 1px; }
-        .b-nav-item.coin-tab { color: #b45309; }
+        .b-nav-item.wallet-pill { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; color: #92400e; margin: 0 4px; }
 
-        #pointToast { position: fixed; top: 52px; right: 14px; background: #10b981; color: #fff; padding: 7px 14px; border-radius: 18px; font-weight: 800; font-size: 13px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); display: none; z-index: 999; animation: popFade 1.8s ease forwards; }
-        @keyframes popFade { 0% { opacity: 0; transform: translateY(10px); } 20% { opacity: 1; transform: translateY(0); } 80% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-10px); } }
         .container { max-width: 480px; margin: 0 auto; padding: 10px 12px; }
 
-        @keyframes cardSlideIn {
-            0% { opacity: 0; transform: translateY(14px) scale(0.97); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes cardPopIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
-
         .lesson-card {
-            background: #ffffff;
+            background: linear-gradient(135deg, #ffffff 0%, var(--card-tint, #eff6ff) 100%);
             border-radius: 15px;
             padding: 11px 12px;
-            margin-bottom: 11px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
-            border: 2px solid var(--card-border, #bfdbfe);
-            border-left: 7px solid var(--card-accent, #2563eb);
-            background-image: linear-gradient(135deg, #ffffff 65%, var(--card-tint, #eff6ff) 100%);
-            animation: cardSlideIn 0.35s ease backwards;
+            margin-bottom: 10px;
+            border: 1.5px solid var(--card-border, #bfdbfe);
+            border-left: 5px solid var(--card-accent, #2563eb);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            animation: cardPopIn 0.35s ease backwards;
         }
-        .lesson-card.done-card { border-color: #86efac; border-left-color: #16a34a; background-image: linear-gradient(135deg, #ffffff 60%, #dcfce7 100%); }
-
+        .lesson-card.done-card {
+            background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+            border-color: #86efac;
+            border-left-color: #16a34a;
+        }
         .lesson-top { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .lesson-badge { width: 38px; height: 38px; border-radius: 12px; background: var(--card-accent, #2563eb); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; flex-shrink: 0; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15); }
-        .lesson-info { flex: 1; min-width: 0; }
-        .lesson-info h3 { font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 2px; line-height: 1.3; }
+        .lesson-badge {
+            width: 36px; height: 36px; border-radius: 11px;
+            background: var(--card-accent, #2563eb); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 17px; flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+        }
+        .done-card .lesson-badge { background: #16a34a; }
+        .lesson-info { flex: 1; }
+        .lesson-info h3 { font-size: 13.5px; color: #0f172a; font-weight: 800; margin-bottom: 2px; line-height: 1.3; }
         .lesson-info p { font-size: 11px; color: #475569; font-weight: 700; }
+        .card-actions { display: flex; gap: 7px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(148, 163, 184, 0.45); }
+        .btn-start-quiz {
+            flex: 1; background: var(--card-accent, #2563eb); color: #fff;
+            border: none; padding: 7px 10px; border-radius: 9px;
+            font-size: 11.5px; font-weight: 800; cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+        .done-card .btn-start-quiz { background: #16a34a; }
+        .exam-card { background: #fff; border-radius: 16px; padding: 13px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
+        .progress-row { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 5px; }
+        .progress-track { width: 100%; height: 6px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #3b82f6); width: 0%; transition: width 0.3s; }
 
-        .card-actions { display: flex; gap: 7px; margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(100, 116, 139, 0.25); }
-        .btn-read-pdf { flex: 1; background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af; padding: 7px 8px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
-        .btn-start-quiz { flex: 1.2; background: var(--card-accent, #2563eb); color: #ffffff; border: none; padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
-        .exam-card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); border: 1.5px solid #e2e8f0; }
-        .progress-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: #1e3a8a; flex-wrap: wrap; }
-        .tool-btns { display: flex; gap: 6px; }
-        .hint-btn { background: #fef3c7; color: #b45309; border: 1.5px solid #f59e0b; padding: 5px 9px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer; }
-        .gu-btn { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #3b82f6; padding: 5px 9px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer; }
-        .hint-btn:disabled, .gu-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .tools-row { display: flex; gap: 7px; margin-bottom: 10px; }
+        .tool-btn { flex: 1; padding: 8px 6px; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer; border: 1.5px solid; }
+        .gu-btn { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+        .hint-btn { background: #fefce8; color: #a16207; border-color: #fde047; }
+        .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        .question-text { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.45; margin-bottom: 11px; background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%); padding: 12px; border-radius: 12px; border: 2px solid #bfdbfe; border-left: 6px solid #2563eb; }
-        .gu-box { background: #eff6ff; border: 1.5px dashed #3b82f6; color: #1e3a8a; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; display: none; }
+        .q-box { background: #f8fafc; border-left: 4px solid #2563eb; padding: 11px; border-radius: 10px; margin-bottom: 10px; }
+        .q-text { font-size: 14.5px; font-weight: 800; color: #0f172a; line-height: 1.4; white-space: pre-line; }
+        .gu-box { display: none; margin-top: 8px; padding-top: 7px; border-top: 1px dashed #cbd5e1; font-size: 12.5px; color: #1e40af; font-weight: 700; }
 
-        .option-btn { width: 100%; text-align: left; background-image: linear-gradient(135deg, #ffffff 65%, var(--opt-tint, #eff6ff) 100%); border: 2px solid var(--opt-border, #bfdbfe); border-left: 6px solid var(--opt-accent, #2563eb); padding: 10px 12px; border-radius: 13px; font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 9px; cursor: pointer; display: flex; align-items: center; gap: 10px; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05); animation: cardSlideIn 0.3s ease backwards; }
-        .opt-letter { width: 28px; height: 28px; border-radius: 9px; background: var(--opt-accent, #2563eb); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
-        .opt-text { flex: 1; }
+        .options-list { display: flex; flex-direction: column; gap: 8px; }
+        .option-btn { background: #fff; border: 2px solid #e2e8f0; border-radius: 11px; padding: 10px 11px; text-align: left; font-size: 13.5px; font-weight: 700; color: #1e293b; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .option-btn.hidden-opt { opacity: 0.2; pointer-events: none; }
+        .opt-badge { width: 22px; height: 22px; border-radius: 6px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
 
-        @keyframes correctCelebrate { 0% { transform: scale(1); } 30% { transform: scale(1.04); box-shadow: 0 0 18px rgba(22, 163, 74, 0.55); } 60% { transform: scale(0.98); } 100% { transform: scale(1); } }
-        .option-btn.correct { background-image: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); border-color: #16a34a; border-left-color: #15803d; color: #14532d; animation: correctCelebrate 0.55s ease; }
-        .option-btn.correct .opt-letter { background: #16a34a; }
-        .option-btn.wrong { background-image: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); border-color: #dc2626; border-left-color: #b91c1c; color: #7f1d1d; animation: shakeWrong 0.4s ease; }
-        .option-btn.wrong .opt-letter { background: #dc2626; }
-        @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
-        .wrong-x, .right-tick { font-size: 16px; margin-left: 6px; flex-shrink: 0; }
-        .option-btn.hidden-opt { visibility: hidden; pointer-events: none; }
+        .flash-answer { display: none; background: #ecfdf5; border: 2px solid #10b981; border-radius: 11px; padding: 11px; margin-top: 9px; font-size: 13.5px; font-weight: 700; color: #065f46; white-space: pre-line; }
+        .action-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 11px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 10px; }
 
-        @keyframes sparkleFly { 0% { opacity: 1; transform: translate(0, 0) scale(0.6); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3); } }
-        .sparkle-particle { position: fixed; font-size: 20px; pointer-events: none; z-index: 9999; animation: sparkleFly 0.85s ease-out forwards; }
+        .paper-sec-title { background: #fef3c7; color: #92400e; padding: 8px 11px; border-radius: 9px; font-size: 13px; font-weight: 800; margin: 11px 0 7px; border-left: 4px solid #f59e0b; }
+        .paper-item { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+        .paper-q { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 5px; white-space: pre-line; }
+        .paper-a { font-size: 12.5px; font-weight: 700; color: #047857; background: #ecfdf5; padding: 6px 8px; border-radius: 7px; white-space: pre-line; }
+        .paper-gu { display: none; font-size: 12px; color: #1d4ed8; margin-top: 5px; font-weight: 600; }
 
-        .answer-box { background: #ecfdf5; border: 2px dashed #10b981; color: #065f46; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; display: none; }
-        .paper-sec-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
-        .paper-sec-title { background: #1e3a8a; color: #fff; padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; display: inline-block; margin-bottom: 7px; }
-        .paper-item { border-bottom: 1px dashed #cbd5e1; padding: 7px 0; }
-        .paper-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .paper-q { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
-        .paper-a { font-size: 12px; font-weight: 700; color: #15803d; background: #ecfdf5; padding: 5px 8px; border-radius: 6px; }
-        .paper-gu { font-size: 12px; font-weight: 700; color: #1d4ed8; background: #eff6ff; padding: 5px 8px; border-radius: 6px; margin-top: 4px; display: none; }
+        .coin-toast { position: fixed; top: 55px; left: 50%; transform: translateX(-50%); background: #16a34a; color: #fff; padding: 7px 16px; border-radius: 20px; font-weight: 800; font-size: 12.5px; z-index: 9999; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
 
-        .action-btn { width: 100%; background: #2563eb; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 8px; }
-        .action-btn.reveal { background: #f59e0b; color: #0f172a; }
-        .action-btn.next-lesson { background: linear-gradient(135deg, #10b981, #059669); }
-        .result-box { text-align: center; padding: 16px 12px; }
-        .score-circle { width: 92px; height: 92px; border-radius: 50%; background: #eff6ff; border: 4px solid #2563eb; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 12px auto; font-weight: 800; color: #1d4ed8; font-size: 19px; }
-
-        #pdfModal { position: fixed; inset: 0; background: #0f172a; display: none; flex-direction: column; z-index: 10001; padding-bottom: 52px; }
-        .pdf-top-bar { background: #1e3a8a; color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .pdf-top-bar h3 { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .pdf-close-btn { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-        #pdfFrame { flex: 1; width: 100%; border: none; background: #fff; }
-
-        #helpModal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000; }
-        .help-box { background: #fff; border-radius: 16px; width: 100%; max-width: 340px; padding: 16px; text-align: center; }
-        .close-help { background: #1e3a8a; color: #fff; border: none; padding: 9px 20px; border-radius: 9px; font-weight: 700; cursor: pointer; margin-top: 10px; width: 100%; font-size: 13px; }
+        #pdfModal { position: fixed; inset: 0; background: #0f172a; z-index: 20000; display: none; flex-direction: column; }
+        .pdf-top-bar { background: #1e3a8a; color: #fff; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
+        .pdf-top-bar h3 { font-size: 13px; font-weight: 800; max-width: 72%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pdf-close-btn { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .pdf-frame { flex: 1; width: 100%; border: none; background: #fff; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000; }
+        .modal-box { background: #fff; border-radius: 18px; width: 100%; max-width: 350px; padding: 18px; text-align: center; }
     </style>
 </head>
 <body>
-    <div class="top-bar">
-        <h2 id="pageTitle">ધોરણ 6 • English</h2>
-        <span class="mode-pill" id="modeBadge">MCQ Quiz</span>
+    <div id="coinToast" class="coin-toast">+2 Points 🪙</div>
+
+    <div class="top-header">
+        <div class="header-title">
+            <h1 id="examHeaderTitle">ધોરણ 6 • English</h1>
+            <p id="examHeaderSub">MCQ Quiz</p>
+        </div>
     </div>
-    <div id="pointToast">+2 Points 🪙</div>
 
     <div class="container">
         <div id="lessonListView">
-            <div class="exam-card" style="text-align:center;">
-                <p style="font-weight:700; color:#1e3a8a;">⏳ પાઠનું લિસ્ટ લોડ થઈ રહ્યું છે...</p>
-            </div>
+            <div class="exam-card" style="text-align:center;"><p style="font-weight:700;">⏳ પાઠનું લિસ્ટ લોડ થઈ રહ્યું છે...</p></div>
         </div>
 
-        <div id="examView" style="display:none;">
-            <div class="exam-card">
-                <div class="progress-row">
-                    <span id="qCounter">પ્રશ્ન 1 / 5</span>
-                    <div class="tool-btns">
-                        <button class="gu-btn" id="guBtn" onclick="unlockGujarati()" style="display:none;">🌐 ગુજરાતી (5 Pts)</button>
-                        <button class="hint-btn" id="hintBtn" onclick="use5050Hint()">💡 50-50 (5 Pts)</button>
-                    </div>
-                </div>
-                <div class="question-text" id="qText">પ્રશ્ન લોડ થઈ રહ્યો છે...</div>
+        <div id="quizCard" class="exam-card" style="display:none;">
+            <div class="progress-row"><span id="qCounter">પ્રશ્ન 1 / 5</span><span id="scoreCounter">સાચા: 0</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+            <div class="tools-row" id="toolsRow">
+                <button class="tool-btn gu-btn" id="guBtn" onclick="unlockGujarati()">🌐 ગુજરાતી (5 Pts)</button>
+                <button class="tool-btn hint-btn" id="hintBtn" onclick="use5050Hint()">💡 50-50 (5 Pts)</button>
+            </div>
+            <div class="q-box">
+                <div class="q-text" id="questionText">પ્રશ્ન લોડ થઈ રહ્યો છે...</div>
                 <div class="gu-box" id="qGuText"></div>
-                <div id="mcqContainer"></div>
-                <div id="singleContainer" style="display:none;">
-                    <div class="answer-box" id="singleAnswer"></div>
-                    <button class="action-btn reveal" id="revealBtn" onclick="revealSingleAnswer()">👁️ જવાબ જુઓ (Show Answer)</button>
-                </div>
-                <button class="action-btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">આગળનો પ્રશ્ન ➔</button>
             </div>
+            <div id="optionsContainer" class="options-list"></div>
+            <div id="flashcardArea" style="display:none;">
+                <button class="action-btn" style="background:#f59e0b;" id="revealBtn" onclick="revealFlashcard()">👁️ જવાબ જુઓ (Show Answer)</button>
+                <div class="flash-answer" id="flashAnswerBox"></div>
+            </div>
+            <button class="action-btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">આગળનો પ્રશ્ન ➔</button>
         </div>
 
-        <div id="paperView" style="display:none;">
-            <div class="exam-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-                    <h3 id="paperTitleHeader" style="color:#1e3a8a; font-size:15px;"></h3>
-                    <button class="gu-btn" id="paperGuBtn" onclick="unlockPaperGujarati()" style="display:none;">🌐 ગુજરાતી (5 Pts)</button>
-                </div>
-                <select id="paperFilterSelect" onchange="filterPaperSection()" style="width:100%; padding:9px 10px; border:2px solid #3b82f6; border-radius:10px; font-size:13px; font-weight:800; color:#1e3a8a; background:#eff6ff; margin-bottom:10px; outline:none;">
-                    <option value="ALL">📋 બધા વિભાગો જુઓ (All Sections)</option>
+        <div id="paperView" class="exam-card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+                <h2 id="paperTitle" style="font-size:15px; color:#1e3a8a;">📄 Paper Solution</h2>
+                <button class="tool-btn gu-btn" style="flex:none; padding:6px 10px;" id="paperGuBtn" onclick="unlockPaperGujarati()">🌐 ગુજરાતી (5 Pts)</button>
+            </div>
+            <div style="margin-bottom:8px;">
+                <select id="sectionFilter" style="width:100%; padding:8px; border-radius:9px; border:1.5px solid #cbd5e1; font-weight:700; font-size:12px;" onchange="filterPaperSection(this.value)">
+                    <option value="all">📋 બધા વિભાગો જુઓ (All Sections)</option>
                 </select>
-                <div id="paperContent"></div>
-                <button class="action-btn next-lesson" id="completePaperBtn" onclick="completePaperStudy()">✅ આખું પેપર પૂર્ણ થયું (+5 Points)</button>
-                <button class="action-btn" style="background:#64748b;" onclick="backToLessons()">📚 બધા પાઠનું લિસ્ટ જુઓ</button>
             </div>
+            <div id="paperContent"></div>
+            <button class="action-btn" style="background:#16a34a;" onclick="completePaperStudy()">✅ આખું પેપર પૂર્ણ થયું (+5 Points)</button>
+            <button class="action-btn" style="background:#475569;" onclick="showLessonList()">📚 બધા પાઠનું લિસ્ટ જુઓ</button>
         </div>
 
-        <div id="resultView" style="display:none;">
-            <div class="exam-card result-box">
-                <h2 style="color:#1e3a8a; margin-bottom:4px; font-size:18px;">🎉 પાઠ પૂર્ણ થયો!</h2>
-                <p style="color:#64748b; font-size:12px;" id="resultLessonName"></p>
-                <div class="score-circle">
-                    <span id="finalScore">0/0</span>
-                    <span style="font-size:10px; color:#64748b;">સાચા જવાબ</span>
-                </div>
-                <p style="font-weight:700; font-size:13px; margin-bottom:12px;" id="earnedPointsMsg"></p>
-                <button class="action-btn next-lesson" id="nextLessonBtn" onclick="startNextLesson()">➡️ આગળનો પાઠ શરૂ કરો</button>
-                <button class="action-btn" onclick="backToLessons()">📚 બધા પાઠનું લિસ્ટ જુઓ</button>
-            </div>
+        <div id="resultCard" class="exam-card" style="display:none; text-align:center;">
+            <h2 style="font-size:20px; color:#1e3a8a; margin-bottom:5px;">🎉 પાઠ પૂર્ણ થયો!</h2>
+            <p id="finalScoreText" style="font-size:18px; font-weight:900; color:#16a34a; margin-bottom:10px;">0/0 સાચા જવાબ</p>
+            <button class="action-btn" id="nextLessonBtn" style="background:#16a34a; display:none;" onclick="startNextLesson()">➡️ આગળનો પાઠ શરૂ કરો</button>
+            <button class="action-btn" style="background:#475569;" onclick="showLessonList()">📚 બધા પાઠનું લિસ્ટ જુઓ</button>
         </div>
     </div>
 
@@ -169,114 +162,69 @@
             <h3 id="pdfModalTitle">📖 Unit PDF</h3>
             <button class="pdf-close-btn" onclick="closePdfViewer()">✖ બંધ કરો</button>
         </div>
-        <iframe id="pdfFrame" allow="autoplay"></iframe>
+        <iframe id="pdfFrame" class="pdf-frame" src=""></iframe>
     </div>
 
     <div class="bottom-nav">
-        <button class="b-nav-item" onclick="goBack()"><span class="ico">🔙</span><span>Back</span></button>
+        <button class="b-nav-item" onclick="handleBackBtn()"><span class="ico">🔙</span><span>Back</span></button>
         <button class="b-nav-item" onclick="goHome()"><span class="ico">🏠</span><span>Home</span></button>
-        <button class="b-nav-item" onclick="openHelp()"><span class="ico">❓</span><span>Help</span></button>
-        <div class="b-nav-item coin-tab"><span class="ico">👛</span><span><span class="coin-count">10</span> Pts</span></div>
+        <button class="b-nav-item" onclick="document.getElementById('helpModal').style.display='flex'"><span class="ico">❓</span><span>Help</span></button>
+        <button class="b-nav-item wallet-pill" onclick="goHome()"><span class="ico">👛</span><span><span class="coin-count">0</span> Pts</span></button>
     </div>
 
-    <div id="helpModal">
-        <div class="help-box">
-            <h3 style="color:#1e3a8a; margin-bottom:6px; font-size:15px;">🎬 નિયમો અને મદદ</h3>
-            <p style="font-size:12px; color:#334155; line-height:1.5;">
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 style="color:#1e3a8a; margin-bottom:8px;">🎬 નિયમો અને મદદ</h3>
+            <p style="font-size:12px; color:#334155; line-height:1.6;">
                 1️⃣ ક્વિઝમાં દરેક સાચા જવાબ પર <b>+2 Points</b> મળશે.<br>
-                2️⃣ પાઠ વાંચવા માટે <b>📖 PDF વાંચો</b> બટન દબાવો.<br>
-                3️⃣ <b>🌐 ગુજરાતી</b> કે <b>💡 50-50</b> માટે <b>5 Points</b> વપરાશે (અથવા Ad જોઈને અનલોક થશે).
+                2️⃣ પાઠ વાંચવા માટે <b>📖 PDF ટેક્સ્ટ બૂક વાંચો</b> બટન દબાવો.<br>
+                3️⃣ <b>🌐 ગુજરાતી</b> કે <b>💡 50-50</b> માટે <b>5 Points</b> વપરાશે.
             </p>
-            <button class="close-help" onclick="closeHelp()">સમજાઈ ગયું ✅</button>
+            <button class="action-btn" onclick="document.getElementById('helpModal').style.display='none'">સમજાઈ ગયું ✅</button>
         </div>
     </div>
+
     <script src="ads.js"></script>
     <script>
         var params = new URLSearchParams(window.location.search);
-        var std = params.get('std') || '6';
-        var sem = params.get('sem') || localStorage.getItem('vidyasagar_default_sem') || '2';
-        var sub = params.get('sub') || localStorage.getItem('vidyasagar_default_sub') || 'english';
+        var std = parseInt(params.get('std') || '6', 10);
+        var sem = parseInt(params.get('sem') || '1', 10);
+        var sub = params.get('sub') || 'english';
         var mode = params.get('mode') || 'mcq';
         var ptype = params.get('ptype') || 'all';
-
-        var currentLessons = new Array();
-        var currentLessonIdx = 0;
-        var activeQuestions = new Array();
-        var activeLessonTitle = '';
-        var activePaperLesson = null;
-        var qIndex = 0;
-        var score = 0;
-        var wrongCount = 0;
-        var answered = false;
-
         var subLabel = sub === 'english' ? 'English' : 'Maths';
-        var modeLabels = { mcq: 'MCQ Quiz', single: 'Single Sentence', paper: 'Paper Solution' };
-        document.getElementById('pageTitle').textContent = 'ધોરણ ' + std + ' • ' + subLabel;
-        document.getElementById('modeBadge').textContent = modeLabels[mode] || 'Quiz';
 
-        function cleanLabel(str) {
-            if (!str) return '';
-            return str.replace(/\[સત્ર\s*\d+\]\s*/gi, '').replace(/\(Textbook Page[^)]*\)/gi, '').replace(/\(Page[^)]*\)/gi, '').replace(/\s+/g, ' ').trim();
-        }
+        document.getElementById('examHeaderTitle').textContent = 'ધોરણ ' + std + ' • ' + subLabel;
+        document.getElementById('examHeaderSub').textContent = 'સત્ર ' + sem + ' • ' + (mode === 'mcq' ? 'MCQ Quiz' : mode === 'single' ? 'Single Sentence' : 'Paper Solution');
 
-        function openPdfViewer(title, rawUrl) {
-            if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            var embedUrl = rawUrl.replace('/view', '/preview');
-            document.getElementById('pdfModalTitle').textContent = '📖 ' + cleanLabel(title);
-            document.getElementById('pdfFrame').src = embedUrl;
-            document.getElementById('pdfModal').style.display = 'flex';
-        }
+        var currentLessons = [], currentLessonIdx = 0, activeQuestions = [], activePaperSections = [], qIndex = 0, score = 0, answered = false;
 
-        function closePdfViewer() {
-            if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            document.getElementById('pdfModal').style.display = 'none';
-            document.getElementById('pdfFrame').src = '';
-        }
-
-        function goBack() {
-            if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            if (document.getElementById('pdfModal').style.display === 'flex') { closePdfViewer(); return; }
-            var isExamOpen = document.getElementById('examView').style.display === 'block';
-            var isPaperOpen = document.getElementById('paperView').style.display === 'block';
-            var isResultOpen = document.getElementById('resultView').style.display === 'block';
-            if (isExamOpen || isPaperOpen || isResultOpen) { backToLessons(); }
-            else { goHome(); }
-        }
-
-        function goHome() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); window.location.href = 'index.html'; }
-        function openHelp() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); document.getElementById('helpModal').style.display = 'flex'; }
-        function closeHelp() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); document.getElementById('helpModal').style.display = 'none'; }
-        function getDoneLessons() {
-            var raw = localStorage.getItem('vidyasagar_done_lessons');
-            return raw ? JSON.parse(raw) : new Array();
-        }
-
-        function isLessonAlreadyDone(title) {
-            return getDoneLessons().includes(std + '_' + sem + '_' + sub + '_' + mode + '_' + title);
-        }
-
-        function markLessonDone(title) {
-            var done = getDoneLessons();
-            var key = std + '_' + sem + '_' + sub + '_' + mode + '_' + title;
-            if (!done.includes(key)) { done.push(key); localStorage.setItem('vidyasagar_done_lessons', JSON.stringify(done)); }
-        }
-
+        var dataScript = document.createElement('script');
+        dataScript.src = 'data/std' + std + '.js';
+        dataScript.onload = initLessons;
+        dataScript.onerror = function() {
+            document.getElementById('lessonListView').innerHTML = '<div class="exam-card" style="text-align:center;"><p style="color:#dc2626; font-weight:800;">⚠️ ધોરણ ' + std + ' નો ડેટા ટૂંક સમયમાં ઉમેરાશે.</p><button class="action-btn" onclick="goHome()">🏠 પાછા જાઓ</button></div>';
+        };
+        document.body.appendChild(dataScript);
         function initLessons() {
             var stdData = window['STD_' + std + '_DATA'];
-            if (!stdData || !stdData[sub]) {
-                document.getElementById('lessonListView').innerHTML = '<div class="exam-card" style="text-align:center;"><p style="font-weight:700;">આ વિષયના પાઠ ઉપલબ્ધ નથી.</p><button class="action-btn" onclick="goHome()">🏠 પાછા જાઓ</button></div>';
-                return;
-            }
-            var semList = stdData[sub].filter(function(item) { return item.title.indexOf('[સત્ર ' + sem + ']') !== -1; });
-            if (mode === 'paper' && ptype === 'supp') {
-                currentLessons = semList.filter(function(item) { return item.title.indexOf('Supplementary') !== -1; });
-            } else {
-                currentLessons = semList;
-            }
+            if (!stdData || !stdData[sub]) return;
+            var allSubLessons = stdData[sub];
+            var semTag = '[સત્ર ' + sem + ']';
+            var filtered = allSubLessons.filter(function(l) { return l.title && l.title.indexOf(semTag) !== -1; });
+            currentLessons = filtered.length > 0 ? filtered : allSubLessons;
             renderLessonList();
         }
 
-                        function renderLessonList() {
+        function cleanLabel(t) { return t ? t.replace('[સત્ર 1] ', '').replace('[સત્ર 2] ', '') : ''; }
+        function getDoneKey() { return 'vidyasagar_done_' + std + '_' + sem + '_' + sub + '_' + mode; }
+        function isLessonAlreadyDone(title) { return JSON.parse(localStorage.getItem(getDoneKey()) || '[]').indexOf(title) !== -1; }
+        function markLessonDone(title) {
+            var list = JSON.parse(localStorage.getItem(getDoneKey()) || '[]');
+            if (list.indexOf(title) === -1) { list.push(title); localStorage.setItem(getDoneKey(), JSON.stringify(list)); }
+        }
+
+        function renderLessonList() {
             var listEl = document.getElementById('lessonListView');
             listEl.innerHTML = '';
             var stdData = window['STD_' + std + '_DATA'] || {};
@@ -343,274 +291,250 @@
             });
         }
 
-                function spendCoinsOrAd(cost, onUnlocked) {
-            var current = (typeof getCoins === 'function') ? getCoins() : 0;
-            if (current >= cost) {
-                if (typeof deductCoins === 'function') deductCoins(cost);
-                showToast('-' + cost + ' Pts વપરાયા 🪙 (બાકી: ' + getCoins() + ')');
-                onUnlocked();
-            } else {
-                if (typeof showRewardedHintAd === 'function') {
-                    showRewardedHintAd(onUnlocked);
-                } else {
-                    alert('⚠️ પૂરતા Study Points નથી! (' + cost + ' Pts જરૂરી છે)');
-                }
-            }
+        function openPdfViewer(title, url) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            document.getElementById('pdfModalTitle').textContent = '📖 ' + cleanLabel(title);
+            document.getElementById('pdfFrame').src = url;
+            document.getElementById('pdfModal').style.display = 'flex';
+        }
+        function closePdfViewer() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            document.getElementById('pdfFrame').src = '';
+            document.getElementById('pdfModal').style.display = 'none';
+        }
+
+        function showLessonList() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            document.getElementById('quizCard').style.display = 'none';
+            document.getElementById('paperView').style.display = 'none';
+            document.getElementById('resultCard').style.display = 'none';
+            document.getElementById('lessonListView').style.display = 'block';
+            renderLessonList();
         }
 
         function startLesson(idx) {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             currentLessonIdx = idx;
             var lesson = currentLessons[idx];
-            activeLessonTitle = lesson.title;
-            if (mode === 'paper') { openPaperSolution(lesson); return; }
-
-            var items = mode === 'mcq' ? lesson.mcq : lesson.single;
-            if (!items || items.length === 0) { alert('આ પાઠમાં હજુ પ્રશ્નો ઉમેરવાના બાકી છે.'); return; }
-            activeQuestions = items;
-            qIndex = 0; score = 0; wrongCount = 0;
             document.getElementById('lessonListView').style.display = 'none';
-            document.getElementById('resultView').style.display = 'none';
-            document.getElementById('paperView').style.display = 'none';
-            document.getElementById('examView').style.display = 'block';
-            showQuestion();
-        }
+            document.getElementById('resultCard').style.display = 'none';
 
-        function startNextLesson() {
-            if (currentLessonIdx + 1 < currentLessons.length) { startLesson(currentLessonIdx + 1); }
-            else { backToLessons(); }
-        }
+            if (mode === 'paper') {
+                document.getElementById('paperView').style.display = 'block';
+                document.getElementById('paperTitle').textContent = '📄 ' + cleanLabel(lesson.title);
+                var pGuBtn = document.getElementById('paperGuBtn');
+                pGuBtn.disabled = false;
+                pGuBtn.style.display = (sub === 'maths') ? 'none' : 'inline-block';
 
-        function openPaperSolution(lesson) {
-            activePaperLesson = lesson;
-            document.getElementById('lessonListView').style.display = 'none';
-            document.getElementById('examView').style.display = 'none';
-            document.getElementById('resultView').style.display = 'none';
-            document.getElementById('paperView').style.display = 'block';
-            document.getElementById('paperTitleHeader').textContent = '📄 ' + cleanLabel(lesson.title);
+                var allSecs = lesson.paper || [];
+                if (ptype === 'imp') {
+                    var impSecs = allSecs.filter(function(s) { return s.section.indexOf('Final Exam') !== -1; });
+                    activePaperSections = impSecs.length > 0 ? impSecs : allSecs;
+                } else {
+                    activePaperSections = allSecs;
+                }
 
-            var pGuBtn = document.getElementById('paperGuBtn');
-            if (sub === 'english') { pGuBtn.style.display = 'inline-block'; pGuBtn.disabled = false; }
-            else { pGuBtn.style.display = 'none'; }
-
-            var filterSel = document.getElementById('paperFilterSelect');
-            filterSel.innerHTML = '<option value="ALL">📋 બધા વિભાગો જુઓ (All Sections)</option>';
-            var defaultVal = 'ALL';
-            if (lesson.paper && lesson.paper.length > 0) {
-                lesson.paper.forEach(function(sec, idx) {
-                    var cleanSec = cleanLabel(sec.section);
-                    var opt = document.createElement('option');
-                    opt.value = idx.toString();
-                    opt.textContent = cleanSec;
-                    filterSel.appendChild(opt);
-                    if (ptype === 'imp' && cleanSec.indexOf('Final Exam IMP') !== -1) { defaultVal = idx.toString(); }
+                var filterEl = document.getElementById('sectionFilter');
+                filterEl.innerHTML = '<option value="all">📋 બધા વિભાગો જુઓ (All Sections)</option>';
+                activePaperSections.forEach(function(sec, sIdx) {
+                    filterEl.innerHTML += '<option value="' + sIdx + '">' + sec.section + '</option>';
                 });
+                renderPaperSections('all');
+                return;
             }
-            filterSel.value = defaultVal;
-            renderPaperSections(defaultVal);
-        }
 
-        function filterPaperSection() { renderPaperSections(document.getElementById('paperFilterSelect').value); }
+            activeQuestions = (mode === 'mcq') ? (lesson.mcq || []) : (lesson.single || []);
+            if (activeQuestions.length === 0) { alert('આ પાઠમાં પ્રશ્નો ઉમેરાઈ રહ્યા છે.'); showLessonList(); return; }
+            qIndex = 0; score = 0;
+            document.getElementById('quizCard').style.display = 'block';
+            renderQuestion();
+        }
 
         function renderPaperSections(filterVal) {
-            var container = document.getElementById('paperContent');
-            container.innerHTML = '';
-            if (!activePaperLesson || !activePaperLesson.paper) return;
-
-            activePaperLesson.paper.forEach(function(sec, idx) {
-                if (filterVal !== 'ALL' && filterVal !== idx.toString()) return;
-                var secDiv = document.createElement('div');
-                secDiv.className = 'paper-sec-box';
-                var itemsHtml = '<div class="paper-sec-title">' + cleanLabel(sec.section) + '</div>';
-                sec.items.forEach(function(it, i) {
-                    var guHtml = it.gu ? '<div class="paper-gu">🌐 ' + it.gu + '</div>' : '';
-                    itemsHtml += '<div class="paper-item"><div class="paper-q">' + (i + 1) + '. ' + cleanLabel(it.q) + '</div><div class="paper-a">Answer: ' + it.a + '</div>' + guHtml + '</div>';
+            var html = '';
+            activePaperSections.forEach(function(sec, sIdx) {
+                if (filterVal !== 'all' && filterVal !== sIdx.toString()) return;
+                html += '<div class="paper-sec-title">' + sec.section + '</div>';
+                sec.items.forEach(function(it) {
+                    html += '<div class="paper-item"><div class="paper-q">' + it.q + '</div><div class="paper-a">✅ ' + it.a + '</div>' + (it.gu ? '<div class="paper-gu">🌐 ' + it.gu + '</div>' : '') + '</div>';
                 });
-                secDiv.innerHTML = itemsHtml;
-                container.appendChild(secDiv);
             });
+            document.getElementById('paperContent').innerHTML = html || '<p style="text-align:center;color:#64748b;padding:15px;">આ વિભાગમાં કોઈ પ્રશ્ન નથી.</p>';
+        }
+
+        function filterPaperSection(val) { if (typeof SoundFX !== 'undefined') SoundFX.tap(); renderPaperSections(val); }
+        function spendCoinsOrAd(cost, onUnlocked, btnEl) {
+            var current = (typeof getCoins === 'function') ? getCoins() : 0;
+            if (current >= cost) {
+                if (typeof deductCoins === 'function') {
+                    deductCoins(cost);
+                } else if (typeof addCoins === 'function') {
+                    addCoins(-cost);
+                }
+                var rem = (typeof getCoins === 'function') ? getCoins() : (current - cost);
+                showToast('-' + cost + ' Pts વપરાયા 🪙 (બાકી: ' + rem + ')');
+                onUnlocked();
+            } else {
+                var hasAdMob = !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob);
+                if (hasAdMob && typeof showRewardedHintAd === 'function') {
+                    if (confirm('⚠️ તમારી પાસે ફક્ત ' + current + ' Pts છે (5 Pts જરૂરી છે).\nશું તમે 1 Ad જોઈને આ મદદ અનલોક કરવા માંગો છો?')) {
+                        showRewardedHintAd(onUnlocked, function() {
+                            if (btnEl) btnEl.disabled = false;
+                        });
+                    } else {
+                        if (btnEl) btnEl.disabled = false;
+                    }
+                } else {
+                    if (typeof SoundFX !== 'undefined') SoundFX.wrong();
+                    alert('⚠️ પૂરતા Study Points નથી!\nતમારા વોલેટમાં ફક્ત ' + current + ' Pts છે (5 Pts જરૂરી છે).\n\nપહેલા સાચા જવાબ આપીને (+2 Pts) અથવા Home પરથી Reward Ad જોઈને (+5 Pts) Points મેળવો!');
+                    if (btnEl) btnEl.disabled = false;
+                }
+            }
         }
 
         function unlockPaperGujarati() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            var pGuBtn = document.getElementById('paperGuBtn'); pGuBtn.disabled = true;
+            var pGuBtn = document.getElementById('paperGuBtn');
+            pGuBtn.disabled = true;
             spendCoinsOrAd(5, function() {
                 document.querySelectorAll('.paper-gu').forEach(function(el) { el.style.display = 'block'; });
-            });
+            }, pGuBtn);
         }
 
         function completePaperStudy() {
-            var alreadyDone = isLessonAlreadyDone(activeLessonTitle);
-            markLessonDone(activeLessonTitle);
-            if (!alreadyDone) { if (typeof addCoins === 'function') addCoins(5); if (typeof SoundFX !== 'undefined') SoundFX.coin(); showToast('+5 Points 🪙'); }
-            else { if (typeof SoundFX !== 'undefined') SoundFX.correct(); showToast('પેપર રિવિઝન પૂર્ણ ✅'); }
-            backToLessons();
+            var lesson = currentLessons[currentLessonIdx];
+            if (!isLessonAlreadyDone(lesson.title)) {
+                markLessonDone(lesson.title);
+                if (typeof addCoins === 'function') addCoins(5);
+                if (typeof SoundFX !== 'undefined') SoundFX.coin();
+                showToast('+5 Points 🎉');
+            }
+            showLessonList();
         }
-        function showQuestion() {
+
+        function renderQuestion() {
             answered = false;
             var item = activeQuestions[qIndex];
-            var letters = new Array('A', 'B', 'C', 'D');
-            var optThemes = new Array(
-                { accent: '#2563eb', tint: '#dbeafe', border: '#93c5fd' },
-                { accent: '#7c3aed', tint: '#ede9fe', border: '#c4b5fd' },
-                { accent: '#ea580c', tint: '#ffedd5', border: '#fdba74' },
-                { accent: '#0d9488', tint: '#ccfbf1', border: '#5eead4' }
-            );
             document.getElementById('qCounter').textContent = 'પ્રશ્ન ' + (qIndex + 1) + ' / ' + activeQuestions.length;
-            document.getElementById('qText').textContent = cleanLabel(item.q);
+            document.getElementById('scoreCounter').textContent = 'સાચા: ' + score;
+            document.getElementById('progressBar').style.width = ((qIndex / activeQuestions.length) * 100) + '%';
+            document.getElementById('questionText').textContent = item.q;
+            document.getElementById('qGuText').style.display = 'none';
             document.getElementById('nextBtn').style.display = 'none';
 
-            var guBox = document.getElementById('qGuText'); guBox.style.display = 'none'; guBox.innerHTML = '';
             var guBtn = document.getElementById('guBtn');
-            if (sub === 'english' && (item.q_gu || item.a_gu)) { guBtn.style.display = 'inline-block'; guBtn.disabled = false; }
-            else { guBtn.style.display = 'none'; }
+            var hintBtn = document.getElementById('hintBtn');
+            guBtn.disabled = false; hintBtn.disabled = false;
+            guBtn.style.display = (sub === 'maths' || (!item.q_gu && !item.a_gu)) ? 'none' : 'block';
+            hintBtn.style.display = (mode === 'mcq') ? 'block' : 'none';
+            document.getElementById('toolsRow').style.display = (guBtn.style.display === 'none' && hintBtn.style.display === 'none') ? 'none' : 'flex';
+
+            var optsDiv = document.getElementById('optionsContainer');
+            var flashDiv = document.getElementById('flashcardArea');
+            optsDiv.innerHTML = '';
 
             if (mode === 'mcq') {
-                document.getElementById('hintBtn').style.display = 'inline-block'; document.getElementById('hintBtn').disabled = false;
-                document.getElementById('mcqContainer').style.display = 'block'; document.getElementById('singleContainer').style.display = 'none';
-                var mcqEl = document.getElementById('mcqContainer'); mcqEl.innerHTML = '';
-                item.options.forEach(function(optText, optIdx) {
-                    var ot = optThemes[optIdx % optThemes.length];
-                    var btn = document.createElement('button'); btn.className = 'option-btn';
-                    btn.style.setProperty('--opt-accent', ot.accent);
-                    btn.style.setProperty('--opt-tint', ot.tint);
-                    btn.style.setProperty('--opt-border', ot.border);
-                    btn.style.animationDelay = (optIdx * 0.05) + 's';
-                    btn.innerHTML = '<span class="opt-letter">' + letters[optIdx] + '</span><span class="opt-text">' + optText + '</span>';
-                    btn.onclick = function() { checkMcqAnswer(optIdx, btn); };
-                    mcqEl.appendChild(btn);
+                optsDiv.style.display = 'flex'; flashDiv.style.display = 'none';
+                var letters = ['A', 'B', 'C', 'D'];
+                item.options.forEach(function(optText, idx) {
+                    var btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerHTML = '<span class="opt-badge">' + letters[idx] + '</span><span>' + optText + '</span>';
+                    btn.onclick = function() { checkMcqAnswer(idx, btn); };
+                    optsDiv.appendChild(btn);
                 });
             } else {
-                document.getElementById('hintBtn').style.display = 'none'; document.getElementById('mcqContainer').style.display = 'none';
-                document.getElementById('singleContainer').style.display = 'block'; document.getElementById('singleAnswer').style.display = 'none';
-                document.getElementById('singleAnswer').textContent = '✅ Answer: ' + item.a;
+                optsDiv.style.display = 'none'; flashDiv.style.display = 'block';
                 document.getElementById('revealBtn').style.display = 'block';
-            }
-        }
-
-        function triggerCorrectSparkles(btnEl) {
-            var rect = btnEl.getBoundingClientRect();
-            var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-            var icons = new Array('🎉', '⭐', '✨', '🌟', '✅');
-            for (var i = 0; i < 8; i++) {
-                var sp = document.createElement('div');
-                sp.className = 'sparkle-particle';
-                sp.textContent = icons[i % icons.length];
-                sp.style.left = cx + 'px'; sp.style.top = cy + 'px';
-                var angle = (Math.PI * 2 * i) / 8, dist = 55 + Math.random() * 35;
-                sp.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
-                sp.style.setProperty('--ty', Math.sin(angle) * dist - 20 + 'px');
-                document.body.appendChild(sp);
-                setTimeout(function(el) { el.remove(); }, 900, sp);
+                document.getElementById('flashAnswerBox').style.display = 'none';
             }
         }
 
         function unlockGujarati() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            var guBtn = document.getElementById('guBtn'); guBtn.disabled = true;
+            var guBtn = document.getElementById('guBtn');
+            guBtn.disabled = true;
             spendCoinsOrAd(5, function() {
                 var item = activeQuestions[qIndex], guBox = document.getElementById('qGuText'), text = '';
                 if (item.q_gu) text += '📌 પ્રશ્ન અર્થ: ' + item.q_gu;
                 if (item.options_gu) text += '<br>📋 વિકલ્પો: ' + item.options_gu;
                 if (item.a_gu) text += '<br>✅ જવાબ અર્થ: ' + item.a_gu;
                 guBox.innerHTML = text; guBox.style.display = 'block';
-            });
-        }
-
-        function checkMcqAnswer(selectedIdx, btnEl) {
-            if (answered) return;
-            answered = true; document.getElementById('hintBtn').disabled = true;
-            var correctIdx = activeQuestions[qIndex].ans, allBtns = document.querySelectorAll('.option-btn');
-            if (selectedIdx === correctIdx) {
-                btnEl.classList.add('correct');
-                btnEl.innerHTML += '<span class="right-tick">🎉 ✅</span>';
-                triggerCorrectSparkles(btnEl);
-                if (typeof SoundFX !== 'undefined') SoundFX.correct();
-                if (typeof addCoins === 'function') addCoins(2);
-                showToast('+2 Points 🪙');
-                score++;
-            } else {
-                btnEl.classList.add('wrong');
-                btnEl.innerHTML += '<span class="wrong-x">❌</span>';
-                if (typeof SoundFX !== 'undefined') SoundFX.wrong();
-                wrongCount++;
-                if (allBtns[correctIdx]) {
-                    allBtns[correctIdx].classList.add('correct');
-                    allBtns[correctIdx].innerHTML += '<span class="right-tick">✅</span>';
-                }
-            }
-            document.getElementById('nextBtn').style.display = 'block';
+            }, guBtn);
         }
 
         function use5050Hint() {
             if (answered) return;
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            document.getElementById('hintBtn').disabled = true;
+            var hBtn = document.getElementById('hintBtn');
+            hBtn.disabled = true;
             spendCoinsOrAd(5, function() {
                 var correctIdx = activeQuestions[qIndex].ans;
                 var wrongBtns = Array.from(document.querySelectorAll('.option-btn')).filter(function(_, idx) { return idx !== correctIdx; });
                 wrongBtns.slice(0, 2).forEach(function(b) { b.classList.add('hidden-opt'); });
-            });
+            }, hBtn);
         }
 
-        function revealSingleAnswer() {
-            if (answered) return;
-            answered = true; if (typeof SoundFX !== 'undefined') SoundFX.correct();
-            if (typeof addCoins === 'function') addCoins(2);
-            showToast('+2 Points 🪙');
-            score++;
-            document.getElementById('singleAnswer').style.display = 'block';
-            document.getElementById('revealBtn').style.display = 'none';
+        function checkMcqAnswer(selectedIdx, btnEl) {
+            if (answered) return; answered = true;
+            var correctIdx = activeQuestions[qIndex].ans;
+            var allBtns = document.querySelectorAll('.option-btn');
+            document.getElementById('hintBtn').disabled = true;
+            if (selectedIdx === correctIdx) {
+                btnEl.classList.add('correct'); score++;
+                if (typeof SoundFX !== 'undefined') SoundFX.correct();
+                if (typeof addCoins === 'function') addCoins(2);
+                showToast('+2 Points 🪙');
+            } else {
+                btnEl.classList.add('wrong'); allBtns[correctIdx].classList.add('correct');
+                if (typeof SoundFX !== 'undefined') SoundFX.wrong();
+            }
             document.getElementById('nextBtn').style.display = 'block';
         }
 
-        function showToast(msg) { var t = document.getElementById('pointToast'); t.textContent = msg; t.style.display = 'none'; void t.offsetWidth; t.style.display = 'block'; }
-        function nextQuestion() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); qIndex++; if (qIndex < activeQuestions.length) showQuestion(); else showResult(); }
+        function revealFlashcard() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            document.getElementById('revealBtn').style.display = 'none';
+            var ansBox = document.getElementById('flashAnswerBox');
+            ansBox.textContent = '✅ જવાબ: ' + activeQuestions[qIndex].a;
+            ansBox.style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'block';
+            if (!answered) {
+                answered = true; score++;
+                if (typeof addCoins === 'function') addCoins(2);
+                showToast('+2 Points 🪙');
+            }
+        }
+
+        function nextQuestion() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            qIndex++;
+            if (qIndex < activeQuestions.length) renderQuestion(); else showResult();
+        }
 
         function showResult() {
-            var alreadyDone = isLessonAlreadyDone(activeLessonTitle);
-            var isPerfect = (wrongCount === 0 && score === activeQuestions.length);
-            document.getElementById('examView').style.display = 'none';
-            document.getElementById('resultView').style.display = 'block';
-            document.getElementById('resultLessonName').textContent = cleanLabel(activeLessonTitle);
-            document.getElementById('finalScore').textContent = score + ' / ' + activeQuestions.length;
-
-            var msgEl = document.getElementById('earnedPointsMsg');
-            var earnedFromQs = score * 2;
-            if (isPerfect) {
-                markLessonDone(activeLessonTitle);
-                if (!alreadyDone) {
-                    if (typeof addCoins === 'function') addCoins(5); if (typeof SoundFX !== 'undefined') SoundFX.coin();
-                    msgEl.style.color = '#15803d'; msgEl.textContent = '🎉 100% સાચા જવાબ! કુલ +' + (earnedFromQs + 5) + ' Study Points મળ્યા!';
-                } else { msgEl.style.color = '#15803d'; msgEl.textContent = '✅ 100% સાચા જવાબ! (+' + earnedFromQs + ' Study Points મળ્યા)'; }
-            } else {
-                if (typeof SoundFX !== 'undefined') SoundFX.wrong();
-                msgEl.style.color = '#b45309'; msgEl.textContent = '👍 ' + score + ' સાચા જવાબ બદલ +' + earnedFromQs + ' Points મળ્યા! (100% સાચા પડે તો +5 Bonus મળશે)';
-            }
-
-            var nextBtn = document.getElementById('nextLessonBtn');
-            if (currentLessonIdx + 1 < currentLessons.length) {
-                nextBtn.style.display = 'block';
-                nextBtn.textContent = '➡️ આગળનો પાઠ: ' + cleanLabel(currentLessons[currentLessonIdx + 1].title);
-            } else { nextBtn.style.display = 'none'; }
+            if (typeof SoundFX !== 'undefined') SoundFX.coin();
+            markLessonDone(currentLessons[currentLessonIdx].title);
+            document.getElementById('quizCard').style.display = 'none';
+            document.getElementById('resultCard').style.display = 'block';
+            document.getElementById('finalScoreText').textContent = score + ' / ' + activeQuestions.length + ' સાચા જવાબ';
+            document.getElementById('nextLessonBtn').style.display = (currentLessonIdx + 1 < currentLessons.length) ? 'block' : 'none';
         }
 
-        function backToLessons() {
-            if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            document.getElementById('resultView').style.display = 'none';
-            document.getElementById('examView').style.display = 'none';
-            document.getElementById('paperView').style.display = 'none';
-            document.getElementById('lessonListView').style.display = 'block';
-            renderLessonList();
+        function startNextLesson() { if (currentLessonIdx + 1 < currentLessons.length) startLesson(currentLessonIdx + 1); }
+
+        function showToast(msg) {
+            var t = document.getElementById('coinToast');
+            t.textContent = msg; t.style.display = 'block';
+            setTimeout(function() { t.style.display = 'none'; }, 1400);
         }
 
-        var dataScript = document.createElement('script');
-        dataScript.src = 'data/std' + std + '.js';
-        dataScript.onload = function() { initLessons(); };
-        dataScript.onerror = function() {
-            document.getElementById('lessonListView').innerHTML = '<div class="exam-card" style="text-align:center;"><p style="font-weight:700; color:#dc2626;">ધોરણ ' + std + ' નો ડેટા ટૂંક સમયમાં ઉમેરાશે!</p><button class="action-btn" style="margin-top:12px;" onclick="goHome()">🏠 પાછા જાઓ</button></div>';
-        };
-        document.body.appendChild(dataScript);
+        function handleBackBtn() {
+            if (document.getElementById('pdfModal').style.display === 'flex') closePdfViewer();
+            else if (document.getElementById('lessonListView').style.display === 'none') showLessonList();
+            else goHome();
+        }
+        function goHome() { if (typeof SoundFX !== 'undefined') SoundFX.tap(); window.location.href = 'index.html'; }
     </script>
 </body>
 </html>

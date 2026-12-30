@@ -1199,7 +1199,244 @@ window.STD_6_DATA.maths.push({
     ]
 });
 
-// 👇 હવે પછી સત્ર 1 English (Unit 2, 3, 4, 5) અહીં નીચે પેસ્ટ કરવા 👇
+// --- English: Common PDF Links (અહીં Sem 1 અને Sem 2 ની Google Drive લિંક પેસ્ટ કરવી) ---
+window.STD_6_DATA.english_pdf = {
+    sem1: "https://drive.google.com/file/d/1sb83gly2amQKzsYJxDZvvimm1ytP4MAT/preview?usp=drive_link",
+    sem2: "https://drive.google.com/file/d/1YA37Eq4cjgw2MhBwevTq-BhJ5Tjnd09Q/preview?usp=drive_link"
+};
+
+// --- [સત્ર 1] Unit 2: Manners Matter (100% Textbook) ---
+window.STD_6_DATA.english.push({
+    title: "[સત્ર 1] Unit 2: Manners Matter",
+    mcq: [
+        { q: "In 'Listen Good, Speak Good', how many baby parrots did the mother parrot have?", q_gu: "'Listen Good, Speak Good' વાર્તામાં માતા પોપટને કેટલા બચ્ચાં હતા?", options: ["One", "Two", "Three", "Four"], options_gu: "A. એક, B. બે, C. ત્રણ, D. ચાર", ans: 1 },
+        { q: "Who caught the baby parrots from their nest?", q_gu: "માળામાંથી પોપટના બચ્ચાંને કોણે પકડ્યા હતા?", options: ["A king", "A hunter", "An old man", "A boatman"], options_gu: "A. રાજાએ, B. શિકારીએ (Hunter), C. વૃદ્ધ માણસે, D. નાવિકે", ans: 1 },
+        { q: "Where did the escaped baby parrot go?", q_gu: "શિકારીની જાળમાંથી છટકી ગયેલું બચ્ચું ક્યાં ગયું?", options: ["To the king's palace", "Into the house of an old man", "To another forest", "To the river"], options_gu: "A. રાજમહેલમાં, B. એક વૃદ્ધ માણસના ઘરમાં, C. બીજા જંગલમાં, D. નદી પર", ans: 1 },
+        { q: "Who lost his way in the forest and came near the hunter's home?", q_gu: "જંગલમાં રસ્તો ભૂલીને શિકારીના ઘર પાસે કોણ આવી ચડ્યું?", options: ["A scholar", "The king of the land", "An old man", "A soldier"], options_gu: "A. વિદ્વાન, B. તે દેશનો રાજા, C. વૃદ્ધ માણસ, D. સૈનિક", ans: 1 },
+        { q: "Why did the two brother parrots speak so differently?", q_gu: "બંને ભાઈ પોપટ આટલું અલગ-અલગ કેમ બોલતા હતા?", options: ["Because of their voice", "Because of the company and teaching of their masters", "Because they were from different nests", "Because one was sick"], options_gu: "A. અવાજને કારણે, B. તેમના માલિકોની સંગત અને શિક્ષણને કારણે, C. અલગ માળાના હતા, D. એક બીમાર હતો", ans: 1 },
+        { q: "In the poem 'A Song of People', where do people walk underneath the ground?", q_gu: "'A Song of People' કવિતામાં લોકો જમીનની નીચે ક્યાં ચાલે છે?", options: ["On the sidewalk", "On the subway", "On the bus", "In the garden"], options_gu: "A. ફૂટપાથ પર, B. સબવે (ભૂગર્ભ માર્ગ) પર, C. બસમાં, D. બગીચામાં", ans: 1 },
+        { q: "In 'The Boatman and the Scholar', what did the boatman know?", q_gu: "'The Boatman and the Scholar' વાર્તામાં નાવિક શું જાણતો હતો?", options: ["Science and history", "How to row a boat and swim", "English grammar", "Painting"], options_gu: "A. વિજ્ઞાન અને ઇતિહાસ, B. હોડી ચલાવવી અને તરવું, C. અંગ્રેજી વ્યાકરણ, D. ચિત્રકામ", ans: 1 },
+        { q: "Why did the boat begin to shake in the river?", q_gu: "નદીમાં હોડી કેમ હલવા લાગી?", options: ["Because of a big fish", "Because a storm came with strong wind and waves", "Because the scholar jumped", "Because the oar broke"], options_gu: "A. મોટી માછલીને કારણે, B. તોફાન, ભારે પવન અને મોજાં આવવાથી, C. વિદ્વાન કૂદ્યો, D. હલેસું તૂટી ગયું", ans: 1 },
+        { q: "What lesson did the scholar learn at the end of the story?", q_gu: "વાર્તાના અંતે વિદ્વાન કયો બોધપાઠ શીખ્યો?", options: ["Information is everything", "Skills are more important than information", "Never cross a river", "Swimming is useless"], options_gu: "A. માહિતી જ બધું છે, B. માહિતી કરતાં કૌશલ્ય (Skills) વધુ મહત્વપૂર્ણ છે, C. નદી પાર ન કરવી, D. તરવું નકામું છે", ans: 1 },
+        { q: "Where was Maithilee born and brought up?", q_gu: "મૈથિલીનો જન્મ અને ઉછેર ક્યાં થયો હતો?", options: ["India", "England", "America", "France"], options_gu: "A. ભારત, B. ઈંગ્લેન્ડ, C. અમેરિકા, D. ફ્રાન્સ", ans: 1 },
+        { q: "According to Dadaji, when do birds fly more in the sky?", q_gu: "દાદાજીના મતે આકાશમાં પક્ષીઓ ક્યારે વધુ ઊડે છે?", options: ["In the afternoon", "In the morning and in the evening", "At midnight", "At noon"], options_gu: "A. બપોરે, B. સવારે અને સાંજે, C. મધરાતે, D. બપોરે ૧૨ વાગ્યે", ans: 1 },
+        { q: "Join the sentence properly: 'Sagarbhai is old. He is very weak.'", q_gu: "યોગ્ય સંયોજક વડે વાક્ય જોડો: 'Sagarbhai is old ___ he is very weak.'", options: ["or", "so", "because", "but"], options_gu: "A. અથવા, B. તેથી (so), C. કારણ કે, D. પરંતુ", ans: 1 },
+        { q: "Choose the correct word: 'Anil speaks Chinese _______.'", q_gu: "યોગ્ય શબ્દ પસંદ કરો: 'Anil speaks Chinese _______.'", options: ["fluent", "fluently", "slow", "good"], options_gu: "A. fluent, B. fluently (કડકડાટ), C. slow, D. good", ans: 1 },
+        { q: "Choose the correct word: 'Falguni is a _______ driver.'", q_gu: "યોગ્ય શબ્દ પસંદ કરો: 'Falguni is a _______ driver.'", options: ["slowly", "slow", "quickly", "bravely"], options_gu: "A. slowly, B. slow (ધીમી), C. quickly, D. bravely", ans: 1 },
+        { q: "What is the opposite word of 'fast' from the poem 'A Song of People'?", q_gu: "'A Song of People' કવિતામાંથી 'fast' નો વિરોધી શબ્દ કયો છે?", options: ["up", "slow", "front", "go"], options_gu: "A. ઉપર, B. ધીમું (slow), C. આગળ, D. જવું", ans: 1 }
+    ],
+    single: [
+        { q: "Where did the mother parrot go in 'Listen Good, Speak Good'?", q_gu: "માતા પોપટ ક્યાં ગઈ હતી?", a: "She went in search of food.", a_gu: "તે ખોરાકની શોધમાં ગઈ હતી." },
+        { q: "What did the hunter's parrot scream when he saw the king?", q_gu: "રાજાને જોઈને શિકારીના પોપટે શું બૂમ પાડી?", a: "Catch him, kill him, rob him, don't let him get away!", a_gu: "તેને પકડો, મારી નાખો, લૂંટી લો, તેને જવા ન દેશો!" },
+        { q: "What did the old man's parrot say when he saw the king?", q_gu: "રાજાને જોઈને વૃદ્ધ માણસના પોપટે શું કહ્યું?", a: "Call him, help him and give him food, then send him on his way.", a_gu: "તેમને બોલાવો, મદદ કરો અને ભોજન આપો, પછી રવાના કરો." },
+        { q: "Write opposite words from 'A Song of People': 1. fast  2. front  3. down  4. come", q_gu: "'A Song of People' માંથી વિરોધી શબ્દો લખો.", a: "1. fast × slow, 2. front × back, 3. down × up, 4. come × go.", a_gu: "૧. ઝડપી × ધીમું, ૨. આગળ × પાછળ, ૩. નીચે × ઉપર, ૪. આવવું × જવું." },
+        { q: "Who wanted to cross a big river?", q_gu: "મોટી નદી કોણ પાર કરવા માંગતું હતું?", a: "A scholar wanted to cross a big river.", a_gu: "એક વિદ્વાન મોટી નદી પાર કરવા માંગતો હતો." },
+        { q: "What subjects did the scholar know about?", q_gu: "વિદ્વાન કયા વિષયો વિશે જાણતો હતો?", a: "He knew about science and history.", a_gu: "તે વિજ્ઞાન અને ઇતિહાસ વિશે જાણતો હતો." },
+        { q: "How did the boatman save the scholar when the boat started sinking?", q_gu: "જ્યારે હોડી ડૂબવા લાગી ત્યારે નાવિકે વિદ્વાનને કેવી રીતે બચાવ્યો?", a: "The boatman asked him to hold onto him and swam through the strong currents to the shore.", a_gu: "નાવિકે તેને પોતાને પકડી રાખવા કહ્યું અને જોરદાર પ્રવાહમાં તરીને કિનારે લઈ ગયો." },
+        { q: "What does a 'scholar' and 'grateful' mean?", q_gu: "'scholar' અને 'grateful' નો અર્થ શું થાય?", a: "Scholar: a person who studies a lot; Grateful: thankful.", a_gu: "Scholar: ખૂબ અભ્યાસ કરનાર વિદ્વાન; Grateful: આભારી." },
+        { q: "Which festival does Maithilee like and what does she wear during it?", q_gu: "મૈથિલીને કયો તહેવાર ગમે છે અને તેમાં તે શું પહેરે છે?", a: "She likes Navratri and wears Chaniyacholi to play Garba.", a_gu: "તેને નવરાત્રી ગમે છે અને ગરબા રમવા ચણિયાચોળી પહેરે છે." },
+        { q: "Why should we not sprinkle colours on dogs and cows on Dhuleti?", q_gu: "ધૂળેટી પર કૂતરા અને ગાયો પર રંગ કેમ ન છાંટવો જોઈએ?", a: "Because animals do not like it and it is harmful to their skin.", a_gu: "કારણ કે પ્રાણીઓને તે ગમતું નથી અને તે તેમની ચામડી માટે નુકસાનકારક છે." },
+        { q: "Fill in the blank: 'I am tired _______ I worked hard all day.' (because/or)", q_gu: "ખાલી જગ્યા પૂરો.", a: "because", a_gu: "હું થાકી ગયો છું કારણ કે મેં આખો દિવસ સખત મહેનત કરી." },
+        { q: "Fill in the blank: 'We fought with the enemies _______.' (brave/bravely)", q_gu: "ખાલી જગ્યા પૂરો.", a: "bravely", a_gu: "અમે દુશ્મનો સામે બહાદુરીપૂર્વક લડ્યા." }
+    ],
+    paper: [
+        {
+            section: "Section A : Match 'A' with 'B' (Unit 2 - Vocabulary)",
+            items: [
+                { q: "1. a scholar   2. a boatman   3. shore   4. storm   5. grateful", a: "1. a person who studies a lot   2. a person who rows a boat   3. the land at the edge of the sea   4. strong winds and rain   5. thankful", gu: "શબ્દો અને તેમના અંગ્રેજી અર્થોના જોડકાં." }
+            ]
+        },
+        {
+            section: "Section B : Join the sentences using Conjunctions (and, but, or, so, because)",
+            items: [
+                { q: "1. Sagarbhai is old. He is very weak. (so)\n2. Arpita eats panipuri. She also eats sandwich. (and)\n3. Will you take tea? Will you take coffee? (or)\n4. I am tired. I worked hard all day. (because)", a: "1. Sagarbhai is old, so he is very weak.\n2. Arpita eats panipuri and sandwich.\n3. Will you take tea or coffee?\n4. I am tired because I worked hard all day.", gu: "સંયોજકો વડે વાક્યો જોડો." }
+            ]
+        },
+        {
+            section: "Section C : Choose correct Adjectives / Adverbs",
+            items: [
+                { q: "1. Anil speaks Chinese _______. (fluent/fluently)\n2. Rita learns very _______. (quickly/quick)\n3. Ritesh has got a _______ voice. (loudly/loud)\n4. He is a _______ boy. (good/well)", a: "1. fluently   2. quickly   3. loud   4. good", gu: "ક્રિયાવિશેષણ (-ly) અને વિશેષણનો યોગ્ય ઉપયોગ." }
+            ]
+        }
+    ]
+});
+// --- [સત્ર 1] Unit 3: Strength of Nature (100% Textbook) ---
+window.STD_6_DATA.english.push({
+    title: "[સત્ર 1] Unit 3: Strength of Nature",
+    mcq: [
+        { q: "In 'Morning Song', what sound do birds and dogs make in the morning?", q_gu: "'Morning Song' કવિતામાં સવારે પક્ષીઓ અને કૂતરા કયો અવાજ કરે છે?", options: ["Quack and Caw", "Chirp and Bow-wow", "Roar and Hiss", "Mew and Moo"], options_gu: "A. ક્વેક અને કાઉ, B. ચિર્પ અને ભૌ-ભૌ, C. ગર્જના, D. મ્યાઉં", ans: 1 },
+        { q: "In 'Everyone is Unique', who watched over the forest and appreciated every animal?", q_gu: "'Everyone is Unique' વાર્તામાં જંગલની દેખરેખ કોણ રાખતું હતું?", options: ["A lion", "A wise old banyan tree", "A hornbill", "A mango tree"], options_gu: "A. સિંહ, B. એક સમજુ વૃદ્ધ વડનું ઝાડ, C. હોર્નબિલ, D. આંબાનું ઝાડ", ans: 1 },
+        { q: "According to the banyan tree, which animals are 'excellent climbers' and 'hardworking'?", q_gu: "વડના ઝાડ મુજબ કયા પ્રાણીઓ 'ઉત્તમ ચડનારા' અને 'મહેનતુ' છે?", options: ["Rabbits and birds", "Squirrels and bees", "Lions and tigers", "Elephants and deer"], options_gu: "A. સસલા અને પક્ષીઓ, B. ખિસકોલી (climbers) અને મધમાખી (hardworking), C. સિંહ-વાઘ, D. હાથી-હરણ", ans: 1 },
+        { q: "What is the hard part on top of a Hornbill's big curved beak called?", q_gu: "હોર્નબિલની મોટી વળાંકવાળી ચાંચની ઉપરના સખત ભાગને શું કહેવાય છે?", options: ["Crest", "Casque", "Crown", "Horn"], options_gu: "A. કલગી, B. કાસ્ક (Casque), C. મુગટ, D. શિંગડું", ans: 1 },
+        { q: "The Great Hornbill is the state bird of which two Indian states?", q_gu: "ગ્રેટ હોર્નબિલ ભારતના કયા બે રાજ્યોનું રાજ્ય પક્ષી છે?", options: ["Gujarat and Rajasthan", "Kerala and Arunachal Pradesh", "Assam and Punjab", "Maharashtra and Goa"], options_gu: "A. ગુજરાત અને રાજસ્થાન, B. કેરળ અને અરુણાચલ પ્રદેશ, C. આસામ અને પંજાબ, D. મહારાષ્ટ્ર અને ગોવા", ans: 1 },
+        { q: "Where does the Hornbill make its nest?", q_gu: "હોર્નબિલ પોતાનો માળો ક્યાં બનાવે છે?", options: ["On the ground", "In holes of big trees", "In bushes", "Near rivers"], options_gu: "A. જમીન પર, B. મોટા વૃક્ષોની બખોલમાં (holes), C. ઝાડીઓમાં, D. નદી કિનારે", ans: 1 },
+        { q: "In 'A Good Deed Always Comes Around', which tree gave shelter to the Queen bee and her bees?", q_gu: "'A Good Deed Always Comes Around' વાર્તામાં રાણી મધમાખીને કોણે આશ્રય આપ્યો?", options: ["The Babul tree", "The Mango tree", "The Banyan tree", "The Neem tree"], options_gu: "A. બાવળના ઝાડે, B. આંબાના ઝાડે (Mango tree), C. વડના ઝાડે, D. લીમડાના ઝાડે", ans: 1 },
+        { q: "Who saved the Babul tree from the two woodcutters?", q_gu: "બે કઠિયારાઓથી બાવળના ઝાડને કોણે બચાવ્યું?", options: ["The elephant", "The bees (on Mango tree's request)", "The birds", "The hunter"], options_gu: "A. હાથીએ, B. મધમાખીઓએ (આંબાના કહેવાથી ડંખ મારીને), C. પક્ષીઓએ, D. શિકારીએ", ans: 1 },
+        { q: "According to the milk receipt (Hamirgadh-22), who is the milk customer and how much milk did he sell?", q_gu: "દૂધની પહોંચ મુજબ ગ્રાહકનું નામ શું છે અને તેમણે કેટલું દૂધ વેચ્યું?", options: ["Rameshbhai, 2.5 Litre", "Patel Vedantkumar Dashrath, 1.5 Litre", "Maheshbhai, 5.0 Litre", "Heenaben, 1.0 Litre"], options_gu: "A. રમેશભાઈ, B. પટેલ વેદાંતકુમાર દશરથ, ૧.૫ લિટર (ફેટ 8.1%), C. મહેશભાઈ, D. હીનાબેન", ans: 1 },
+        { q: "In the story of the 'Cap Seller', how did the cap seller get his caps back from the monkeys?", q_gu: "ટોપીવાળાએ વાંદરાઓ પાસેથી પોતાની ટોપીઓ પાછી કેવી રીતે મેળવી?", options: ["By climbing the tree", "He threw down his own cap and the monkeys copied him", "By throwing stones", "By giving bananas"], options_gu: "A. ઝાડ પર ચડીને, B. પોતાની ટોપી નીચે ફેંકી એટલે વાંદરાઓએ નકલ કરી, C. પથ્થર ફેંકીને, D. કેળા આપીને", ans: 1 },
+        { q: "In 'The Monkey and the Crocodile', what did the crocodile's wife want to eat?", q_gu: "વાંદરા અને મગરની વાર્તામાં મગરની પત્ની શું ખાવા માંગતી હતી?", options: ["Sweet mangoes", "The monkey's liver", "Fish", "Bananas"], options_gu: "A. મીઠી કેરી, B. વાંદરાનું કાળજું (Liver), C. માછલી, D. કેળા", ans: 1 },
+        { q: "Choose the correct modal: 'You _______ obey the traffic rules.'", q_gu: "યોગ્ય શબ્દ પસંદ કરો: 'You _______ obey the traffic rules.'", options: ["may", "must", "cannot", "might"], options_gu: "A. may, B. must (ફરજિયાત પાલન કરવું જોઈએ), C. cannot, D. might", ans: 1 },
+        { q: "Choose the correct modal: '_______ I come inside?'", q_gu: "પરવાનગી માંગવા યોગ્ય શબ્દ પસંદ કરો: '_______ I come inside?'", options: ["Must", "May", "Should", "Would"], options_gu: "A. Must, B. May (શું હું અંદર આવી શકું?), C. Should, D. Would", ans: 1 },
+        { q: "Circle the odd one out: 'hen, crow, goat, sparrow'", q_gu: "અલગ પડતો શબ્દ શોધો: 'hen, crow, goat, sparrow'", options: ["hen", "crow", "goat", "sparrow"], options_gu: "A. મરઘી, B. કાગડો, C. બકરી (goat - પ્રાણી છે, બાકીના પક્ષી છે), D. ચકલી", ans: 2 },
+        { q: "Read the riddle and answer: 'I have a hump on my back. I can walk in the desert. Who am I?'", q_gu: "ઉખાણું ઉકેલો: 'મારી પીઠ પર ખૂંધ છે. હું રણમાં ચાલી શકું છું. હું કોણ છું?'", options: ["Elephant", "Giraffe", "Camel", "Lion"], options_gu: "A. હાથી, B. જિરાફ, C. ઊંટ (Camel), D. સિંહ", ans: 2 }
+    ],
+    single: [
+        { q: "What sound do ducks and crows make in 'Morning Song'?", q_gu: "બતક અને કાગડો કયો અવાજ કરે છે?", a: "Ducks say 'quack-quack' and crows say 'caw-caw'.", a_gu: "બતક 'ક્વેક-ક્વેક' અને કાગડો 'કાઉ-કાઉ' બોલે છે." },
+        { q: "What lesson did the wise old banyan tree share with all the animals?", q_gu: "સમજુ વૃદ્ધ વડના ઝાડે બધા પ્રાણીઓને શું બોધ આપ્યો?", a: "Each animal is unique and has something special; diversity makes the world a better place.", a_gu: "દરેક પ્રાણી અનન્ય (ખાસ) છે અને વિવિધતા દુનિયાને વધુ સુંદર બનાવે છે." },
+        { q: "How does the Hornbill help nature?", q_gu: "હોર્નબિલ પ્રકૃતિને કેવી રીતે મદદ કરે છે?", a: "It spreads seeds of fruits and helps new trees grow.", a_gu: "તે ફળોના બીજ ફેલાવે છે અને નવા વૃક્ષો ઉગાડવામાં મદદ કરે છે." },
+        { q: "Why did the woodcutters decide not to cut the Mango tree?", q_gu: "કઠિયારાઓએ આંબાનું ઝાડ ન કાપવાનું કેમ નક્કી કર્યું?", a: "Because they saw a beehive in the Mango tree and feared the bees would sting them.", a_gu: "કારણ કે તેમણે આંબા પર મધપૂડો જોયો અને મધમાખીઓ ડંખ મારશે તેવો ડર લાગ્યો." },
+        { q: "What did the Babul tree promise after being saved?", q_gu: "બચી ગયા પછી બાવળના ઝાડે શું વચન આપ્યું?", a: "The Babul tree promised to be kind and started helping all.", a_gu: "બાવળના ઝાડે દયાળુ બનવાનું અને બધાને મદદ કરવાનું વચન આપ્યું." },
+        { q: "What was the milk amount and fat percentage on Patel Vedantkumar's receipt?", q_gu: "પટેલ વેદાંતકુમારની પહોંચમાં દૂધની રકમ અને ફેટ કેટલા ટકા હતા?", a: "Amount: Rs. 103.75; Fat: 8.1% (Evening shift, 15/07/2024).", a_gu: "રકમ: ₹ ૧૦૩.૭૫; ફેટ: ૮.૧% (સાંજની શિફ્ટ)." },
+        { q: "How did the clever monkey save himself from the crocodile?", q_gu: "ચતુર વાંદરાએ મગરથી પોતાનો જીવ કેવી રીતે બચાવ્યો?", a: "He told the crocodile that he had forgotten his liver on the jamun tree and jumped back onto the tree when they returned.", a_gu: "તેણે કહ્યું કે તે પોતાનું કાળજું જાંબુના ઝાડ પર ભૂલી ગયો છે અને પાછા ફરતા ઝાડ પર કૂદી ગયો." },
+        { q: "Write opposite words from 'Everyone is Unique': 1. same  2. common  3. worthless  4. lazy", q_gu: "વિરોધી શબ્દો લખો.", a: "1. same × different, 2. common × unique, 3. worthless × valuable, 4. lazy × hardworking.", a_gu: "૧. સરખું × અલગ, ૨. સામાન્ય × અનન્ય, ૩. નકામું × મૂલ્યવાન, ૪. આળસુ × મહેનતુ." },
+        { q: "Find similar sounding words: 1. free  2. care  3. but  4. would", q_gu: "સમાન ઉચ્ચારવાળા શબ્દો લખો.", a: "1. free - tree, 2. care - share, 3. but - cut, 4. would - wood.", a_gu: "પ્રાસયુક્ત શબ્દો." },
+        { q: "Unscramble the animal names: 1. ogd  2. eeshp  3. flyttbuer  4. worc  5. shif", q_gu: "અક્ષરો ગોઠવી પ્રાણી-પક્ષીના નામ લખો.", a: "1. dog, 2. sheep, 3. butterfly, 4. crow, 5. fish.", a_gu: "૧. કૂતરો, ૨. ઘેટું, ૩. પતંગિયું, ૪. કાગડો, ૫. માછલી." },
+        { q: "Who am I? 'I have a long neck. I have patches on my body. I can eat my food from tall tree.'", q_gu: "હું કોણ છું?", a: "Giraffe.", a_gu: "જિરાફ." },
+        { q: "Fill in the blank: 'We _______ eat fruits daily to be healthy.' (should/may)", q_gu: "ખાલી જગ્યા પૂરો.", a: "should", a_gu: "તંદુરસ્ત રહેવા આપણે દરરોજ ફળો ખાવા જોઈએ." }
+    ],
+    paper: [
+        {
+            section: "Section A : Match Animals/Birds with their Abilities (Unit 3)",
+            items: [
+                { q: "1. The monkey   2. The cow   3. The parrot   4. The kangaroo   5. The fish", a: "1. can jump fast   2. can give us milk   3. can talk and fly   4. can hop on two legs   5. can swim", gu: "પ્રાણીઓ/પક્ષીઓ અને તેમની ક્ષમતાઓના જોડકાં." }
+            ]
+        },
+        {
+            section: "Section B : Modals (Can, May, Must, Should) - Match Function",
+            items: [
+                { q: "1. Can I use your pencil?   2. You may call from my phone.   3. You must not leave your bicycle here.   4. You should learn to type.   5. My sister can prepare sandwiches.", a: "1. asking for permission   2. giving permission   3. obligation   4. advice   5. ability", gu: "વાક્યનો ભાવ/ઉપયોગ ઓળખો." }
+            ]
+        },
+        {
+            section: "Section C : Odd One Out (Unit 3 - Vocabulary)",
+            items: [
+                { q: "1. black, dark, bright, dim   2. hen, crow, goat, sparrow   3. snake, sparrow, dove, crane   4. ant, mouse, squirrel, lizard   5. cow, sheep, buffalo, peacock", a: "1. bright   2. goat   3. snake   4. lizard   5. peacock", gu: "જૂથમાં અલગ પડતો શબ્દ." }
+            ]
+        }
+    ]
+});
+
+// --- [સત્ર 1] Unit 4: Circle of Love (100% Textbook) ---
+window.STD_6_DATA.english.push({
+    title: "[સત્ર 1] Unit 4: Circle of Love",
+    mcq: [
+        { q: "In the poem 'Family and Friends', what are friends compared to?", q_gu: "'Family and Friends' કવિતામાં મિત્રોની સરખામણી કોની સાથે કરવામાં આવી છે?", options: ["Stars", "Gems", "Flowers", "Trees"], options_gu: "A. તારાઓ, B. રત્નો (Gems), C. ફૂલો, D. વૃક્ષો", ans: 1 },
+        { q: "In 'The Real Diamond', how many village women went to fetch water from the well?", q_gu: "'The Real Diamond' વાર્તામાં કૂવામાંથી પાણી ભરવા કેટલી સ્ત્રીઓ ગઈ હતી?", options: ["Two", "Three", "Four", "Five"], options_gu: "A. બે, B. ત્રણ, C. ચાર (Four), D. પાંચ", ans: 2 },
+        { q: "Whom did the elderly woman call 'the real diamond'?", q_gu: "વૃદ્ધ મહિલાએ કોને 'સાચો હીરો' (real diamond) કહ્યો?", options: ["The boy who sang beautifully", "The fourth woman's son who helped his mother carry the heavy pot", "The strong boy called Bheem", "The boy reciting poems"], options_gu: "A. સુંદર ગાનાર છોકરાને, B. ચોથી સ્ત્રીના દીકરાને જેણે માતાનો ભારે ઘડો ઊંચકવામાં મદદ કરી, C. બળવાન છોકરાને, D. કવિતા બોલનારને", ans: 1 },
+        { q: "In 'Afraid of Rain, Really?', why was Deepu hiding behind the door?", q_gu: "'Afraid of Rain, Really?' વાર્તામાં દીપુ દરવાજા પાછળ કેમ સંતાઈ હતી?", options: ["She was playing hide and seek", "She was afraid the cloud would fall on her", "She had a fever", "She lost her toy"], options_gu: "A. સંતાકૂકડી રમતી હતી, B. તેને ડર હતો કે વાદળ તેના પર પડી જશે, C. તાવ આવ્યો હતો, D. રમકડું ખોવાઈ ગયું હતું", ans: 1 },
+        { q: "Which God lifted the huge mountain Govardhan on his little finger?", q_gu: "કયા ભગવાને પોતાની ટચલી આંગળી પર વિશાળ ગોવર્ધન પર્વત ઊંચક્યો હતો?", options: ["God Rama", "God Krishna", "God Shiva", "God Ganesha"], options_gu: "A. ભગવાન રામ, B. ભગવાન કૃષ્ણ (God Krishna), C. ભગવાન શિવ, D. ભગવાન ગણેશ", ans: 1 },
+        { q: "In 'My Real Companion', what was the name of the teacher in Sitapur village?", q_gu: "'My Real Companion' વાર્તામાં સીતાપુર ગામના શિક્ષકનું નામ શું હતું?", options: ["Rameshbhai Patel", "Anandbhai Patel", "Maheshbhai", "Rajnibhai"], options_gu: "A. રમેશભાઈ પટેલ, B. આનંદભાઈ પટેલ, C. મહેશભાઈ, D. રજનીભાઈ", ans: 1 },
+        { q: "How old was Nayan in 'My Real Companion'?", q_gu: "'My Real Companion' વાર્તામાં નયન કેટલા વર્ષનો હતો?", options: ["Eight years old", "Ten years old", "Twelve years old", "Six years old"], options_gu: "A. આઠ વર્ષનો, B. દસ વર્ષનો (Ten years old), C. બાર વર્ષનો, D. છ વર્ષનો", ans: 1 },
+        { q: "How did Nayan take care of Anandbhai when he was ill?", q_gu: "જ્યારે આનંદભાઈ બીમાર હતા ત્યારે નયને તેમની સંભાળ કેવી રીતે લીધી?", options: ["He went to play", "He called the doctor and took care of him like a family member", "He left the village", "He slept all day"], options_gu: "A. રમવા ગયો, B. ડૉક્ટરને બોલાવ્યા અને પરિવારના સભ્યની જેમ સંભાળ લીધી, C. ગામ છોડી દીધું, D. આખો દિવસ સૂતો રહ્યો", ans: 1 },
+        { q: "According to the Marriage Invitation Card, what is the date of marriage of Suresh and Urvashi?", q_gu: "લગ્ન કંકોત્રી મુજબ સુરેશ અને ઉર્વશીના લગ્નની તારીખ કઈ છે?", options: ["December 21, 2024", "January 15, 2025", "November 11, 2024", "October 21, 2024"], options_gu: "A. ૨૧ ડિસેમ્બર, ૨૦૨૪ (સવારે ૧૧:૦૦ વાગ્યે), B. ૧૫ જાન્યુઆરી, C. ૧૧ નવેમ્બર, D. ૨૧ ઓક્ટોબર", ans: 0 },
+        { q: "Where was the marriage function of Suresh and Urvashi held?", q_gu: "સુરેશ અને ઉર્વશીનો લગ્ન સમારંભ ક્યાં યોજાયો હતો?", options: ["Saraswati Hall", "Radhekrishna Hall, Near RC Road, Shampur", "Green Park, Gandhinagar", "Sitapur School"], options_gu: "A. સરસ્વતી હોલ, B. રાધેકૃષ્ણ હોલ, આરસી રોડ પાસે, શામપુર, C. ગ્રીન પાર્ક, D. સીતાપુર શાળા", ans: 1 },
+        { q: "What will you say if you hurt your friend by mistake?", q_gu: "જો ભૂલથી તમારા મિત્રને વાગી જાય તો તમે શું કહેશો?", options: ["Thank you.", "Oh dear! I am sorry.", "Congratulations!", "You are welcome."], options_gu: "A. આભાર, B. અરેરે! મને માફ કરજો (I am sorry), C. અભિનંદન, D. તમારું સ્વાગત છે", ans: 1 },
+        { q: "What will you say when your friend gives you a chocolate?", q_gu: "જ્યારે તમારો મિત્ર તમને ચોકલેટ આપે ત્યારે તમે શું કહેશો?", options: ["I am sorry.", "Thank you.", "Excuse me.", "May I help you?"], options_gu: "A. માફ કરજો, B. આભાર (Thank you), C. માફ કરશો, D. શું હું મદદ કરું?", ans: 1 },
+        { q: "Find the odd one out: 'uncle, aunt, father, neighbour'", q_gu: "અલગ પડતો શબ્દ શોધો: 'uncle, aunt, father, neighbour'", options: ["uncle", "aunt", "father", "neighbour"], options_gu: "A. કાકા, B. કાકી, C. પિતા, D. પાડોશી (neighbour - પરિવારનો સભ્ય નથી)", ans: 3 },
+        { q: "Who is your mother's sister?", q_gu: "તમારી માતાની બહેન તમારી શું થાય?", options: ["Mother", "Aunt", "Cousin", "Niece"], options_gu: "A. માતા, B. માસી (Aunt), C. પિતરાઈ બહેન, D. ભત્રીજી", ans: 1 },
+        { q: "Unscramble the letters 'retbhor' to make a meaningful word:", q_gu: "અક્ષરો ગોઠવી અર્થપૂર્ણ શબ્દ બનાવો: 'retbhor'", options: ["mother", "brother", "sister", "father"], options_gu: "A. mother, B. brother (ભાઈ), C. sister, D. father", ans: 1 }
+    ],
+
+    single: [
+        { q: "Who is Deepu in 'Afraid of Rain, Really?'?", q_gu: "'Afraid of Rain, Really?' વાર્તામાં દીપુ કોણ છે?", a: "Deepu is Siddhu's younger sister.", a_gu: "દીપુ સિદ્ધુની નાની બહેન છે." },
+        { q: "Who told Siddhu and Deepu the story from Shrimad Bhagwat?", q_gu: "સિદ્ધુ અને દીપુને શ્રીમદ્ ભાગવતની વાર્તા કોણે કહી હતી?", a: "Their Grandma told them the story.", a_gu: "તેમના દાદીમાએ તેમને વાર્તા કહી હતી." },
+        { q: "What gave Siddhu the power to protect Deepu from falling clouds?", q_gu: "પડતા વાદળોથી દીપુને બચાવવાની શક્તિ સિદ્ધુને શેમાંથી મળી?", a: "The Rakhi tied by Deepu on his hand.", a_gu: "દીપુએ તેના હાથ પર બાંધેલી રાખડીમાંથી." },
+        { q: "Why did Nayan rarely go to school at first?", q_gu: "શરૂઆતમાં નયન શાળાએ કેમ ભાગ્યે જ જતો હતો?", a: "Because he didn't like to study and liked to play all day.", a_gu: "કારણ કે તેને ભણવું ગમતું નહોતું અને આખો દિવસ રમવું ગમતું હતું." },
+        { q: "How did Anandbhai teach Nayan numbers and reading?", q_gu: "આનંદભાઈએ નયનને અંકો અને વાંચન કેવી રીતે શીખવ્યું?", a: "By play-way method (through games, interesting stories, and puzzles).", a_gu: "રમતગમત પદ્ધતિ દ્વારા (રમતો, રસપ્રદ વાર્તાઓ અને કોયડાઓ દ્વારા)." },
+        { q: "Find similar words from 'My Real Companion': 1. glad  2. friend  3. look after  4. unhappily", q_gu: "સમાનાર્થી શબ્દો લખો.", a: "1. glad - happy, 2. friend - companion, 3. look after - take care, 4. unhappily - sadly.", a_gu: "૧. ખુશ, ૨. સાથી/મિત્ર, ૩. સંભાળ રાખવી, ૪. ઉદાસીપૂર્વક." },
+        { q: "Who are the bride and groom in the marriage invitation card?", q_gu: "લગ્ન કંકોત્રીમાં વર અને કન્યા કોણ છે?", a: "Groom: Suresh Deshmukh; Bride: Urvashi Nyay.", a_gu: "વર: સુરેશ દેશમુખ; કન્યા: ઉર્વશી ન્યાય." },
+        { q: "Who is your father's father?", q_gu: "તમારા પિતાના પિતા તમારા શું થાય?", a: "Grandfather.", a_gu: "દાદા." },
+        { q: "Who is your brother's son?", q_gu: "તમારા ભાઈનો દીકરો તમારો શું થાય?", a: "Nephew.", a_gu: "ભત્રીજો." },
+        { q: "Unscramble the family words: 1. nuat  2. nwehpe  3. tsreis  4. uonisc", q_gu: "અક્ષરો ગોઠવી શબ્દો લખો.", a: "1. aunt, 2. nephew, 3. sister, 4. cousin.", a_gu: "૧. કાકી/માસી, ૨. ભત્રીજો, ૩. બહેન, ૪. પિતરાઈ ભાઈ/બહેન." },
+        { q: "What will you say to help an old woman crossing the road?", q_gu: "રસ્તો ઓળંગતી વૃદ્ધ મહિલાને મદદ કરવા તમે શું કહેશો?", a: "May I help you?", a_gu: "શું હું તમારી મદદ કરી શકું?" },
+        { q: "What will you say when two men are standing in the middle of a narrow path and you want to pass?", q_gu: "સાંકડા રસ્તાની વચ્ચે બે માણસો ઊભા હોય અને તમારે પસાર થવું હોય તો શું કહેશો?", a: "Excuse me, may I go from here?", a_gu: "માફ કરજો, શું હું અહીંથી જઈ શકું?" }
+    ],
+    paper: [
+        {
+            section: "Section A : Write 'Who' said the following statements (The Real Diamond)",
+            items: [
+                { q: "1. 'My son sings so beautifully that everyone loves his voice.'   2. 'This is the real diamond.'   3. 'My son is so strong that people call him Bheem.'", a: "1. The first woman   2. The elderly woman   3. The second woman", gu: "કોણ બોલે છે તે લખો." }
+            ]
+        },
+        {
+            section: "Section B : Select appropriate sentences for the situations (Unit 4)",
+            items: [
+                { q: "1. A nurse is trying to check the teeth of a patient.\n2. Ritesh is asking for salt.\n3. Neha is eating spicy food. Suddenly, she needs water.", a: "1. Would you open your mouth?\n2. Could you please pass the salt?\n3. Would you give me a glass of water, please?", gu: "પરિસ્થિતિ મુજબ યોગ્ય અંગ્રેજી વાક્ય." }
+            ]
+        },
+        {
+            section: "Final Exam IMP : Unit 4 Short Notes / Questions",
+            items: [
+                { q: "Q.1: Why did the elderly woman call the fourth woman's son 'the real diamond'?", a: "Because unlike the other three boys who ignored their mothers, the fourth boy noticed his mother carrying a heavy water pot and immediately helped her.", gu: "ચોથી સ્ત્રીના દીકરાએ માતાની મદદ કરી તેથી તેને સાચો હીરો કહ્યો." }
+            ]
+        }
+    ]
+});
+
+// --- [સત્ર 1] Unit 5: Around the World (100% Textbook) ---
+window.STD_6_DATA.english.push({
+    title: "[સત્ર 1] Unit 5: Around the World",
+    mcq: [
+        { q: "Who is the poet of the poem 'An Ice-cream Man'?", q_gu: "'An Ice-cream Man' કવિતાના કવિ કોણ છે?", options: ["A. A. Milne", "Rachel Field", "Jan Nigro", "Daniel Defoe"], options_gu: "A. એ. એ. મિલ્ન, B. રશેલ ફીલ્ડ (Rachel Field), C. જાન નિગ્રો, D. ડેનિયલ ડિફો", ans: 1 },
+        { q: "In which season does the ice-cream man come with his little cart?", q_gu: "આઈસ્ક્રીમવાળો કઈ ઋતુમાં તેની નાની લારી લઈને આવે છે?", options: ["Winter", "Summer", "Monsoon", "Spring"], options_gu: "A. શિયાળો, B. ઉનાળો (Summer), C. ચોમાસું, D. વસંત", ans: 1 },
+        { q: "What is the ice-cream man's cart compared to in the poem?", q_gu: "કવિતામાં આઈસ્ક્રીમવાળાની લારીની સરખામણી કોની સાથે કરવામાં આવી છે?", options: ["A castle", "A flower bed of roses and sweet peas", "A mountain", "A ship"], options_gu: "A. કિલ્લો, B. ગુલાબ અને વટાણાના ફૂલોની ક્યારી સાથે, C. પર્વત, D. વહાણ", ans: 1 },
+        { q: "In 'Robinson Crusoe Discovered a Footprint', what did Robinson see on the sand?", q_gu: "રોબિન્સન ક્રુઝોએ રેતી પર શું જોયું?", options: ["A boat", "A human footprint", "A treasure box", "A lion"], options_gu: "A. હોડી, B. માણસના પગનું નિશાન (Human footprint), C. ખજાનો, D. સિંહ", ans: 1 },
+        { q: "What did Robinson Crusoe call his cave?", q_gu: "રોબિન્સન ક્રુઝો તેની ગુફાને શું કહેતો હતો?", options: ["His palace", "His castle", "His tent", "His hut"], options_gu: "A. મહેલ, B. કિલ્લો (Castle), C. તંબુ, D. ઝૂંપડી", ans: 1 },
+        { q: "Who is the poet of the poem 'I Wish'?", q_gu: "'I Wish' કવિતાના કવિ કોણ છે?", options: ["Rachel Field", "A. A. Milne", "Rabindranath Tagore", "Ruskin Bond"], options_gu: "A. રશેલ ફીલ્ડ, B. એ. એ. મિલ્ન (A. A. Milne), C. રવીન્દ્રનાથ ટાગોર, D. રસ્કિન બોન્ડ", ans: 1 },
+        { q: "In 'First Journey', how was Prakash travelling to his uncle's house?", q_gu: "'First Journey' વાર્તામાં પ્રકાશ તેના કાકાના ઘરે કેવી રીતે મુસાફરી કરી રહ્યો હતો?", options: ["By bus", "By train", "By car", "By aeroplane"], options_gu: "A. બસ દ્વારા, B. ટ્રેન દ્વારા (By train), C. કાર દ્વારા, D. વિમાન દ્વારા", ans: 1 },
+        { q: "What did Prakash learn from his uncle during his vacation?", q_gu: "વેકેશન દરમિયાન પ્રકાશે તેના કાકા પાસેથી શું શીખ્યું?", options: ["Swimming", "Gardening tips", "Painting", "Cooking"], options_gu: "A. તરવાનું, B. બાગકામની ટિપ્સ (Gardening tips), C. ચિત્રકામ, D. રસોઈ", ans: 1 },
+        { q: "According to the GSRTC e-ticket, what is the passenger's name and total fare from Ahmedabad to Baroda?", q_gu: "GSRTC ઈ-ટિકિટ મુજબ મુસાફરનું નામ શું છે અને અમદાવાદથી બરોડાનું કુલ ભાડું કેટલું છે?", options: ["Rameshbhai, Rs. 198", "M. K. Sharma, Rs. 190.00", "Prakash, Rs. 200", "Dinesh, Rs. 178"], options_gu: "A. રમેશભાઈ, B. એમ. કે. શર્મા, ₹ ૧૯૦.૦૦ (સીટ નં. ૭, વોલ્વો બસ), C. પ્રકાશ, D. દિનેશ", ans: 1 },
+        { q: "At what time did M. K. Sharma's Volvo bus depart from Ahmedabad?", q_gu: "એમ. કે. શર્માની વોલ્વો બસ અમદાવાદથી કેટલા વાગ્યે ઉપડી?", options: ["12:00 Hrs.", "09:15 Hrs.", "08:15 Hrs.", "09:30 Hrs."], options_gu: "A. ૧૨:૦૦ વાગ્યે, B. ૦૯:૧૫ વાગ્યે (09:15 Hrs.), C. ૦૮:૧૫ વાગ્યે, D. ૦૯:૩૦ વાગ્યે", ans: 1 },
+        { q: "Choose the correct Simple Present Tense verb: 'The farmer _______ under the tree.'", q_gu: "સાદા વર્તમાનકાળનું યોગ્ય રૂપ પસંદ કરો: 'The farmer _______ under the tree.'", options: ["sleep", "sleeps", "sleeping", "slept"], options_gu: "A. sleep, B. sleeps (એકવચન કર્તા સાથે -s), C. sleeping, D. slept", ans: 1 },
+        { q: "Choose the correct verb: 'Rahul and Pinky _______ Science City.'", q_gu: "યોગ્ય ક્રિયાપદ પસંદ કરો: 'Rahul and Pinky _______ Science City.'", options: ["visits", "visit", "visiting", "visited"], options_gu: "A. visits, B. visit (બહુવચન કર્તા સાથે મૂળ રૂપ), C. visiting, D. visited", ans: 1 },
+        { q: "Read the riddle and answer: 'What gets wet while drying?'", q_gu: "ઉખાણું ઉકેલો: 'સૂકવતી વખતે શું ભીનું થાય છે?'", options: ["A comb", "A towel", "A table", "A bank"], options_gu: "A. કાંસકો, B. ટુવાલ (A towel), C. ટેબલ, D. બેંક", ans: 1 },
+        { q: "Read the riddle and answer: 'Where does today come before yesterday?'", q_gu: "ઉખાણું ઉકેલો: 'ગઈકાલ (Yesterday) પહેલાં આજ (Today) ક્યાં આવે છે?'", options: ["In a calendar", "In a dictionary", "In a clock", "In a school"], options_gu: "A. કેલેન્ડરમાં, B. શબ્દકોશમાં (In a dictionary - T અક્ષર Y પહેલાં આવે છે), C. ઘડિયાળમાં, D. શાળામાં", ans: 1 },
+        { q: "Read the riddle and answer: 'What has many teeth but can't bite?'", q_gu: "ઉખાણું ઉકેલો: 'કોને ઘણા દાંત છે પણ કરડી શકતું નથી?'", options: ["A lion", "A comb", "A table", "A dog"], options_gu: "A. સિંહ, B. કાંસકો (A comb), C. ટેબલ, D. કૂતરો", ans: 1 }
+    ],
+
+    single: [
+        { q: "Name the three ice-cream flavours mentioned in the poem 'An Ice-cream Man'.", q_gu: "'An Ice-cream Man' કવિતામાં જણાવેલ ત્રણ આઈસ્ક્રીમ ફ્લેવરના નામ લખો.", a: "Vanilla, chocolate, and strawberry.", a_gu: "વેનીલા, ચોકલેટ અને સ્ટ્રોબેરી." },
+        { q: "Why did Robinson Crusoe become afraid again after measuring the footprint?", q_gu: "પગનું નિશાન માપ્યા પછી રોબિન્સન ક્રુઝો ફરીથી કેમ ડરી ગયો?", a: "Because the footprint seemed larger than his own footprint.", a_gu: "કારણ કે તે પગનું નિશાન તેના પોતાના પગ કરતાં મોટું લાગતું હતું." },
+        { q: "Name any four countries mentioned in the poem 'I Wish'.", q_gu: "'I Wish' કવિતામાં જણાવેલ કોઈ પણ ચાર દેશોના નામ લખો.", a: "Spain, France, Greece, Norroway, Babylon, and Timbuctoo.", a_gu: "સ્પેન, ફ્રાન્સ, ગ્રીસ, નોર્વે, બેબીલોન અને ટિમ્બક્ટુ." },
+        { q: "What would the poet do if he were King of Spain and King of Norroway?", q_gu: "જો કવિ સ્પેનનો રાજા અને નોર્વેનો રાજા હોત તો શું કરત?", a: "King of Spain: take his hat off in the rain; King of Norroway: ask an elephant to stay.", a_gu: "સ્પેનનો રાજા: વરસાદમાં ટોપી ઉતારી દેત; નોર્વેનો રાજા: હાથીને રોકાવા કહેત." },
+        { q: "What did Prakash realize about travel at the end of 'First Journey'?", q_gu: "'First Journey' ના અંતે પ્રકાશને મુસાફરી વિશે શું સમજાયું?", a: "Travel isn't just about reaching a place; it is about people, experiences, and memories.", a_gu: "મુસાફરી એટલે માત્ર કોઈ સ્થળે પહોંચવું નહીં, પરંતુ લોકો, અનુભવો અને યાદો છે." },
+        { q: "According to the GSRTC ticket, what is the PNR number, Journey Date, and Seat number?", q_gu: "GSRTC ટિકિટ મુજબ PNR નંબર, મુસાફરીની તારીખ અને સીટ નંબર શું છે?", a: "PNR: G12006883; Date: 06/04/2016; Seat No: 7 (Platform No: 24).", a_gu: "PNR: G12006883; તારીખ: ૦૬/૦૪/૨૦૧૬; સીટ નં. ૭." },
+        { q: "What is the full form of GSRTC?", q_gu: "GSRTC નું પૂરું નામ શું છે?", a: "Gujarat State Road Transport Corporation.", a_gu: "ગુજરાત સ્ટેટ રોડ ટ્રાન્સપોર્ટ કોર્પોરેશન." },
+        { q: "Who is playing tabla and who is singing in Sharda Primary School's music room?", q_gu: "શારદા પ્રાથમિક શાળાના મ્યુઝિક રૂમમાં તબલા કોણ વગાડે છે અને કોણ ગાય છે?", a: "Nehaben (music teacher) is playing tabla and Disha is singing.", a_gu: "નિહાબેન તબલા વગાડે છે અને દિશા ગાય છે." },
+        { q: "Write the rooms in a house: 1. You sleep here (B______)  2. You have a shower here (B_______)  3. You make meals here (K______)", q_gu: "ઘરના રૂમના નામ લખો.", a: "1. Bedroom, 2. Bathroom, 3. Kitchen.", a_gu: "૧. બેડરૂમ, ૨. બાથરૂમ, ૩. રસોડું." },
+        { q: "What kind of things are they? 1. The Narmada and the Tapi  2. January and September  3. Summer and monsoon", q_gu: "તેઓ શું છે તે લખો.", a: "1. rivers, 2. months, 3. seasons.", a_gu: "૧. નદીઓ, ૨. મહિનાઓ, ૩. ઋતુઓ." },
+        { q: "Who am I? 'I have branches, but no fruit, no trunk or no leaves. What am I?'", q_gu: "મારી શાખાઓ (branches) છે, પણ ફળ, થડ કે પાંદડાં નથી. હું કોણ છું?", a: "A bank.", a_gu: "બેંક (A bank)." },
+        { q: "Fill in the blank: 'Diksha _______ to Bhavnagar.' (goes/go)", q_gu: "ખાલી જગ્યા પૂરો.", a: "goes", a_gu: "દીક્ષા ભાવનગર જાય છે." }
+    ],
+    paper: [
+        {
+            section: "Section A : Complete the Table (Poem 'I Wish' - Unit 5)",
+            items: [
+                { q: "1. King of Spain   2. King of Babylon   3. King of Greece   4. King of France   5. King of Norroway", a: "1. take my hat off in the rain   2. leave my button gloves undone   3. push things off the mantelpiece   4. wouldn't brush my hair for aunts   5. ask an elephant to stay", gu: "કવિની કલ્પનાઓ અને દેશોના જોડકાં." }
+            ]
+        },
+        {
+            section: "Section B : Simple Present Tense (Unit 5 - Language Function)",
+            items: [
+                { q: "1. The students _______ in the assembly hall. (sit/sits)\n2. Meril _______ the room. (clean/cleans)\n3. Vishal _______ milk in the evening. (drinks/drink)\n4. The gardener _______ the plants. (water/waters)", a: "1. sit   2. cleans   3. drinks   4. waters", gu: "સાદા વર્તમાનકાળના ક્રિયાપદના રૂપો." }
+            ]
+        },
+        {
+            section: "Final Exam IMP : Sem 1 All Units (1 to 5) Long / Short Questions",
+            items: [
+                { q: "Q.1 (Unit 1): What did Peter eat last night and why did he get a stomach ache?", a: "Peter ate one pizza at 7:00 p.m., two dosas, and three sandwiches at 10:00 p.m., so overeating junk food caused severe stomach ache.", gu: "પીટરે વધુ પડતું જંક ફૂડ ખાધું તેથી પેટમાં દુખાવો થયો." },
+                { q: "Q.2 (Unit 2): What lesson did the scholar learn from the boatman?", a: "When the boat started sinking in a storm, the boatman swam to save the scholar. The scholar learned that practical skills are more important than bookish information.", gu: "વિદ્વાન શીખ્યો કે માહિતી કરતાં વ્યવહારુ કૌશલ્ય વધુ મહત્વનું છે." },
+                { q: "Q.3 (Unit 3): How did the Mango tree and the bees save the Babul tree?", a: "The Mango tree gave shelter to the bees. Later, when woodcutters came to cut the Babul tree, the Mango tree asked the bees for help and the bees stung the woodcutters away.", gu: "આંબાના ઝાડે મધમાખીઓને આશ્રય આપ્યો અને મધમાખીઓએ કઠિયારાઓને ભગાડી બાવળને બચાવ્યું." },
+                { q: "Q.4 (Unit 4): How did Anandbhai turn Nayan into a regular student and companion?", a: "Anandbhai played games, told stories, and taught Nayan through play-way method. Later, when Anandbhai fell ill, Nayan cared for him like a family member.", gu: "આનંદભાઈએ રમતગમતથી નયનને ભણતો કર્યો અને બીમારીમાં નયને તેમની સેવા કરી." },
+                { q: "Q.5 (Unit 5): What did Prakash learn at the end of his first train journey?", a: "Prakash realized that travel is not just about reaching a destination, but about meeting people, new experiences, and making memories.", gu: "પ્રકાશ શીખ્યો કે મુસાફરી એટલે લોકો, અનુભવો અને યાદોનો ખજાનો." }
+            ]
+        }
+    ]
+});
+
+// 🎉 ધોરણ 6 (English + ગણિત પ્રકાશ — સત્ર 1 અને સત્ર 2) 100% પૂર્ણ!
+
+
 
 
 

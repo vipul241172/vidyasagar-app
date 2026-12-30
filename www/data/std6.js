@@ -118,6 +118,7 @@ window.STD_6_DATA.english.push({
 // --- [સત્ર 2] Unit 7: Be a Champion ---
 window.STD_6_DATA.english.push({
     title: "[સત્ર 2] Unit 7: Be a Champion",
+    pdf: "https://drive.google.com/file/d/1hY0hm51VZLjTvH25Tr6xU1QHDVbQ8dhw/preview?usp=drive_link",
     mcq: [
         {
             q: "Who is the poet of the poem 'Teamwork'?",
@@ -208,6 +209,7 @@ window.STD_6_DATA.english.push({
 // --- [સત્ર 2] Unit 8: I am Capable ---
 window.STD_6_DATA.english.push({
     title: "[સત્ર 2] Unit 8: I am Capable",
+     pdf: "https://drive.google.com/file/d/1fiqvaY1D050lVOqyUBYL_bkQEEf96tou/preview?usp=drive_link",
     mcq: [
         {
             q: "In the play 'Yes, We Can', who was upset because of a leg injury?",
@@ -298,6 +300,7 @@ window.STD_6_DATA.english.push({
 // --- [સત્ર 2] Unit 9: Techno-Tour ---
 window.STD_6_DATA.english.push({
     title: "[સત્ર 2] Unit 9: Techno-Tour",
+    pdf: "https://drive.google.com/file/d/1e-s5g67RdwPRHNuvOH0Ivpon7rIPixiu/preview?usp=drive_link",
     mcq: [
         {
             q: "When and between which two stations did the first passenger train run in India?",
@@ -388,6 +391,7 @@ window.STD_6_DATA.english.push({
 // --- [સત્ર 2] Unit 10: School of Skills ---
 window.STD_6_DATA.english.push({
     title: "[સત્ર 2] Unit 10: School of Skills",
+    pdf: "https://drive.google.com/file/d/1qh-I7W9KtUzC6m9KXlqC6jVtWn9khgIg/preview?usp=drive_link",
     mcq: [
         {
             q: "In the poem 'Don't Give up', what does the poet compare life to?",

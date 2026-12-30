@@ -276,17 +276,18 @@
             renderLessonList();
         }
 
-                function renderLessonList() {
+                        function renderLessonList() {
             var listEl = document.getElementById('lessonListView');
             listEl.innerHTML = '';
             var stdData = window['STD_' + std + '_DATA'] || {};
+            var pdfObj = stdData[sub + '_pdf'];
 
-            if (sub === 'maths' && stdData.maths_pdf && stdData.maths_pdf['sem' + sem]) {
+            if (pdfObj && pdfObj['sem' + sem] && pdfObj['sem' + sem].trim() !== '') {
                 var topPdfBtn = document.createElement('button');
                 topPdfBtn.className = 'action-btn';
                 topPdfBtn.style.cssText = 'background: linear-gradient(135deg, #be123c, #e11d48); margin-top: 0; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);';
                 topPdfBtn.innerHTML = '📖 PDF ટેક્સ્ટ બૂક વાંચો (સત્ર ' + sem + ' સંપૂર્ણ પુસ્તક)';
-                topPdfBtn.onclick = function() { openPdfViewer('ગણિત પ્રકાશ - સત્ર ' + sem, stdData.maths_pdf['sem' + sem]); };
+                topPdfBtn.onclick = function() { openPdfViewer(subLabel + ' - સત્ર ' + sem, pdfObj['sem' + sem]); };
                 listEl.appendChild(topPdfBtn);
             }
 
@@ -331,14 +332,6 @@
                 var actDiv = document.createElement('div');
                 actDiv.className = 'card-actions';
 
-                if (sub !== 'maths' && lesson.pdf && lesson.pdf.trim() !== '') {
-                    var pdfBtn = document.createElement('button');
-                    pdfBtn.className = 'btn-read-pdf';
-                    pdfBtn.innerHTML = '📖 PDF વાંચો';
-                    pdfBtn.onclick = function(e) { e.stopPropagation(); openPdfViewer(lesson.title, lesson.pdf); };
-                    actDiv.appendChild(pdfBtn);
-                }
-
                 var quizBtn = document.createElement('button');
                 quizBtn.className = 'btn-start-quiz';
                 quizBtn.innerHTML = (mode === 'paper' ? '📄 પેપર જુઓ ➔' : '✍️ પ્રશ્નોત્તરી શરૂ કરો ➔');
@@ -349,6 +342,7 @@
                 listEl.appendChild(card);
             });
         }
+
         function spendCoinsOrAd(cost, onUnlocked) {
             var current = (typeof getCoins === 'function') ? getCoins() : 0;
             if (current >= cost) {

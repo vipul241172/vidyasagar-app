@@ -38,7 +38,7 @@
         }
         @keyframes pulseGlow {
             0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
-            50% { transform: scale(1.03); box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.35); }
+            50% { transform: scale(1.04); box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.35); }
         }
         @keyframes slideUp {
             from { opacity: 0; transform: translateY(15px); }
@@ -121,7 +121,7 @@
             border-color: var(--primary);
             transform: scale(1.03);
         }
-        /* Main App & Animated Hero Header */
+        /* Main App & Centered Hero Header */
         #mainApp {
             display: none;
             animation: slideUp 0.35s ease;
@@ -135,42 +135,45 @@
             box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
         }
         .hero-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            position: relative;
+            text-align: center;
             border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-            padding-bottom: 10px;
+            padding-bottom: 12px;
             margin-bottom: 12px;
         }
         .hero-brand {
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 800;
+            letter-spacing: 0.3px;
         }
         .hero-author {
-            font-size: 11px;
-            opacity: 0.85;
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 2px;
         }
         .logout-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
             background: rgba(255, 255, 255, 0.18);
             color: #fff;
-            border: none;
-            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 5px 10px;
             border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 11px;
+            font-weight: 700;
             cursor: pointer;
         }
-
         .hero-user-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
         .student-badge-box {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
         }
         .student-greet {
             font-size: 13px;
@@ -179,12 +182,12 @@
         .animated-badges {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             flex-wrap: wrap;
         }
         .name-badge {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.22);
+            padding: 5px 12px;
             border-radius: 20px;
             font-weight: 700;
             font-size: 14px;
@@ -193,7 +196,7 @@
         .std-pill {
             background: var(--accent);
             color: #0f172a;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 20px;
             font-weight: 800;
             font-size: 13px;
@@ -210,7 +213,7 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
             white-space: nowrap;
         }
-        /* Section Cards */
+        /* Section Cards & Dropdowns */
         .section-card {
             background: var(--card);
             border-radius: 16px;
@@ -223,19 +226,34 @@
             font-size: 15px;
             font-weight: 700;
             color: var(--primary);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .sem-select {
             width: 100%;
-            padding: 12px;
+            padding: 13px 14px;
             border-radius: 12px;
             border: 2px solid var(--border);
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             font-family: inherit;
             background: #f8fafc;
             color: var(--text);
             outline: none;
+            cursor: pointer;
+        }
+        .sem-select:focus {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        .mode-desc-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e3a8a;
         }
         /* Subject Radio Grid */
         .subject-grid {
@@ -266,48 +284,6 @@
             background: #eff6ff;
             color: var(--primary);
         }
-        /* Mode Selection Cards */
-        .mode-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .mode-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 13px;
-            border: 2px solid var(--border);
-            border-radius: 14px;
-            cursor: pointer;
-            transition: all 0.2s;
-            background: #ffffff;
-        }
-        .mode-card.active {
-            border-color: var(--primary);
-            background: #eff6ff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
-        }
-        .mode-icon {
-            font-size: 24px;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f1f5f9;
-            border-radius: 10px;
-        }
-        .mode-info h4 {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text);
-        }
-        .mode-info p {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
         .primary-btn {
             width: 100%;
             padding: 15px;
@@ -320,12 +296,12 @@
             font-family: inherit;
             cursor: pointer;
             box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
-            margin-top: 6px;
+            margin-top: 14px;
         }
         .primary-btn:active {
             transform: scale(0.98);
         }
-        /* Fixed Bottom Navigation Bar */
+        /* Fixed Centered Bottom Navigation Bar */
         .bottom-bar {
             position: fixed;
             bottom: 0;
@@ -333,35 +309,45 @@
             right: 0;
             background: #ffffff;
             border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            padding: 8px 6px;
             z-index: 900;
             box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
         }
+        .bottom-bar-inner {
+            max-width: 540px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            gap: 8px;
+        }
         .nav-item {
-            background: none;
-            border: none;
+            background: #f8fafc;
+            border: 1px solid var(--border);
             font-family: inherit;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--text);
             cursor: pointer;
-            padding: 6px 8px;
-            border-radius: 8px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            flex: 1;
+            text-align: center;
         }
         .ad-nav-btn {
             background: linear-gradient(135deg, #f59e0b, #d97706);
             color: #ffffff;
             border: none;
-            padding: 8px 12px;
+            padding: 9px 14px;
             border-radius: 10px;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
             font-family: inherit;
             cursor: pointer;
             box-shadow: 0 3px 8px rgba(217, 119, 6, 0.3);
+            flex: 1.5;
+            text-align: center;
+            white-space: nowrap;
         }
         /* Modals */
         .modal-overlay {
@@ -451,13 +437,11 @@
 
         <!-- 2. MAIN HOME DASHBOARD -->
         <div id="mainApp">
-            <!-- Hero Header with Rank Badge -->
+            <!-- Centered Brand Hero Header -->
             <div class="hero-header">
                 <div class="hero-top">
-                    <div>
-                        <div class="hero-brand">🎓 VidhyaSagar (વિદ્યાસાગર)</div>
-                        <div class="hero-author">✨ By : Vipul Chauhan</div>
-                    </div>
+                    <div class="hero-brand">🎓 VidhyaSagar (વિદ્યાસાગર)</div>
+                    <div class="hero-author">✨ By : Vipul Chauhan</div>
                     <button type="button" class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
                 </div>
 
@@ -499,79 +483,37 @@
                 </div>
             </div>
 
-            <!-- 3. Study, Paper & Game Mode Selection -->
+            <!-- 3. Mode Selection Dropdown -->
             <div class="section-card">
                 <div class="section-title">3️⃣ અભ્યાસ, બોર્ડ પેપર અને ચેલેન્જ મોડ</div>
-                <div class="mode-list">
-                    <div class="mode-card active" data-mode="mcq" onclick="selectMode('mcq', this)">
-                        <div class="mode-icon">✅</div>
-                        <div class="mode-info">
-                            <h4>MCQ Quiz</h4>
-                            <p>પાઠ મુજબ ક્વિઝ • દરેક સાચા જવાબ પર +2 Pts</p>
-                        </div>
-                    </div>
+                <select id="modeSelect" class="sem-select" onchange="onModeDropdownChange()">
+                    <option value="mcq">✅ MCQ Quiz (પાઠ મુજબ ક્વિઝ)</option>
+                    <option value="rapid">⚡ 60-Second Rapid Fire (ટાઈમર ગેમ)</option>
+                    <option value="all_paper">📋 Smart Full-Semester Paper (સંપૂર્ણ રિવિઝન)</option>
+                    <option value="single">🃏 Single Sentence (એક વાક્યમાં જવાબ)</option>
+                    <option value="paper">📄 Unit-wise Paper Solution (બોર્ડ સ્ટાઇલ)</option>
+                    <option value="imp">⭐ Final Exam IMP & Long Questions</option>
+                    <option value="supp" id="opt_supp">📖 Supplementary Reading Solution (પૂરક વાચન)</option>
+                </select>
 
-                    <div class="mode-card" data-mode="rapid" onclick="selectMode('rapid', this)" style="border-color:#f59e0b; background:#fffbeb;">
-                        <div class="mode-icon" style="background:#fef3c7;">⚡</div>
-                        <div class="mode-info">
-                            <h4>60-Second Rapid Fire (ટાઈમર ગેમ)</h4>
-                            <p>60 સેકન્ડમાં ફટાફટ જવાબ • 🔥 3 Combo પર Double Points!</p>
-                        </div>
-                    </div>
-
-                    <div class="mode-card" data-mode="all_paper" onclick="selectMode('all_paper', this)" style="border-color:#3b82f6; background:#eff6ff;">
-                        <div class="mode-icon" style="background:#dbeafe;">📋</div>
-                        <div class="mode-info">
-                            <h4>Smart Full-Semester Paper (સંપૂર્ણ રિવિઝન)</h4>
-                            <p>બધા પાઠના MCQ + એક વાક્ય + લાંબા પ્રશ્નોનું રેન્ડમ બોર્ડ પેપર</p>
-                        </div>
-                    </div>
-
-                    <div class="mode-card" data-mode="single" onclick="selectMode('single', this)">
-                        <div class="mode-icon">🃏</div>
-                        <div class="mode-info">
-                            <h4>Single Sentence</h4>
-                            <p>એક વાક્યમાં જવાબ (Flashcards)</p>
-                        </div>
-                    </div>
-
-                    <div class="mode-card" data-mode="paper" onclick="selectMode('paper', this)">
-                        <div class="mode-icon">📄</div>
-                        <div class="mode-info">
-                            <h4>Unit-wise Paper Solution</h4>
-                            <p>દરેક પાઠનું બોર્ડ પેપર સ્ટાઇલ સોલ્યુશન</p>
-                        </div>
-                    </div>
-
-                    <div class="mode-card" data-mode="imp" onclick="selectMode('imp', this)">
-                        <div class="mode-icon">⭐</div>
-                        <div class="mode-info">
-                            <h4>Final Exam IMP & Long Questions</h4>
-                            <p>પરીક્ષા માટે ખાસ મહત્વના પ્રશ્નો</p>
-                        </div>
-                    </div>
-
-                    <div class="mode-card" id="suppModeCard" data-mode="supp" onclick="selectMode('supp', this)">
-                        <div class="mode-icon">📖</div>
-                        <div class="mode-info">
-                            <h4>Supplementary Reading Solution</h4>
-                            <p>પૂરક વાચનના પાઠનું સંપૂર્ણ સોલ્યુશન</p>
-                        </div>
-                    </div>
+                <div class="mode-desc-box" id="modeDescBox">
+                    💡 પાઠ મુજબ બહુવિકલ્પી ક્વિઝ • દરેક સાચા જવાબ પર +2 Study Points મળશે.
                 </div>
 
-                <button type="button" class="primary-btn" onclick="openExamPage()" style="margin-top: 16px;">
-                    🚀 શરૂ કરો ➔
+                <button type="button" class="primary-btn" onclick="openExamPage()">
+                    🚀 અભ્યાસ / પેપર શરૂ કરો ➔
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Fixed Bottom Navigation Bar -->
+    <!-- Fixed Centered Bottom Navigation Bar -->
     <div class="bottom-bar" id="bottomNavBar" style="display: none;">
-        <button type="button" class="nav-item" onclick="goHomeTop()">🏠 Home</button>
-        <button type="button" class="nav-item" onclick="openHelpModal()">❓ Help</button>
-        <button type="button" class="ad-nav-btn" onclick="watchBonusAd(); setTimeout(updateStudentRankBadge, 300);">🎬 Ad જુઓ (+5 Pts)</button>
+        <div class="bottom-bar-inner">
+            <button type="button" class="nav-item" onclick="goHomeTop()">🏠 Home</button>
+            <button type="button" class="nav-item" onclick="openHelpModal()">❓ Help</button>
+            <button type="button" class="ad-nav-btn" onclick="watchBonusAd(); setTimeout(updateStudentRankBadge, 300);">🎬 Ad જુઓ (+5 Pts)</button>
+        </div>
     </div>
 
     <!-- Wallet Modal -->
@@ -617,6 +559,16 @@
         let selectedOnboardStd = 6;
         let currentSubject = 'english';
         let currentMode = 'mcq';
+
+        const modeDescriptions = {
+            mcq: '💡 પાઠ મુજબ બહુવિકલ્પી ક્વિઝ • દરેક સાચા જવાબ પર +2 Study Points મળશે.',
+            rapid: '⚡ 60 સેકન્ડની ટાઈમર ચેલેન્જ! સતત 3 સાચા જવાબ આપો અને Double Points (+4 Pts) મેળવો.',
+            all_paper: '📋 આખા સત્રના બધા પાઠમાંથી રેન્ડમ MCQ, એક વાક્ય અને લાંબા પ્રશ્નોનું સંપૂર્ણ બોર્ડ પેપર.',
+            single: '🃏 દરેક પાઠના એક વાક્યના પ્રશ્નો અને જવાબો (Flashcards સ્વરૂપે).',
+            paper: '📄 દરેક પાઠનું બોર્ડ પરીક્ષા સ્ટાઇલ ખાલી જગ્યા, ખરા-ખોટા અને પ્રશ્નોનું સોલ્યુશન.',
+            imp: '⭐ વાર્ષિક અને સત્રાંત પરીક્ષા માટે અત્યંત મહત્વના (IMP) લાંબા પ્રશ્નો.',
+            supp: '📖 English પૂરક વાચન (Supplementary Reading) ના તમામ પાઠનું સંપૂર્ણ સોલ્યુશન.'
+        };
 
         function selectOnboardStd(std) {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
@@ -674,7 +626,7 @@
 
             document.getElementById('onboardingScreen').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
-            document.getElementById('bottomNavBar').style.display = 'flex';
+            document.getElementById('bottomNavBar').style.display = 'block';
 
             document.getElementById('displayStudentName').innerText = profile.name;
             document.getElementById('displayStudentStd').innerText = '🎓 ધોરણ ' + profile.std;
@@ -699,21 +651,26 @@
             document.getElementById('lbl_maths').classList.toggle('selected', sub === 'maths');
             document.querySelector(`input[name="subject"][value="${sub}"]`).checked = true;
 
-            const suppCard = document.getElementById('suppModeCard');
-            if (suppCard) {
-                suppCard.style.display = (sub === 'english') ? 'flex' : 'none';
-                if (sub !== 'english' && currentMode === 'supp') {
-                    const firstMode = document.querySelector('.mode-card[data-mode="mcq"]');
-                    selectMode('mcq', firstMode);
+            const suppOpt = document.getElementById('opt_supp');
+            const modeSel = document.getElementById('modeSelect');
+            if (suppOpt && modeSel) {
+                suppOpt.disabled = (sub !== 'english');
+                suppOpt.hidden = (sub !== 'english');
+                if (sub !== 'english' && modeSel.value === 'supp') {
+                    modeSel.value = 'mcq';
+                    onModeDropdownChange();
                 }
             }
         }
 
-        function selectMode(mode, el) {
+        function onModeDropdownChange() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            currentMode = mode;
-            document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
-            if (el) el.classList.add('active');
+            const modeSel = document.getElementById('modeSelect');
+            currentMode = modeSel ? modeSel.value : 'mcq';
+            const descEl = document.getElementById('modeDescBox');
+            if (descEl) {
+                descEl.innerText = modeDescriptions[currentMode] || '';
+            }
         }
 
         function openExamPage() {
@@ -723,8 +680,9 @@
                 : JSON.parse(localStorage.getItem('vidhyasagar_student_profile') || '{"std":6}');
             const std = profile.std || 6;
             const sem = document.getElementById('semesterSelect').value || 'sem1';
+            const modeVal = document.getElementById('modeSelect').value || 'mcq';
 
-            const url = `exam.html?std=${std}&sem=${sem}&subject=${currentSubject}&mode=${currentMode}`;
+            const url = `exam.html?std=${std}&sem=${sem}&subject=${currentSubject}&mode=${modeVal}`;
             window.location.href = url;
         }
 

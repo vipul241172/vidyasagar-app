@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VidhyaSagar - Exam & PDF Reader</title>
+    <title>VidhyaSagar - Exam, Smart Paper & Rapid Fire</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
@@ -30,6 +30,7 @@
             color: var(--text);
             padding-bottom: 95px;
             min-height: 100vh;
+            overflow-x: hidden;
         }
         .container {
             max-width: 560px;
@@ -92,7 +93,7 @@
             align-items: center;
             cursor: pointer;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-            transition: transform 0.15s, border-color 0.15s;
+            transition: transform 0.15s;
         }
         .lesson-card:active {
             transform: scale(0.98);
@@ -113,6 +114,32 @@
             padding: 6px 12px;
             border-radius: 10px;
             font-weight: 800;
+            font-size: 13px;
+        }
+        /* Rapid Fire Timer & Combo Bar */
+        .rapid-bar {
+            display: none;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+        }
+        .timer-pill {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 15px;
+        }
+        .combo-pill {
+            background: #ffffff;
+            color: #c2410c;
+            padding: 5px 12px;
+            border-radius: 20px;
             font-size: 13px;
         }
         /* Quiz Container */
@@ -243,7 +270,7 @@
             opacity: 0.25;
             pointer-events: none;
         }
-        /* Next / Submit Action Button */
+        /* Next / Submit Button */
         #nextQuestionBtn {
             display: none;
             width: 100%;
@@ -259,164 +286,211 @@
             cursor: pointer;
             box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
         }
-        /* Single Sentence & Paper Solution */
-        .flashcard-box {
-            background: #ffffff;
+        /* Lesson List View */
+        .lesson-card {
+            background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 12px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.15s;
         }
-        .answer-reveal {
-            display: none;
-            margin-top: 12px;
-            padding: 12px;
-            background: #ecfdf5;
-            border-left: 4px solid var(--success);
-            border-radius: 10px;
-            color: #065f46;
+        .lesson-card:active {
+            transform: scale(0.98);
+        }
+        .lesson-title {
             font-weight: 700;
             font-size: 15px;
+            color: var(--text);
         }
-        .paper-section-card {
+        .lesson-sub {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+        .lesson-arrow {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+        /* Rapid Fire Timer & Combo Bar */
+        .rapid-bar {
+            display: none;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+        }
+        .timer-pill {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 15px;
+        }
+        .combo-pill {
             background: #ffffff;
+            color: #c2410c;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        /* Quiz Container */
+        .quiz-card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 16px;
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 15px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+        }
+        .quiz-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
             margin-bottom: 14px;
         }
-        .paper-sec-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--primary);
-            border-bottom: 2px solid #eff6ff;
-            padding-bottom: 8px;
-            margin-bottom: 10px;
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #10b981);
+            width: 0%;
+            transition: width 0.3s ease;
         }
-        .paper-item {
-            padding: 10px 0;
-            border-bottom: 1px dashed var(--border);
-            font-size: 14px;
+        .hint-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .hint-btn {
+            padding: 9px 10px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--primary);
+        }
+        .hint-btn.fifty {
+            background: #fefce8;
+            border-color: #fde047;
+            color: #854d0e;
+        }
+        .question-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
             line-height: 1.5;
+            margin-bottom: 14px;
         }
-        .paper-item:last-child {
-            border-bottom: none;
+        .gu-translation {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e1;
+            color: #0369a1;
+            font-size: 14px;
+            font-weight: 600;
         }
-        .paper-ans {
-            color: #047857;
-            font-weight: 700;
-            margin-top: 4px;
-        }
-        /* Result Card */
-        .result-card {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 24px 18px;
-            text-align: center;
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-        }
-        .score-big {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--primary);
-            margin: 10px 0;
-        }
-        .action-btn {
-            width: 100%;
-            padding: 14px;
-            background: var(--primary);
-            color: #ffffff;
-            border: none;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        .action-btn.secondary {
-            background: #e2e8f0;
-            color: var(--text);
-        }
-        /* Bottom Bar & Modals */
-        .bottom-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: #ffffff;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            padding: 9px 6px;
-            z-index: 900;
-            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
-        }
-        .nav-btn {
-            background: none;
-            border: none;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text);
-            cursor: pointer;
-            padding: 6px 10px;
-        }
-        .wallet-tag {
-            background: #fef3c7;
-            color: #92400e;
-            padding: 6px 12px;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.7);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-        }
-        .modal-box {
-            background: #ffffff;
-            border-radius: 18px;
-            padding: 18px;
-            width: 100%;
-            max-width: 500px;
-            max-height: 90vh;
+        /* Options */
+        .options-list {
             display: flex;
             flex-direction: column;
+            gap: 10px;
         }
-        .pdf-frame {
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             width: 100%;
-            height: 65vh;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            margin: 10px 0;
+            text-align: left;
+            padding: 12px 14px;
+            background: #ffffff;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
         }
-        .floating-point {
-            position: fixed;
-            top: 20px;
-            right: 20px;
+        .option-tag {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .option-btn.correct {
+            border-color: var(--success);
+            background: #dcfce7;
+            color: #065f46;
+        }
+        .option-btn.correct .option-tag {
             background: var(--success);
             color: #fff;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 800;
-            font-size: 14px;
-            z-index: 1200;
-            display: none;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
         }
-    </style>
-</head>
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .option-btn.wrong .option-tag {
+            background: var(--danger);
+            color: #fff;
+        }
+        .option-btn.hidden-50 {
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        /* Next / Submit Button */
+        #nextQuestionBtn {
+            display: none;
+            width: 100%;
+            margin-top: 16px;
+            padding: 15px;
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+        }
 <body>
     <div id="floatingPoint" class="floating-point">+2 Points 🪙</div>
 
@@ -439,8 +513,15 @@
             </div>
         </div>
 
-        <!-- 2. MCQ QUIZ VIEW -->
+        <!-- 2. MCQ QUIZ & RAPID FIRE VIEW -->
         <div id="mcqQuizView" style="display: none;">
+            <!-- Rapid Fire Timer & Combo Bar -->
+            <div class="rapid-bar" id="rapidFireBar">
+                <div class="timer-pill">⏱ <span id="rapidTimerText">60</span>s</div>
+                <div style="font-size: 13px;">⚡ Rapid Fire</div>
+                <div class="combo-pill" id="comboBadge">🔥 Combo: 0</div>
+            </div>
+
             <div class="quiz-card">
                 <div class="quiz-top-meta">
                     <span id="qCounter">પ્રશ્ન 1 / 18</span>
@@ -466,7 +547,7 @@
 
                 <div class="options-list" id="optionsContainer"></div>
 
-                <!-- આ બટન Answer સિલેક્ટ કર્યા પછી તરત દેખાશે -->
+                <!-- Answer સિલેક્ટ કર્યા પછી તરત દેખાતું બટન -->
                 <button type="button" id="nextQuestionBtn" onclick="goToNextQuestion()">
                     આગળનો પ્રશ્ન ➔
                 </button>
@@ -481,28 +562,40 @@
             </button>
         </div>
 
-        <!-- 4. PAPER SOLUTION / IMP / SUPP VIEW -->
+        <!-- 4. SMART FULL-SEMESTER PAPER / UNIT PAPER / IMP / SUPP VIEW -->
         <div id="paperSolutionView" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
                 <h3 id="paperViewTitle" style="font-size: 16px; color: var(--primary);">📄 Paper Solution</h3>
                 <button type="button" class="hint-btn" id="paperGuBtn" onclick="unlockPaperGujarati()">
                     🌐 ગુજરાતી (5 Pts)
                 </button>
             </div>
+
+            <!-- Smart Full Paper Controls (ફક્ત Smart Full-Semester Paper માં દેખાશે) -->
+            <div class="smart-toolbar" id="smartPaperToolbar" style="display: none;">
+                <button type="button" class="tool-btn" onclick="generateSmartFullPaper()">
+                    🔄 નવું રેન્ડમ પેપર બનાવો
+                </button>
+                <button type="button" class="tool-btn" id="toggleAnsBtn" onclick="toggleSmartPaperAnswers()">
+                    🙈 જવાબ છુપાવો (Practice)
+                </button>
+            </div>
+
             <div id="paperContentContainer"></div>
+
             <button type="button" class="action-btn" onclick="completePaperReward()">
                 ✅ આખું પેપર પૂર્ણ થયું (+5 Points)
             </button>
-            <button type="button" class="action-btn secondary" onclick="showLessonList()">
+            <button type="button" class="action-btn secondary" id="paperBackListBtn" onclick="showLessonList()">
                 📚 બધા પાઠનું લિસ્ટ જુઓ
             </button>
         </div>
 
-        <!-- 5. QUIZ RESULT VIEW -->
+        <!-- 5. QUIZ & RAPID FIRE RESULT VIEW -->
         <div id="quizResultView" style="display: none;">
             <div class="result-card">
-                <div style="font-size: 46px;">🎉</div>
-                <h2>પાઠ પૂર્ણ થયો!</h2>
+                <div style="font-size: 48px;" id="resultEmoji">🎉</div>
+                <h2 id="resultHeading">પાઠ પૂર્ણ થયો!</h2>
                 <div class="score-big" id="finalScoreText">0 / 0 સાચા જવાબ</div>
                 <p id="finalEarnedText" style="color: var(--success); font-weight: 700; margin-bottom: 14px;">
                     તમે +0 Study Points કમાયા છો!
@@ -510,7 +603,7 @@
                 <button type="button" class="action-btn" id="nextLessonBtn" onclick="startNextLesson()">
                     ➡ આગળનો પાઠ શરૂ કરો
                 </button>
-                <button type="button" class="action-btn secondary" onclick="showLessonList()">
+                <button type="button" class="action-btn secondary" id="resultListBtn" onclick="showLessonList()">
                     📚 બધા પાઠનું લિસ્ટ જુઓ
                 </button>
             </div>
@@ -542,7 +635,7 @@
             <h3 style="color: var(--primary); margin-bottom: 10px;">🎬 નિયમો અને મદદ</h3>
             <p style="font-size: 14px; line-height: 1.7; margin-bottom: 12px;">
                 1️⃣ ક્વિઝમાં દરેક સાચા જવાબ પર <strong>+2 Points</strong> મળશે.<br>
-                2️⃣ પાઠ વાંચવા માટે <strong>📖 PDF ટેક્સ્ટ બૂક વાંચો</strong> બટન દબાવો.<br>
+                2️⃣ <strong>⚡ Rapid Fire</strong> માં 60 સેકન્ડમાં સતત 3 સાચા જવાબ પર <strong>Double Points (2x)</strong> મળશે.<br>
                 3️⃣ <strong>🌐 ગુજરાતી</strong> કે <strong>💡 50-50</strong> માટે <strong>5 Points</strong> વપરાશે.
             </p>
             <button type="button" class="action-btn" onclick="document.getElementById('examHelpModal').style.display='none'">સમજાઈ ગયું ✅</button>
@@ -561,7 +654,7 @@
         let lessonsArray = [];
         let activeLessonIndex = 0;
 
-        // Quiz State
+        // Quiz & Rapid Fire State
         let quizQuestions = [];
         let currentQIndex = 0;
         let correctCount = 0;
@@ -570,14 +663,32 @@
         let gujaratiUnlocked = false;
         let fiftyUsed = false;
 
+        // Rapid Fire Timer & Combo
+        let rapidTimer = null;
+        let rapidSecondsLeft = 60;
+        let comboStreak = 0;
+
+        // Smart Paper Answer Toggle State
+        let smartAnswersHidden = false;
+
         const modeNames = {
             mcq: 'MCQ Quiz',
+            rapid: '⚡ 60s Rapid Fire',
+            all_paper: '📋 Smart Full Paper',
             single: 'Single Sentence',
             paper: 'Paper Solution',
-            all_paper: 'All Units Paper',
             imp: 'Final Exam IMP',
             supp: 'Supplementary'
         };
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
 
         function initExamPage() {
             const subLabel = currentSub === 'maths' ? 'Maths (ગણિત)' : 'English (અંગ્રેજી)';
@@ -586,7 +697,6 @@
 
             if (typeof updateCoinUI === 'function') updateCoinUI();
 
-            // Dynamic Data File Load (data/std6.js, data/std7.js, etc.)
             const script = document.createElement('script');
             script.src = `data/std${currentStd}.js`;
             script.onload = () => {
@@ -615,13 +725,18 @@
             }
 
             if (currentMode === 'all_paper') {
-                openAllUnitsPaper();
+                generateSmartFullPaper();
+                return;
+            }
+            if (currentMode === 'rapid') {
+                startRapidFireMode();
                 return;
             }
             renderLessonList();
         }
 
         function renderLessonList() {
+            stopRapidTimer();
             hideAllViews();
             const listView = document.getElementById('lessonListView');
             listView.style.display = 'block';
@@ -666,16 +781,76 @@
         }
 
         function startMcqQuiz(lesson) {
+            stopRapidTimer();
             hideAllViews();
             document.getElementById('mcqQuizView').style.display = 'block';
+            document.getElementById('rapidFireBar').style.display = 'none';
+
             quizQuestions = lesson.mcqs || lesson.mcq || [];
             currentQIndex = 0;
             correctCount = 0;
             earnedInSession = 0;
+            comboStreak = 0;
 
-            // Maths માં ગુજરાતી બટન છુપાવવું (ફક્ત English માં બતાવવું)
             document.getElementById('guHintBtn').style.display = (currentSub === 'english') ? 'block' : 'none';
             renderCurrentQuestion();
+        }
+
+        // ⚡ 60-Second Rapid Fire Mode (બધા પાઠમાંથી રેન્ડમ MCQ)
+        function startRapidFireMode() {
+            hideAllViews();
+            document.getElementById('mcqQuizView').style.display = 'block';
+            document.getElementById('rapidFireBar').style.display = 'flex';
+
+            let allMcqs = [];
+            lessonsArray.forEach(lesson => {
+                const list = lesson.mcqs || lesson.mcq || [];
+                allMcqs = allMcqs.concat(list);
+            });
+
+            if (!allMcqs.length) {
+                document.getElementById('lessonListView').style.display = 'block';
+                document.getElementById('mcqQuizView').style.display = 'none';
+                document.getElementById('lessonListView').innerHTML = `<div class="flashcard-box">આ વિભાગમાં Rapid Fire માટે પ્રશ્નો ઉપલબ્ધ નથી.</div>`;
+                return;
+            }
+
+            quizQuestions = shuffleArray(allMcqs);
+            currentQIndex = 0;
+            correctCount = 0;
+            earnedInSession = 0;
+            comboStreak = 0;
+            rapidSecondsLeft = 60;
+
+            document.getElementById('guHintBtn').style.display = (currentSub === 'english') ? 'block' : 'none';
+            updateRapidUI();
+            renderCurrentQuestion();
+
+            stopRapidTimer();
+            rapidTimer = setInterval(() => {
+                rapidSecondsLeft--;
+                updateRapidUI();
+                if (rapidSecondsLeft <= 0) {
+                    stopRapidTimer();
+                    showQuizResult(true);
+                }
+            }, 1000);
+        }
+
+        function stopRapidTimer() {
+            if (rapidTimer) {
+                clearInterval(rapidTimer);
+                rapidTimer = null;
+            }
+        }
+
+        function updateRapidUI() {
+            const tEl = document.getElementById('rapidTimerText');
+            const cEl = document.getElementById('comboBadge');
+            if (tEl) tEl.innerText = rapidSecondsLeft;
+            if (cEl) {
+                cEl.innerText = comboStreak >= 3 ? `🔥 ${comboStreak}x COMBO (2x Pts!)` : `🔥 Combo: ${comboStreak}`;
+            }
         }
 
         function renderCurrentQuestion() {
@@ -735,19 +910,26 @@
             if (selectedIdx === correctIdx) {
                 if (selectedBtn) selectedBtn.classList.add('correct');
                 correctCount++;
-                earnedInSession += 2;
+                comboStreak++;
+
+                // Rapid Fire માં 3+ Combo પર Double Points (+4 Pts), નહીંતર +2 Pts
+                const ptsToAdd = (currentMode === 'rapid' && comboStreak >= 3) ? 4 : 2;
+                earnedInSession += ptsToAdd;
+
                 document.getElementById('qScore').innerText = `સાચા: ${correctCount}`;
                 if (typeof SoundFX !== 'undefined') SoundFX.correct();
-                if (typeof addCoins === 'function') addCoins(2);
-                showFloatingPoint('+2 Points 🪙');
+                if (typeof addCoins === 'function') addCoins(ptsToAdd);
+                showFloatingPoint(`+${ptsToAdd} Points 🪙`);
             } else {
+                comboStreak = 0;
                 if (selectedBtn) selectedBtn.classList.add('wrong');
                 const rightBtn = document.getElementById(`optBtn_${correctIdx}`);
                 if (rightBtn) rightBtn.classList.add('correct');
                 if (typeof SoundFX !== 'undefined') SoundFX.wrong();
             }
 
-            // દરેક વિકલ્પ સિલેક્ટ થયા પછી Next / Submit બટન 100% બતાવો
+            if (currentMode === 'rapid') updateRapidUI();
+
             const nextBtn = document.getElementById('nextQuestionBtn');
             nextBtn.style.display = 'block';
             nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -759,7 +941,8 @@
                 currentQIndex++;
                 renderCurrentQuestion();
             } else {
-                showQuizResult();
+                stopRapidTimer();
+                showQuizResult(false);
             }
         }
 
@@ -767,14 +950,27 @@
             const fp = document.getElementById('floatingPoint');
             fp.innerText = msg;
             fp.style.display = 'block';
-            setTimeout(() => { fp.style.display = 'none'; }, 1300);
+            setTimeout(() => { fp.style.display = 'none'; }, 1200);
+        }
+
+        function triggerConfetti() {
+            const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ef4444', '#8b5cf6'];
+            for (let i = 0; i < 45; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (1.8 + Math.random() * 1.5) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3500);
+            }
         }
 
         // કડક 5-Point કપાત: ગુજરાતી અર્થ
         function useGujaratiHint() {
             if (gujaratiUnlocked) return;
             if (typeof deductCoins === 'function' && !deductCoins(5)) {
-                alert('⚠️ ગુજરાતી અર્થ જોવા માટે ઓછામાં ઓછા 5 Study Points જરૂરી છે! Home પેજ પરથી Ad જુઓ અથવા સાચા જવાબ આપો.');
+                alert('⚠️ ગુજરાતી અર્થ જોવા માટે ઓછામાં ઓછા 5 Study Points જરૂરી છે!');
                 return;
             }
             gujaratiUnlocked = true;
@@ -783,7 +979,6 @@
             guBox.innerText = '🌐 ' + (qObj.q_gu || 'ગુજરાતી અનુવાદ ઉપલબ્ધ નથી.');
             guBox.style.display = 'block';
 
-            // વિકલ્પોનું ગુજરાતી પણ બતાવો
             if (Array.isArray(qObj.options_gu)) {
                 qObj.options_gu.forEach((optGu, idx) => {
                     const btn = document.getElementById(`optBtn_${idx}`);
@@ -847,10 +1042,12 @@
             `).join('');
         }
 
-        // Paper Solution / IMP / Supplementary
+        // Unit-wise Paper Solution / IMP / Supplementary
         function startPaperOrImp(lesson) {
             hideAllViews();
             document.getElementById('paperSolutionView').style.display = 'block';
+            document.getElementById('smartPaperToolbar').style.display = 'none';
+            document.getElementById('paperBackListBtn').style.display = 'block';
             document.getElementById('paperViewTitle').innerText = `📄 ${lesson.title || modeNames[currentMode]}`;
             document.getElementById('paperGuBtn').style.display = (currentSub === 'english') ? 'inline-block' : 'none';
 
@@ -879,27 +1076,108 @@
             `).join('');
         }
 
-        function openAllUnitsPaper() {
+        // 📋 Smart Full-Semester Random Paper Generator
+        function generateSmartFullPaper() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
             hideAllViews();
             document.getElementById('paperSolutionView').style.display = 'block';
-            document.getElementById('paperViewTitle').innerText = `📋 બધા પાઠનું પેપર સોલ્યુશન`;
+            document.getElementById('smartPaperToolbar').style.display = 'grid';
+            document.getElementById('paperBackListBtn').style.display = 'none';
+            document.getElementById('paperViewTitle').innerText = `📋 Smart Full-Semester Board Paper`;
             document.getElementById('paperGuBtn').style.display = (currentSub === 'english') ? 'inline-block' : 'none';
+            smartAnswersHidden = false;
+            document.getElementById('toggleAnsBtn').innerText = '🙈 જવાબ છુપાવો (Practice)';
 
-            const container = document.getElementById('paperContentContainer');
-            container.innerHTML = lessonsArray.map(lesson => {
-                const secs = lesson.paper_solution || lesson.sections || [];
-                return `
+            let poolMcq = [];
+            let poolSingle = [];
+            let poolLong = [];
+
+            lessonsArray.forEach(lesson => {
+                const uName = lesson.title || lesson.unit || '';
+                (lesson.mcqs || lesson.mcq || []).forEach(m => {
+                    const opts = m.options || [];
+                    let ansText = m.a;
+                    if (typeof m.a === 'number' && opts[m.a]) ansText = opts[m.a];
+                    poolMcq.push({ q: m.q, q_gu: m.q_gu, options: opts, a: ansText, a_gu: m.a_gu, unit: uName });
+                });
+
+                (lesson.single_sentence || lesson.one_line || []).forEach(s => {
+                    poolSingle.push({ q: s.q, q_gu: s.q_gu, a: s.a, a_gu: s.a_gu, unit: uName });
+                });
+
+                const impList = lesson.imp || lesson.paper_solution || [];
+                impList.forEach(sec => {
+                    (sec.items || sec.questions || []).forEach(item => {
+                        poolLong.push({ q: item.q || item.question, q_gu: item.q_gu, a: item.a || item.answer, a_gu: item.a_gu, unit: uName });
+                    });
+                });
+            });
+
+            const selectedMcqs = shuffleArray(poolMcq).slice(0, 10);
+            const selectedSingle = shuffleArray(poolSingle).slice(0, 10);
+            const selectedLong = shuffleArray(poolLong).slice(0, 6);
+
+            let html = '';
+
+            if (selectedMcqs.length) {
+                html += `
                     <div class="paper-section-card">
-                        <div class="paper-sec-title">📘 ${lesson.title || 'Unit'}</div>
-                        ${secs.map(s => (s.items || []).map(q => `
+                        <div class="paper-sec-title">વિભાગ A : બહુવિકલ્પી પ્રશ્નો (Random MCQs - ${selectedMcqs.length} ગુણ)</div>
+                        ${selectedMcqs.map((item, i) => `
                             <div class="paper-item">
-                                <div>• ${q.q}</div>
-                                <div class="paper-ans">👉 ${q.a}</div>
+                                <div><strong>${i + 1}.</strong> ${item.q} <small style="color:var(--muted);">[${item.unit}]</small></div>
+                                ${item.q_gu ? `<div class="paper-gu-text" style="display:none; color:#0369a1; font-size:13px;">(${item.q_gu})</div>` : ''}
+                                <div style="font-size:13px; color:#475569; margin:4px 0;">વિકલ્પો: ${(item.options || []).join(' | ')}</div>
+                                <div class="paper-ans smart-ans">👉 સાચો જવાબ: ${item.a}</div>
                             </div>
-                        `).join('')).join('')}
+                        `).join('')}
                     </div>
                 `;
-            }).join('');
+            }
+
+            if (selectedSingle.length) {
+                html += `
+                    <div class="paper-section-card">
+                        <div class="paper-sec-title">વિભાગ B : એક વાક્યમાં જવાબ આપો (${selectedSingle.length} ગુણ)</div>
+                        ${selectedSingle.map((item, i) => `
+                            <div class="paper-item">
+                                <div><strong>${i + 1}.</strong> ${item.q} <small style="color:var(--muted);">[${item.unit}]</small></div>
+                                ${item.q_gu ? `<div class="paper-gu-text" style="display:none; color:#0369a1; font-size:13px;">(${item.q_gu})</div>` : ''}
+                                <div class="paper-ans smart-ans">👉 ${item.a}</div>
+                                ${item.a_gu ? `<div class="paper-gu-text" style="display:none; color:#0284c7; font-size:13px;">(${item.a_gu})</div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            if (selectedLong.length) {
+                html += `
+                    <div class="paper-section-card">
+                        <div class="paper-sec-title">વિભાગ C : બોર્ડ સ્ટાઇલ અને IMP લાંબા પ્રશ્નો (${selectedLong.length} પ્રશ્નો)</div>
+                        ${selectedLong.map((item, i) => `
+                            <div class="paper-item">
+                                <div><strong>${i + 1}.</strong> ${item.q} <small style="color:var(--muted);">[${item.unit}]</small></div>
+                                ${item.q_gu ? `<div class="paper-gu-text" style="display:none; color:#0369a1; font-size:13px;">(${item.q_gu})</div>` : ''}
+                                <div class="paper-ans smart-ans">👉 ${item.a}</div>
+                                ${item.a_gu ? `<div class="paper-gu-text" style="display:none; color:#0284c7; font-size:13px;">(${item.a_gu})</div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            document.getElementById('paperContentContainer').innerHTML = html || `<div class="flashcard-box">ડેટા લોડ થઈ શક્યો નથી.</div>`;
+        }
+
+        function toggleSmartPaperAnswers() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            smartAnswersHidden = !smartAnswersHidden;
+            document.querySelectorAll('.smart-ans').forEach(el => {
+                el.style.display = smartAnswersHidden ? 'none' : 'block';
+            });
+            document.getElementById('toggleAnsBtn').innerText = smartAnswersHidden
+                ? '👁 બધા જવાબ બતાવો'
+                : '🙈 જવાબ છુપાવો (Practice)';
         }
 
         function unlockPaperGujarati() {
@@ -912,18 +1190,36 @@
 
         function completePaperReward() {
             if (typeof addCoins === 'function') addCoins(5);
+            triggerConfetti();
             showFloatingPoint('+5 Points 🪙');
-            alert('🎉 અભિનંદન! પેપર સોલ્યુશન પૂર્ણ કરવા બદલ +5 Study Points મળ્યા છે.');
+            alert('🎉 અભિનંદન! પેપર પૂર્ણ કરવા બદલ +5 Study Points મળ્યા છે.');
         }
 
-        function showQuizResult() {
+        function showQuizResult(isTimeUp) {
             hideAllViews();
+            triggerConfetti();
             document.getElementById('quizResultView').style.display = 'block';
-            document.getElementById('finalScoreText').innerText = `${correctCount} / ${quizQuestions.length} સાચા જવાબ`;
-            document.getElementById('finalEarnedText').innerText = `તમે આ પાઠમાં +${earnedInSession} Study Points કમાયા છો!`;
 
-            const nextBtn = document.getElementById('nextLessonBtn');
-            nextBtn.style.display = (activeLessonIndex < lessonsArray.length - 1) ? 'block' : 'none';
+            if (currentMode === 'rapid') {
+                document.getElementById('resultEmoji').innerText = isTimeUp ? '⏱️' : '⚡';
+                document.getElementById('resultHeading').innerText = isTimeUp ? 'સમય પૂર્ણ! (Rapid Fire)' : 'શાનદાર Rapid Fire!';
+                document.getElementById('finalScoreText').innerText = `${correctCount} સાચા જવાબ`;
+                document.getElementById('nextLessonBtn').innerText = '🔄 ફરીથી Rapid Fire રમો';
+                document.getElementById('nextLessonBtn').style.display = 'block';
+                document.getElementById('nextLessonBtn').onclick = () => startRapidFireMode();
+                document.getElementById('resultListBtn').style.display = 'none';
+            } else {
+                document.getElementById('resultEmoji').innerText = '🎉';
+                document.getElementById('resultHeading').innerText = 'પાઠ પૂર્ણ થયો!';
+                document.getElementById('finalScoreText').innerText = `${correctCount} / ${quizQuestions.length} સાચા જવાબ`;
+                const nextBtn = document.getElementById('nextLessonBtn');
+                nextBtn.innerText = '➡ આગળનો પાઠ શરૂ કરો';
+                nextBtn.onclick = () => startNextLesson();
+                nextBtn.style.display = (activeLessonIndex < lessonsArray.length - 1) ? 'block' : 'none';
+                document.getElementById('resultListBtn').style.display = 'block';
+            }
+
+            document.getElementById('finalEarnedText').innerText = `તમે આ સેશનમાં +${earnedInSession} Study Points કમાયા છો!`;
         }
 
         function startNextLesson() {
@@ -938,15 +1234,15 @@
         }
 
         function handleBackNav() {
+            stopRapidTimer();
             const listVisible = document.getElementById('lessonListView').style.display === 'block';
-            if (!listVisible && currentMode !== 'all_paper') {
+            if (!listVisible && currentMode !== 'all_paper' && currentMode !== 'rapid') {
                 renderLessonList();
             } else {
                 window.location.href = 'index.html';
             }
         }
 
-        // Common Google Drive PDF Link Reader
         function openSubjectPdf() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             const pdfKey = `${currentSub}_pdf`;

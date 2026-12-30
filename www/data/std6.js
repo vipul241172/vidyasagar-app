@@ -482,6 +482,7 @@ window.STD_6_DATA.english.push({
 // --- [સત્ર 2] Supplementary Reading (1 to 5 Stories) ---
 window.STD_6_DATA.english.push({
     title: "[સત્ર 2] Supplementary Reading (1 to 5 Stories)",
+    pdf: "https://drive.google.com/file/d/1wcEoC8qjnOvY02mr6e3HefGHK97lP9e6/preview?usp=drive_link",
     mcq: [
         {
             q: "In '1. Rats, Cats and Cows', who was the king of Vijaynagar?",

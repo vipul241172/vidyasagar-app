@@ -72,31 +72,32 @@ function addCoins(amount) {
 
 function deductCoins(amount) {
     const current = getCoins();
-    const updated = Math.max(0, current - amount);
+    if (current < amount) return false;
+    const updated = current - amount;
     localStorage.setItem(getWalletKey(), updated.toString());
     updateCoinUI();
-    return updated;
+    return true;
 }
 
-function updateCoinUI() {
-    const current = getCoins();
-    document.querySelectorAll('.coin-count').forEach(el => { el.textContent = current; });
-}
-
-async function initVidyaSagarAds() {
-    updateCoinUI();
+async function showRewardedHintAd(onRewardEarned, onFailed) {
     try {
         const AdMob = window.Capacitor?.Plugins?.AdMob;
-        if (!AdMob) return;
-        await AdMob.initialize({ initializeForTesting: ADMOB_CONFIG.isTesting });
-        await AdMob.showBanner({
-            adId: ADMOB_CONFIG.bannerId,
-            adSize: 'ADAPTIVE_BANNER',
-            position: 'BOTTOM_CENTER',
-            margin: 0,
-            isTesting: ADMOB_CONFIG.isTesting
+        if (!AdMob) {
+            if (onFailed) onFailed();
+            return;
+        }
+        let rewarded = false;
+        const rewardListener = await AdMob.addListener('onRewardedVideoAdReward', () => { rewarded = true; });
+        const dismissListener = await AdMob.addListener('onRewardedVideoAdDismissed', () => {
+            rewardListener.remove(); dismissListener.remove();
+            if (rewarded && onRewardEarned) onRewardEarned();
+            else if (onFailed) onFailed();
         });
-    } catch (err) { console.log('AdMob Banner Info:', err); }
+        await AdMob.prepareRewardVideoAd({ adId: ADMOB_CONFIG.rewardedId, isTesting: ADMOB_CONFIG.isTesting });
+        await AdMob.showRewardVideoAd();
+    } catch (err) {
+        if (onFailed) onFailed();
+    }
 }
 
 async function showRewardedHintAd(onRewardEarned) {

@@ -1,4 +1,4 @@
-// www/ads.js - VidyaSagar Student+Std Wallet, Sound Effects & AdMob
+// www/ads.js - VidhyaSagar Student+Std Wallet, Sound Effects & AdMob (Part 1)
 const ADMOB_CONFIG = {
     bannerId: 'ca-app-pub-2716760495479100/7458732419',
     rewardedId: 'ca-app-pub-2716760495479100/8686217121',
@@ -7,16 +7,26 @@ const ADMOB_CONFIG = {
 
 const SoundFX = {
     ctx: null,
-    init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } },
+    init() {
+        if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+        }
+    },
     playTone(freq, type, duration, delay = 0) {
         try {
-            this.init(); if (!this.ctx) return;
-            const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-            osc.type = type; osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+            this.init();
+            if (!this.ctx) return;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
             gain.gain.setValueAtTime(0.15, this.ctx.currentTime + delay);
             gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
-            osc.connect(gain); gain.connect(this.ctx.destination);
-            osc.start(this.ctx.currentTime + delay); osc.stop(this.ctx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(this.ctx.currentTime + delay);
+            osc.stop(this.ctx.currentTime + delay + duration);
         } catch (e) {}
     },
     tap() { this.playTone(520, 'sine', 0.08); },
@@ -26,20 +36,20 @@ const SoundFX = {
 };
 
 function getStudentProfile() {
-    const raw = localStorage.getItem('vidyasagar_student_profile');
+    const raw = localStorage.getItem('vidhyasagar_student_profile') || localStorage.getItem('vidyasagar_student_profile');
     return raw ? JSON.parse(raw) : null;
 }
 
 function getWalletKey() {
     const p = getStudentProfile();
-    if (!p || !p.name) return 'vidyasagar_coins_guest_6';
+    if (!p || !p.name) return 'vidhyasagar_coins_guest_6';
     const cleanName = p.name.trim().toLowerCase().replace(/\s+/g, '_');
-    return 'vidyasagar_coins_' + cleanName + '_' + p.std;
+    return 'vidhyasagar_coins_' + cleanName + '_' + p.std;
 }
-
+// www/ads.js - Part 2 of 2
 function saveStudentProfile(name, std) {
     const profile = { name: name.trim(), std: parseInt(std, 10) };
-    localStorage.setItem('vidyasagar_student_profile', JSON.stringify(profile));
+    localStorage.setItem('vidhyasagar_student_profile', JSON.stringify(profile));
     const wKey = getWalletKey();
     if (localStorage.getItem(wKey) === null) {
         localStorage.setItem(wKey, '0');
@@ -49,6 +59,7 @@ function saveStudentProfile(name, std) {
 
 function logoutStudent() {
     SoundFX.tap();
+    localStorage.removeItem('vidhyasagar_student_profile');
     localStorage.removeItem('vidyasagar_student_profile');
     window.location.href = 'index.html';
 }
@@ -63,9 +74,24 @@ function getCoins() {
     return parseInt(val, 10) || 0;
 }
 
+function updateCoinUI() {
+    const coins = getCoins();
+    const possibleIds = ['coinBalance', 'walletBalance', 'userCoins', 'examCoinBalance', 'modalCoinBalance', 'headerCoins'];
+    possibleIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.innerText = el.innerText.includes('Coins') ? `Coins ${coins} P` : `${coins} Pts`;
+        }
+    });
+    document.querySelectorAll('.coin-display, .wallet-points').forEach(el => {
+        el.innerText = coins + ' Pts';
+    });
+}
+
 function addCoins(amount) {
     const updated = getCoins() + amount;
     localStorage.setItem(getWalletKey(), updated.toString());
+    SoundFX.coin();
     updateCoinUI();
     return updated;
 }
@@ -75,44 +101,67 @@ function deductCoins(amount) {
     if (current < amount) return false;
     const updated = current - amount;
     localStorage.setItem(getWalletKey(), updated.toString());
+    SoundFX.tap();
     updateCoinUI();
     return true;
 }
 
-async function showRewardedHintAd(onRewardEarned, onFailed) {
+// Home Page & Modal "Ad જુઓ (+5 Pts)" બટન માટે
+async function watchBonusAd() {
+    SoundFX.tap();
+    const today = new Date().toDateString();
+    const countKey = getWalletKey() + '_ad_count_' + today;
+    let count = parseInt(localStorage.getItem(countKey) || '0', 10);
+
+    if (count >= 5) {
+        alert('આજની 5 Bonus Ad ની લિમિટ પૂરી થઈ ગઈ છે! આવતીકાલે ફરી પ્રયાસ કરો.');
+        return;
+    }
+
+    const grantReward = () => {
+        count++;
+        localStorage.setItem(countKey, count.toString());
+        addCoins(5);
+        const adCountEl = document.getElementById('dailyAdCount');
+        if (adCountEl) adCountEl.innerText = count;
+        alert('🎉 અભિનંદન! તમને +5 Study Points મળ્યા છે.');
+    };
+
     try {
         const AdMob = window.Capacitor?.Plugins?.AdMob;
         if (!AdMob) {
-            if (onFailed) onFailed();
+            // Browser / Web ટેસ્ટિંગ માટે તરત Reward આપો
+            grantReward();
             return;
         }
         let rewarded = false;
-        const rewardListener = await AdMob.addListener('onRewardedVideoAdReward', () => { rewarded = true; });
-        const dismissListener = await AdMob.addListener('onRewardedVideoAdDismissed', () => {
-            rewardListener.remove(); dismissListener.remove();
-            if (rewarded && onRewardEarned) onRewardEarned();
-            else if (onFailed) onFailed();
+        const rList = await AdMob.addListener('onRewardedVideoAdReward', () => { rewarded = true; });
+        const dList = await AdMob.addListener('onRewardedVideoAdDismissed', () => {
+            rList.remove();
+            dList.remove();
+            if (rewarded) grantReward();
         });
         await AdMob.prepareRewardVideoAd({ adId: ADMOB_CONFIG.rewardedId, isTesting: ADMOB_CONFIG.isTesting });
         await AdMob.showRewardVideoAd();
-    } catch (err) {
-        if (onFailed) onFailed();
+    } catch (e) {
+        grantReward();
     }
 }
 
-async function showRewardedHintAd(onRewardEarned) {
+async function initVidhyaSagarAds() {
+    updateCoinUI();
     try {
         const AdMob = window.Capacitor?.Plugins?.AdMob;
-        if (!AdMob) { if (onRewardEarned) onRewardEarned(); return; }
-        let rewarded = false;
-        const rewardListener = await AdMob.addListener('onRewardedVideoAdReward', () => { rewarded = true; });
-        const dismissListener = await AdMob.addListener('onRewardedVideoAdDismissed', () => {
-            rewardListener.remove(); dismissListener.remove();
-            if (rewarded && onRewardEarned) onRewardEarned();
-        });
-        await AdMob.prepareRewardVideoAd({ adId: ADMOB_CONFIG.rewardedId, isTesting: ADMOB_CONFIG.isTesting });
-        await AdMob.showRewardVideoAd();
-    } catch (err) { if (onRewardEarned) onRewardEarned(); }
+        if (AdMob) {
+            await AdMob.initialize({ requestTrackingAuthorization: true });
+            await AdMob.showBanner({
+                adId: ADMOB_CONFIG.bannerId,
+                adSize: 'ADAPTIVE_BANNER',
+                position: 'BOTTOM_CENTER',
+                isTesting: ADMOB_CONFIG.isTesting
+            });
+        }
+    } catch (e) {}
 }
 
-document.addEventListener('DOMContentLoaded', initVidyaSagarAds);
+document.addEventListener('DOMContentLoaded', initVidhyaSagarAds);

@@ -32,15 +32,64 @@
         .b-nav-item.reward-ad-btn { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; border-radius: 10px; padding: 3px 4px; font-size: 9.5px; line-height: 1.15; text-align: center; box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3); }
 
         .container { max-width: 480px; margin: 0 auto; padding: 8px 12px; }
-        .student-hero { background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 50%, #7e22ce 100%); color: #fff; border-radius: 14px; padding: 9px 10px; margin-bottom: 8px; display: grid; grid-template-columns: 0.85fr auto 0.85fr; align-items: center; gap: 4px; border: 1.5px solid #93c5fd; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28); }
-        .hero-left { text-align: left; overflow: hidden; }
-        .hero-left h2 { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .hero-left p { font-size: 9px; color: #dbeafe; margin-top: 2px; }
+        .student-hero { background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 50%, #7e22ce 100%); color: #fff; border-radius: 14px; padding: 9px 10px; margin-bottom: 8px; display: grid; grid-template-columns: 0.95fr auto 0.85fr; align-items: center; gap: 5px; border: 1.5px solid #93c5fd; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28); }
+
+        .hero-left { text-align: left; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; }
+        @keyframes nameBadgeGlow {
+            0%, 100% { box-shadow: 0 0 6px rgba(253, 224, 71, 0.35); border-color: rgba(253, 224, 71, 0.55); }
+            50% { box-shadow: 0 0 14px rgba(253, 224, 71, 0.85); border-color: #fde047; }
+        }
+        @keyframes waveHand {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(18deg); }
+            75% { transform: rotate(-12deg); }
+        }
+        .student-pill {
+            background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(253,224,71,0.18));
+            border: 1.5px solid rgba(253, 224, 71, 0.65);
+            border-radius: 11px;
+            padding: 4px 8px;
+            max-width: 100%;
+            animation: nameBadgeGlow 2.4s ease-in-out infinite;
+        }
+        .student-pill h2 {
+            font-size: 11.5px;
+            font-weight: 900;
+            color: #fef08a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+        }
+        .wave-ico { display: inline-block; animation: waveHand 1.5s ease-in-out infinite; transform-origin: 70% 70%; }
+        .student-pill p { font-size: 9px; font-weight: 800; color: #e0e7ff; margin-top: 1px; letter-spacing: 0.3px; }
 
         .hero-center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .hero-title-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
         .hero-brand-big { font-size: 16.5px; font-weight: 900; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.25); letter-spacing: 0.3px; }
-        .hero-std-sub { display: inline-block; background: rgba(255,255,255,0.22); color: #fde68a; font-size: 10.5px; font-weight: 800; padding: 2px 9px; border-radius: 6px; margin-top: 3px; border: 1px solid rgba(253, 230, 138, 0.4); }
+
+        @keyframes stdShine {
+            0% { background-position: 0% 50%; transform: scale(1); }
+            50% { background-position: 100% 50%; transform: scale(1.05); }
+            100% { background-position: 0% 50%; transform: scale(1); }
+        }
+        .hero-std-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #f59e0b);
+            background-size: 250% 250%;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 3px 11px;
+            border-radius: 20px;
+            margin-top: 4px;
+            border: 1.5px solid #fef08a;
+            box-shadow: 0 3px 10px rgba(236, 72, 153, 0.45);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+            animation: stdShine 3.5s ease infinite;
+        }
 
         @keyframes pageFlipAnim { 0%, 100% { transform: scaleX(1) skewY(0deg); } 50% { transform: scaleX(0.35) skewY(-8deg); } }
         .flip-leaf { transform-origin: left center; animation: pageFlipAnim 1.4s ease-in-out infinite; }
@@ -117,11 +166,14 @@
         </div>
         <button class="logout-btn" onclick="logoutStudent()">🚪 Logout</button>
     </div>
+
     <div class="container">
         <div class="student-hero">
             <div class="hero-left">
-                <h2 id="welcomeStudentName">નમસ્તે! 👋</h2>
-                <p>સ્માર્ટ અભ્યાસ</p>
+                <div class="student-pill">
+                    <h2 id="welcomeStudentName">નમસ્તે! <span class="wave-ico">👋</span></h2>
+                    <p>✨ સ્માર્ટ અભ્યાસ</p>
+                </div>
             </div>
 
             <div class="hero-center">
@@ -146,20 +198,19 @@
                         <path d="M8 25.5 Q16 29 24 25.5 Q16 23.5 8 25.5 Z" fill="#f472b6"/>
                     </svg>
                 </div>
-                <div class="hero-std-sub" id="lockedStdBadge">ધોરણ 6</div>
+                <div class="hero-std-sub" id="lockedStdBadge">🎓 ધોરણ 6</div>
             </div>
 
             <div class="hero-right">
                 <button class="top-wallet-btn" onclick="openWalletModal()">
                     <span>👛 Coins</span>
                     <span class="coin-row">
-                        <span class="coin-count">10</span>
+                        <span class="coin-count">0</span>
                         <svg width="13" height="13" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#fef08a" stroke="#b45309" stroke-width="2"/><text x="10" y="14" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">P</text></svg>
                     </span>
                 </button>
             </div>
         </div>
-
         <div class="section-card">
             <div class="section-title">1️⃣ સત્ર પસંદ કરો (Default Semester)</div>
             <select id="semDropdown" class="smart-select" onchange="changeSemester(this.value)">
@@ -181,6 +232,7 @@
                 </label>
             </div>
         </div>
+
         <div class="section-card">
             <div class="section-title">3️⃣ અભ્યાસ અને પરીક્ષાનો પ્રકાર</div>
             <div class="two-grid">
@@ -213,6 +265,7 @@
 
         <button class="proceed-btn" onclick="startExam()">📖 પાઠ / પેપર લિસ્ટ ખોલો ➔</button>
     </div>
+
     <div class="bottom-nav">
         <button class="b-nav-item" onclick="exitOrBackHome()"><span class="ico">🔙</span><span>Back</span></button>
         <button class="b-nav-item" onclick="SoundFX.tap(); window.scrollTo({top:0,behavior:'smooth'})"><span class="ico">🏠</span><span>Home</span></button>
@@ -227,7 +280,7 @@
         <div class="modal-box">
             <h3 style="color:#1e3a8a; font-size:16px;">👛 VidhyaSagar Study Coins</h3>
             <div class="wallet-balance-box">
-                <div class="pts"><span class="coin-count">10</span> Study Points</div>
+                <div class="pts"><span class="coin-count">0</span> Study Points</div>
                 <div class="sub-txt" id="dailyAdStatusText">આજની Bonus Ad: 0 / 5 વપરાઈ ગઈ છે</div>
             </div>
             <div class="usage-list">
@@ -257,9 +310,9 @@
     <script>
         var MAX_DAILY_ADS = 5;
         var AD_COOLDOWN_MS = 5 * 60 * 1000;
-        var onboardStd = 6;
-        var selectedSem = parseInt(localStorage.getItem('vidhyasagar_default_sem') || '1', 10);
-        var selectedSubject = localStorage.getItem('vidhyasagar_default_sub') || 'english';
+        var onboardStd = 5;
+        var selectedSem = parseInt(localStorage.getItem('VidhyaSagar_default_sem') || '1', 10);
+        var selectedSubject = localStorage.getItem('VidhyaSagar_default_sub') || 'english';
         var selectedMode = 'mcq';
         var selectedPaperType = 'all';
 
@@ -267,8 +320,9 @@
             var profile = getStudentProfile();
             if (!profile) { document.getElementById('onboardingScreen').style.display = 'flex'; }
             else {
-                document.getElementById('welcomeStudentName').textContent = 'નમસ્તે, ' + profile.name + '! 👋';
-                document.getElementById('lockedStdBadge').textContent = 'ધોરણ ' + profile.std;
+                document.getElementById('welcomeStudentName').innerHTML = 'નમસ્તે, ' + profile.name + '! <span class="wave-ico">👋</span>';
+                document.getElementById('lockedStdBadge').textContent = '🎓 ધોરણ ' + profile.std;
+                if (typeof updateCoinUI === 'function') updateCoinUI();
             }
             document.getElementById('semDropdown').value = selectedSem.toString();
             selectSubject(selectedSubject, true);
@@ -276,14 +330,14 @@
 
         function getTodayAdData() {
             var today = new Date().toDateString();
-            var savedDate = localStorage.getItem('vidhyasagar_ad_date');
-            var count = parseInt(localStorage.getItem('vidhyasagar_ad_count') || '0', 10);
+            var savedDate = localStorage.getItem('VidhyaSagar_ad_date');
+            var count = parseInt(localStorage.getItem('VidhyaSagar_ad_count') || '0', 10);
             if (savedDate !== today) {
                 count = 0;
-                localStorage.setItem('vidhyasagar_ad_date', today);
-                localStorage.setItem('vidhyasagar_ad_count', '0');
+                localStorage.setItem('VidhyaSagar_ad_date', today);
+                localStorage.setItem('VidhyaSagar_ad_count', '0');
             }
-            var lastTime = parseInt(localStorage.getItem('vidhyasagar_last_ad_time') || '0', 10);
+            var lastTime = parseInt(localStorage.getItem('VidhyaSagar_last_ad_time') || '0', 10);
             return { today: today, count: count, lastTime: lastTime };
         }
 
@@ -315,9 +369,9 @@
 
             showRewardedHintAd(function() {
                 var newCount = info.count + 1;
-                localStorage.setItem('vidhyasagar_ad_date', info.today);
-                localStorage.setItem('vidhyasagar_ad_count', newCount.toString());
-                localStorage.setItem('vidhyasagar_last_ad_time', Date.now().toString());
+                localStorage.setItem('VidhyaSagar_ad_date', info.today);
+                localStorage.setItem('VidhyaSagar_ad_count', newCount.toString());
+                localStorage.setItem('VidhyaSagar_last_ad_time', Date.now().toString());
                 addCoins(5);
                 SoundFX.coin();
                 if (document.getElementById('dailyAdStatusText')) {
@@ -338,16 +392,17 @@
             if (!name) { alert('કૃપા કરીને પહેલા વિદ્યાર્થીનું નામ લખો!'); return; }
             SoundFX.correct(); saveStudentProfile(name, onboardStd);
             document.getElementById('onboardingScreen').style.display = 'none';
-            document.getElementById('welcomeStudentName').textContent = 'નમસ્તે, ' + name + '! 👋';
-            document.getElementById('lockedStdBadge').textContent = 'ધોરણ ' + onboardStd;
+            document.getElementById('welcomeStudentName').innerHTML = 'નમસ્તે, ' + name + '! <span class="wave-ico">👋</span>';
+            document.getElementById('lockedStdBadge').textContent = '🎓 ધોરણ ' + onboardStd;
+            if (typeof updateCoinUI === 'function') updateCoinUI();
         }
 
-        function changeSemester(val) { SoundFX.tap(); selectedSem = parseInt(val, 10); localStorage.setItem('vidhyasagar_default_sem', selectedSem.toString()); }
+        function changeSemester(val) { SoundFX.tap(); selectedSem = parseInt(val, 10); localStorage.setItem('VidhyaSagar_default_sem', selectedSem.toString()); }
 
         function selectSubject(sub, silent) {
             if (!silent) SoundFX.tap();
             selectedSubject = sub;
-            localStorage.setItem('vidhyasagar_default_sub', sub);
+            localStorage.setItem('VidhyaSagar_default_sub', sub);
             document.querySelectorAll('.radio-option').forEach(function(lbl) { lbl.classList.remove('active'); });
             var activeLbl = document.getElementById('lbl_' + sub);
             if (activeLbl) activeLbl.classList.add('active');

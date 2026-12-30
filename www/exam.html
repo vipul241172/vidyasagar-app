@@ -37,7 +37,6 @@
             margin: 0 auto;
             padding: 14px;
         }
-        /* Top Header */
         .exam-header {
             background: linear-gradient(135deg, #1e3a8a, #2563eb);
             color: #ffffff;
@@ -270,7 +269,6 @@
             opacity: 0.25;
             pointer-events: none;
         }
-        /* Next / Submit Button */
         #nextQuestionBtn {
             display: none;
             width: 100%;
@@ -466,7 +464,6 @@
             display: none;
             box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
         }
-        /* Confetti Celebration */
         @keyframes confettiFall {
             0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
             100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
@@ -506,7 +503,6 @@
 
         <!-- 2. MCQ QUIZ & RAPID FIRE VIEW -->
         <div id="mcqQuizView" style="display: none;">
-            <!-- Rapid Fire Timer & Combo Bar -->
             <div class="rapid-bar" id="rapidFireBar">
                 <div class="timer-pill">⏱ <span id="rapidTimerText">60</span>s</div>
                 <div style="font-size: 13px;">⚡ Rapid Fire</div>
@@ -659,8 +655,6 @@
         let rapidTimer = null;
         let rapidSecondsLeft = 60;
         let comboStreak = 0;
-
-        // Smart Paper Answer Toggle State
         let smartAnswersHidden = false;
 
         const modeNames = {
@@ -682,15 +676,14 @@
             return copy;
         }
 
-        // Universal Data Resolver (const STD6_DATA, let, var કે window બધાને સપોર્ટ કરે છે)
         function resolveLoadedStdData(stdNum) {
             const candidates = [
+                `STD_${stdNum}_DATA`,
                 `STD${stdNum}_DATA`,
+                `std_${stdNum}_data`,
                 `std${stdNum}_data`,
-                `std${stdNum}Data`,
                 `STD_DATA`,
-                `appData`,
-                `quizData`
+                `appData`
             ];
             for (const name of candidates) {
                 try {
@@ -715,7 +708,7 @@
                 stdData = resolveLoadedStdData(currentStd);
                 if (!stdData) {
                     document.getElementById('lessonListView').innerHTML =
-                        `<div class="flashcard-box" style="text-align:center;">⚠️ ધોરણ ${currentStd} નો ડેટા ઓબ્જેક્ટ (STD${currentStd}_DATA) મળ્યો નથી.</div>`;
+                        `<div class="flashcard-box" style="text-align:center;">⚠️ ધોરણ ${currentStd} નો ડેટા મળ્યો નથી.</div>`;
                     return;
                 }
                 prepareLessons();
@@ -728,19 +721,42 @@
         }
 
         function prepareLessons() {
-            const subObj = stdData[currentSub] || stdData;
-            if (currentMode === 'supp') {
-                lessonsArray = subObj.supplementary || stdData.supplementary || [];
+            const subData = stdData[currentSub] || [];
+            const semTag = currentSem === 'sem1' ? 'સત્ર 1' : 'સત્ર 2';
+
+            if (Array.isArray(subData)) {
+                if (currentMode === 'supp') {
+                    lessonsArray = subData.filter(u =>
+                        (u.title || '').toLowerCase().includes('supp') ||
+                        (u.title || '').includes('પૂરક') ||
+                        u.isSupplementary === true
+                    );
+                } else {
+                    const filtered = subData.filter(u => {
+                        const t = u.title || '';
+                        const isSupp = t.toLowerCase().includes('supp') || t.includes('પૂરક') || u.isSupplementary === true;
+                        if (isSupp) return false;
+                        if (t.includes('સત્ર 1') || t.includes('સત્ર 2')) {
+                            return t.includes(semTag);
+                        }
+                        return true;
+                    });
+                    lessonsArray = filtered.length ? filtered : subData;
+                }
             } else {
-                const semObj = subObj[currentSem];
-                lessonsArray = Array.isArray(semObj) ? semObj : (semObj?.units || semObj?.chapters || semObj?.lessons || []);
+                if (currentMode === 'supp') {
+                    lessonsArray = subData.supplementary || stdData.supplementary || [];
+                } else {
+                    const semObj = subData[currentSem];
+                    lessonsArray = Array.isArray(semObj) ? semObj : (semObj?.units || semObj?.chapters || []);
+                }
             }
 
             if (!lessonsArray || lessonsArray.length === 0) {
                 hideAllViews();
                 const listView = document.getElementById('lessonListView');
                 listView.style.display = 'block';
-                listView.innerHTML = `<div class="flashcard-box" style="text-align:center;">⚠️ આ સત્ર (${currentSem}) અને વિષય (${currentSub}) માટે હાલ કોઈ પાઠ ઉપલબ્ધ નથી.</div>`;
+                listView.innerHTML = `<div class="flashcard-box" style="text-align:center;">⚠️ આ સત્ર (${semTag}) માટે હાલ કોઈ પાઠ ઉપલબ્ધ નથી.</div>`;
                 return;
             }
 
@@ -762,8 +778,8 @@
             listView.style.display = 'block';
 
             listView.innerHTML = lessonsArray.map((item, idx) => {
-                const title = item.title || item.unit || item.chapter || item.name || `પ્રકરણ ${idx + 1}`;
-                const qLen = (item.mcqs || item.mcq || item.questions || []).length;
+                const title = item.title || item.unit || item.chapter || `પ્રકરણ ${idx + 1}`;
+                const qLen = (item.mcq || item.mcqs || []).length;
                 return `
                     <div class="lesson-card" onclick="openLesson(${idx})">
                         <div>
@@ -782,6 +798,7 @@
                 if (el) el.style.display = 'none';
             });
         }
+
         function openLesson(index) {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             activeLessonIndex = index;
@@ -802,7 +819,7 @@
             document.getElementById('mcqQuizView').style.display = 'block';
             document.getElementById('rapidFireBar').style.display = 'none';
 
-            quizQuestions = lesson.mcqs || lesson.mcq || lesson.questions || [];
+            quizQuestions = lesson.mcq || lesson.mcqs || lesson.questions || [];
             currentQIndex = 0;
             correctCount = 0;
             earnedInSession = 0;
@@ -820,7 +837,6 @@
             renderCurrentQuestion();
         }
 
-        // ⚡ 60-Second Rapid Fire Mode
         function startRapidFireMode() {
             hideAllViews();
             document.getElementById('mcqQuizView').style.display = 'block';
@@ -828,7 +844,7 @@
 
             let allMcqs = [];
             lessonsArray.forEach(lesson => {
-                const list = lesson.mcqs || lesson.mcq || lesson.questions || [];
+                const list = lesson.mcq || lesson.mcqs || lesson.questions || [];
                 allMcqs = allMcqs.concat(list);
             });
 
@@ -877,7 +893,6 @@
                 cEl.innerText = comboStreak >= 3 ? `🔥 ${comboStreak}x COMBO (2x Pts!)` : `🔥 Combo: ${comboStreak}`;
             }
         }
-
         function renderCurrentQuestion() {
             answerLocked = false;
             gujaratiUnlocked = false;
@@ -888,7 +903,7 @@
 
             document.getElementById('qCounter').innerText = `પ્રશ્ન ${currentQIndex + 1} / ${total}`;
             document.getElementById('qScore').innerText = `સાચા: ${correctCount}`;
-            document.getElementById('qProgressFill').style.width = `${((currentQIndex) / total) * 100}%`;
+            document.getElementById('qProgressFill').style.width = `${(currentQIndex / total) * 100}%`;
 
             document.getElementById('qText').innerText = qObj.q || qObj.question || '';
             const guBox = document.getElementById('qGuText');
@@ -911,25 +926,24 @@
             `).join('');
         }
 
+        function getCorrectIndex(qObj) {
+            const opts = qObj.options || [];
+            const rawAns = qObj.ans !== undefined ? qObj.ans : (qObj.a !== undefined ? qObj.a : qObj.answer);
+            if (typeof rawAns === 'number') return rawAns;
+            const ansStr = String(rawAns ?? '').trim().toLowerCase();
+            let idx = opts.findIndex(o => String(o).trim().toLowerCase() === ansStr);
+            if (idx === -1 && ['a', 'b', 'c', 'd'].includes(ansStr)) {
+                idx = ['a', 'b', 'c', 'd'].indexOf(ansStr);
+            }
+            return idx;
+        }
+
         function selectMcqOption(selectedIdx) {
             if (answerLocked) return;
             answerLocked = true;
 
             const qObj = quizQuestions[currentQIndex];
-            const opts = qObj.options || [];
-            let correctIdx = -1;
-
-            if (typeof qObj.a === 'number') {
-                correctIdx = qObj.a;
-            } else if (typeof qObj.answer === 'number') {
-                correctIdx = qObj.answer;
-            } else {
-                const ansStr = String(qObj.a ?? qObj.answer ?? '').trim().toLowerCase();
-                correctIdx = opts.findIndex(o => String(o).trim().toLowerCase() === ansStr);
-                if (correctIdx === -1 && ['a', 'b', 'c', 'd'].includes(ansStr)) {
-                    correctIdx = ['a', 'b', 'c', 'd'].indexOf(ansStr);
-                }
-            }
+            const correctIdx = getCorrectIndex(qObj);
 
             const selectedBtn = document.getElementById(`optBtn_${selectedIdx}`);
             if (selectedIdx === correctIdx) {
@@ -1000,7 +1014,12 @@
             gujaratiUnlocked = true;
             const qObj = quizQuestions[currentQIndex];
             const guBox = document.getElementById('qGuText');
-            guBox.innerText = '🌐 ' + (qObj.q_gu || 'ગુજરાતી અનુવાદ ઉપલબ્ધ નથી.');
+
+            let extraOptGu = '';
+            if (typeof qObj.options_gu === 'string' && qObj.options_gu.trim()) {
+                extraOptGu = '\n📌 વિકલ્પો: ' + qObj.options_gu;
+            }
+            guBox.innerText = '🌐 ' + (qObj.q_gu || 'ગુજરાતી અનુવાદ ઉપલબ્ધ નથી.') + extraOptGu;
             guBox.style.display = 'block';
 
             if (Array.isArray(qObj.options_gu)) {
@@ -1026,7 +1045,7 @@
             fiftyUsed = true;
             const qObj = quizQuestions[currentQIndex];
             const opts = qObj.options || [];
-            let correctIdx = typeof qObj.a === 'number' ? qObj.a : opts.findIndex(o => String(o).trim() === String(qObj.a).trim());
+            let correctIdx = getCorrectIndex(qObj);
             if (correctIdx === -1) correctIdx = 0;
 
             let hiddenCount = 0;
@@ -1043,7 +1062,7 @@
         function startSingleSentence(lesson) {
             hideAllViews();
             document.getElementById('singleSentenceView').style.display = 'block';
-            const list = lesson.single_sentence || lesson.one_line || [];
+            const list = lesson.single_sentence || lesson.single || lesson.one_line || [];
             const container = document.getElementById('singleListContainer');
 
             if (!list.length) {
@@ -1059,7 +1078,7 @@
                         👁 જવાબ જુઓ (Show Answer)
                     </button>
                     <div class="answer-reveal">
-                        ✅ ${item.a}
+                        ✅ ${item.a || item.ans}
                         ${item.a_gu ? `<div style="font-weight:500; font-size:13px; margin-top:4px;">(${item.a_gu})</div>` : ''}
                     </div>
                 </div>
@@ -1076,8 +1095,8 @@
             document.getElementById('paperGuBtn').style.display = (currentSub === 'english') ? 'inline-block' : 'none';
 
             const sections = currentMode === 'imp'
-                ? (lesson.imp || lesson.paper_solution || [])
-                : (lesson.paper_solution || lesson.sections || []);
+                ? (lesson.imp || lesson.paper_solution || lesson.paper || [])
+                : (lesson.paper_solution || lesson.paper || lesson.sections || []);
 
             const container = document.getElementById('paperContentContainer');
             if (!sections.length) {
@@ -1092,7 +1111,7 @@
                         <div class="paper-item">
                             <div><strong>${idx + 1}.</strong> ${q.q || q.question}</div>
                             ${q.q_gu ? `<div class="paper-gu-text" style="display:none; color:#0369a1; font-size:13px;">(${q.q_gu})</div>` : ''}
-                            <div class="paper-ans">👉 ${q.a || q.answer}</div>
+                            <div class="paper-ans">👉 ${q.a || q.ans || q.answer}</div>
                             ${q.a_gu ? `<div class="paper-gu-text" style="display:none; color:#0284c7; font-size:13px;">(${q.a_gu})</div>` : ''}
                         </div>
                     `).join('')}
@@ -1115,18 +1134,19 @@
 
             lessonsArray.forEach(lesson => {
                 const uName = lesson.title || lesson.unit || '';
-                (lesson.mcqs || lesson.mcq || []).forEach(m => {
+                (lesson.mcq || lesson.mcqs || []).forEach(m => {
                     const opts = m.options || [];
-                    const ansText = (typeof m.a === 'number' && opts[m.a]) ? opts[m.a] : m.a;
+                    const cIdx = getCorrectIndex(m);
+                    const ansText = (cIdx >= 0 && opts[cIdx]) ? opts[cIdx] : (m.ans || m.a || '');
                     poolMcq.push({ q: m.q, q_gu: m.q_gu, options: opts, a: ansText, a_gu: m.a_gu, unit: uName });
                 });
-                (lesson.single_sentence || lesson.one_line || []).forEach(s => {
-                    poolSingle.push({ q: s.q, q_gu: s.q_gu, a: s.a, a_gu: s.a_gu, unit: uName });
+                (lesson.single_sentence || lesson.single || lesson.one_line || []).forEach(s => {
+                    poolSingle.push({ q: s.q, q_gu: s.q_gu, a: s.a || s.ans, a_gu: s.a_gu, unit: uName });
                 });
-                const impList = lesson.imp || lesson.paper_solution || [];
+                const impList = lesson.imp || lesson.paper_solution || lesson.paper || [];
                 impList.forEach(sec => {
                     (sec.items || sec.questions || []).forEach(item => {
-                        poolLong.push({ q: item.q || item.question, q_gu: item.q_gu, a: item.a || item.answer, a_gu: item.a_gu, unit: uName });
+                        poolLong.push({ q: item.q || item.question, q_gu: item.q_gu, a: item.a || item.ans || item.answer, a_gu: item.a_gu, unit: uName });
                     });
                 });
             });
@@ -1246,11 +1266,14 @@
             }
         }
 
+        // Unit-wise તથા Common Google Drive PDF Reader
         function openSubjectPdf() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            const activeUnit = lessonsArray[activeLessonIndex] || lessonsArray[0] || {};
             const pdfKey = `${currentSub}_pdf`;
             const pdfObj = stdData?.[pdfKey] || stdData?.pdfs?.[currentSub] || {};
-            let link = pdfObj[currentSem] || pdfObj || '';
+
+            let link = activeUnit.pdf || pdfObj[currentSem] || (typeof pdfObj === 'string' ? pdfObj : '');
 
             if (!link || typeof link !== 'string') {
                 alert('📖 આ વિષય અને સત્રની PDF લિંક ટૂંક સમયમાં ઉમેરાશે.');

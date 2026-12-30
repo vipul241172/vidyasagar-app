@@ -343,15 +343,18 @@
             });
         }
 
-        function spendCoinsOrAd(cost, onUnlocked) {
+                function spendCoinsOrAd(cost, onUnlocked) {
             var current = (typeof getCoins === 'function') ? getCoins() : 0;
             if (current >= cost) {
                 if (typeof deductCoins === 'function') deductCoins(cost);
-                showToast('-' + cost + ' Pts વપરાયા 🪙');
+                showToast('-' + cost + ' Pts વપરાયા 🪙 (બાકી: ' + getCoins() + ')');
                 onUnlocked();
             } else {
-                if (typeof showRewardedHintAd === 'function') showRewardedHintAd(onUnlocked);
-                else onUnlocked();
+                if (typeof showRewardedHintAd === 'function') {
+                    showRewardedHintAd(onUnlocked);
+                } else {
+                    alert('⚠️ પૂરતા Study Points નથી! (' + cost + ' Pts જરૂરી છે)');
+                }
             }
         }
 

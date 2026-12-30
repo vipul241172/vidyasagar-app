@@ -160,6 +160,7 @@
             font-weight: 600;
             cursor: pointer;
         }
+
         .hero-user-row {
             display: flex;
             justify-content: space-between;
@@ -173,7 +174,7 @@
         }
         .student-greet {
             font-size: 13px;
-            opacity: 0.9;
+            opacity: 0.95;
         }
         .animated-badges {
             display: flex;
@@ -450,7 +451,7 @@
 
         <!-- 2. MAIN HOME DASHBOARD -->
         <div id="mainApp">
-            <!-- Hero Header -->
+            <!-- Hero Header with Rank Badge -->
             <div class="hero-header">
                 <div class="hero-top">
                     <div>
@@ -462,7 +463,7 @@
 
                 <div class="hero-user-row">
                     <div class="student-badge-box">
-                        <span class="student-greet">નમસ્તે! 👋 ✨ સ્માર્ટ અભ્યાસ</span>
+                        <span class="student-greet">નમસ્તે! 👋 <strong id="studentRankBadge" style="color:#fde047;">🌱 નવોદિત વિદ્યાર્થી</strong></span>
                         <div class="animated-badges">
                             <span class="name-badge" id="displayStudentName">વિદ્યાર્થી</span>
                             <span class="std-pill" id="displayStudentStd">🎓 ધોરણ 6</span>
@@ -498,15 +499,31 @@
                 </div>
             </div>
 
-            <!-- 3. Study & Exam Mode Selection -->
+            <!-- 3. Study, Paper & Game Mode Selection -->
             <div class="section-card">
-                <div class="section-title">3️⃣ અભ્યાસ અને પરીક્ષાનો પ્રકાર</div>
+                <div class="section-title">3️⃣ અભ્યાસ, બોર્ડ પેપર અને ચેલેન્જ મોડ</div>
                 <div class="mode-list">
                     <div class="mode-card active" data-mode="mcq" onclick="selectMode('mcq', this)">
                         <div class="mode-icon">✅</div>
                         <div class="mode-info">
                             <h4>MCQ Quiz</h4>
-                            <p>દરેક સાચા જવાબ પર +2 Pts</p>
+                            <p>પાઠ મુજબ ક્વિઝ • દરેક સાચા જવાબ પર +2 Pts</p>
+                        </div>
+                    </div>
+
+                    <div class="mode-card" data-mode="rapid" onclick="selectMode('rapid', this)" style="border-color:#f59e0b; background:#fffbeb;">
+                        <div class="mode-icon" style="background:#fef3c7;">⚡</div>
+                        <div class="mode-info">
+                            <h4>60-Second Rapid Fire (ટાઈમર ગેમ)</h4>
+                            <p>60 સેકન્ડમાં ફટાફટ જવાબ • 🔥 3 Combo પર Double Points!</p>
+                        </div>
+                    </div>
+
+                    <div class="mode-card" data-mode="all_paper" onclick="selectMode('all_paper', this)" style="border-color:#3b82f6; background:#eff6ff;">
+                        <div class="mode-icon" style="background:#dbeafe;">📋</div>
+                        <div class="mode-info">
+                            <h4>Smart Full-Semester Paper (સંપૂર્ણ રિવિઝન)</h4>
+                            <p>બધા પાઠના MCQ + એક વાક્ય + લાંબા પ્રશ્નોનું રેન્ડમ બોર્ડ પેપર</p>
                         </div>
                     </div>
 
@@ -521,16 +538,8 @@
                     <div class="mode-card" data-mode="paper" onclick="selectMode('paper', this)">
                         <div class="mode-icon">📄</div>
                         <div class="mode-info">
-                            <h4>Paper Solution (બોર્ડ પેપર સ્ટાઇલ)</h4>
-                            <p>ખાલી જગ્યા, જોડકાં, ખરા-ખોટા અને પ્રશ્નોનું સોલ્યુશન</p>
-                        </div>
-                    </div>
-
-                    <div class="mode-card" data-mode="all_paper" onclick="selectMode('all_paper', this)">
-                        <div class="mode-icon">📋</div>
-                        <div class="mode-info">
-                            <h4>બધા પાઠનું પેપર સોલ્યુશન (All Units)</h4>
-                            <p>સમગ્ર સત્રનું સંયુક્ત પેપર સોલ્યુશન</p>
+                            <h4>Unit-wise Paper Solution</h4>
+                            <p>દરેક પાઠનું બોર્ડ પેપર સ્ટાઇલ સોલ્યુશન</p>
                         </div>
                     </div>
 
@@ -552,7 +561,7 @@
                 </div>
 
                 <button type="button" class="primary-btn" onclick="openExamPage()" style="margin-top: 16px;">
-                    📖 પાઠ / પેપર લિસ્ટ ખોલો ➔
+                    🚀 શરૂ કરો ➔
                 </button>
             </div>
         </div>
@@ -562,7 +571,7 @@
     <div class="bottom-bar" id="bottomNavBar" style="display: none;">
         <button type="button" class="nav-item" onclick="goHomeTop()">🏠 Home</button>
         <button type="button" class="nav-item" onclick="openHelpModal()">❓ Help</button>
-        <button type="button" class="ad-nav-btn" onclick="watchBonusAd()">🎬 Ad જુઓ (+5 Pts)</button>
+        <button type="button" class="ad-nav-btn" onclick="watchBonusAd(); setTimeout(updateStudentRankBadge, 300);">🎬 Ad જુઓ (+5 Pts)</button>
     </div>
 
     <!-- Wallet Modal -->
@@ -577,10 +586,10 @@
             <ul class="modal-list">
                 <li><strong>💡 50-50 Hint:</strong> 2 ખોટા વિકલ્પ દૂર કરવા (<strong>5 Points</strong>)</li>
                 <li><strong>🌐 ગુજરાતી અર્થ:</strong> અંગ્રેજી પ્રશ્ન/જવાબનું ગુજરાતી (<strong>5 Points</strong>)</li>
-                <li><strong>🏆 Points કેવી રીતે કમાશો?</strong> દરેક સાચા જવાબ પર <strong>+2 Points</strong> અને Bonus Ad પર <strong>+5 Points</strong> (દિવસમાં 5 વાર).</li>
+                <li><strong>🏆 Rank Badges:</strong> 51+ Pts પર ⭐ હોશિયાર વિદ્યાર્થી, 151+ Pts પર 🔥 બોર્ડ ટોપર અને 300+ Pts પર 👑 વિદ્યાસાગર ચેમ્પિયન!</li>
             </ul>
 
-            <button type="button" class="primary-btn" onclick="watchBonusAd()">
+            <button type="button" class="primary-btn" onclick="watchBonusAd(); setTimeout(updateStudentRankBadge, 300);">
                 🎬 Ad જુઓ અને +5 Points મેળવો
             </button>
             <button type="button" class="close-modal-btn" onclick="closeWalletModal()">બંધ કરો</button>
@@ -593,14 +602,13 @@
             <h3>🎬 VidhyaSagar કેવી રીતે વાપરવી?</h3>
             <ul class="modal-list">
                 <li><strong>1️⃣ સત્ર (1/2)</strong> એકવાર પસંદ કરશો એટલે તે ડિફોલ્ટ સેવ રહેશે.</li>
-                <li><strong>2️⃣ ક્વિઝમાં</strong> દરેક સાચા જવાબ પર <strong>+2 Points</strong> મળશે.</li>
-                <li><strong>3️⃣</strong> આ Points થી તમે <strong>💡 50-50 Hint</strong> અને <strong>🌐 ગુજરાતી અર્થ</strong> અનલોક કરી શકશો.</li>
-                <li><strong>4️⃣</strong> દિવસમાં વધુમાં વધુ <strong>5 વાર</strong> Bonus Ad જોઈને +5 Points મેળવી શકાશે.</li>
+                <li><strong>2️⃣ ⚡ 60s Rapid Fire:</strong> 60 સેકન્ડમાં સતત 3 સાચા જવાબ આપવાથી <strong>Double Points (2x)</strong> મળશે.</li>
+                <li><strong>3️⃣ 📋 Smart Paper:</strong> આખા સત્રના બધા પાઠમાંથી રેન્ડમ બોર્ડ પેપર બનશે.</li>
+                <li><strong>4️⃣</strong> Points થી <strong>💡 50-50 Hint</strong> અને <strong>🌐 ગુજરાતી અર્થ</strong> અનલોક થશે.</li>
             </ul>
             <button type="button" class="close-modal-btn" onclick="closeHelpModal()">સમજાઈ ગયું ✅</button>
         </div>
     </div>
-
 
     <!-- AdMob, SoundFX & Student+Std Wallet Logic -->
     <script src="ads.js"></script>
@@ -636,6 +644,22 @@
             initHomeDashboard();
         }
 
+        function updateStudentRankBadge() {
+            const coins = (typeof getCoins === 'function') ? getCoins() : 0;
+            const rankEl = document.getElementById('studentRankBadge');
+            if (!rankEl) return;
+
+            if (coins >= 300) {
+                rankEl.innerText = '👑 વિદ્યાસાગર ચેમ્પિયન';
+            } else if (coins >= 151) {
+                rankEl.innerText = '🔥 બોર્ડ ટોપર';
+            } else if (coins >= 51) {
+                rankEl.innerText = '⭐ હોશિયાર વિદ્યાર્થી';
+            } else {
+                rankEl.innerText = '🌱 નવોદિત વિદ્યાર્થી';
+            }
+        }
+
         function initHomeDashboard() {
             const profile = (typeof getStudentProfile === 'function')
                 ? getStudentProfile()
@@ -659,6 +683,7 @@
             document.getElementById('semesterSelect').value = savedSem;
 
             if (typeof updateCoinUI === 'function') updateCoinUI();
+            updateStudentRankBadge();
         }
 
         function saveDefaultSemester() {
@@ -674,7 +699,6 @@
             document.getElementById('lbl_maths').classList.toggle('selected', sub === 'maths');
             document.querySelector(`input[name="subject"][value="${sub}"]`).checked = true;
 
-            // Supplementary Reading ફક્ત English માં જ બતાવવું
             const suppCard = document.getElementById('suppModeCard');
             if (suppCard) {
                 suppCard.style.display = (sub === 'english') ? 'flex' : 'none';
@@ -707,6 +731,7 @@
         function openWalletModal() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             if (typeof updateCoinUI === 'function') updateCoinUI();
+            updateStudentRankBadge();
             if (typeof getWalletKey === 'function') {
                 const today = new Date().toDateString();
                 const count = localStorage.getItem(getWalletKey() + '_ad_count_' + today) || '0';
@@ -718,6 +743,7 @@
 
         function closeWalletModal() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            updateStudentRankBadge();
             document.getElementById('walletModal').style.display = 'none';
         }
 

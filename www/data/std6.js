@@ -7,6 +7,7 @@ window.STD_6_DATA = {
 // --- [સત્ર 2] Unit 6: Unity in Diversity ---
 window.STD_6_DATA.english.push({
     title: "[સત્ર 2] Unit 6: Unity in Diversity",
+    pdf: "https://drive.google.com/file/d/1etWQawPea6pEkkhXae0IkkcAijfNj11O/preview?usp=drive_link", // 👈 અહીં માત્ર Drive લિંક મૂકવાની
     mcq: [
         {
             q: "In 'An Antique Time Machine', where did Nileshbhai Sharma live with his grandson Kiran?",

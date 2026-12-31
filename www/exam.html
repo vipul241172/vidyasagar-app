@@ -1793,7 +1793,7 @@
             return null;
         }
 
-        function openSubjectPdf() {
+                function openSubjectPdf() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             var activeUnit = lessonsArray[activeLessonIndex] || lessonsArray[0] || {};
             var pdfKey = currentSub + '_pdf';
@@ -1808,7 +1808,6 @@
             var fileId = extractDriveFileId(link);
             if (fileId) {
                 currentPdfBaseUrl = 'https://google.com' + fileId + '/preview';
-
             } else {
                 currentPdfBaseUrl = link;
             }

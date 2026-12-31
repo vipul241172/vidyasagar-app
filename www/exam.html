@@ -1792,8 +1792,7 @@
             if (m2 && m2[1]) return m2[1];
             return null;
         }
-
-                       function openSubjectPdf() {
+        function openSubjectPdf() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             var activeUnit = lessonsArray[activeLessonIndex] || lessonsArray[0] || {};
             var pdfKey = currentSub + '_pdf';
@@ -1805,13 +1804,10 @@
                 return;
             }
 
-            var fileId = extractDriveFileId(link);
-            if (fileId) {
-                var driveHost = 'https://' + 'drive' + 'about:sanitized';
-                currentPdfBaseUrl = driveHost + fileId + '/preview';
-            } else {
-                currentPdfBaseUrl = link;
-            }
+            // std6.js માં આપેલી લિંકમાંથી સીધું /preview બનાવવું
+            currentPdfBaseUrl = link.replace('/view?usp=drive_link', '/preview')
+                                    .replace('/view?usp=sharing', '/preview')
+                                    .replace('/view', '/preview');
 
             currentPdfPage = 1;
             currentPdfZoom = 1.0;

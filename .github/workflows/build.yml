@@ -24,9 +24,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Dependencies & Add Android
+      - name: Install Dependencies, AdMob Plugin & Add Android
         run: |
           npm install
+          npm install @capacitor-community/admob
           npx cap add android
           npx cap sync android
 
@@ -43,10 +44,23 @@ jobs:
             done
           fi
 
-      - name: Configure AdMob App ID in AndroidManifest
+      - name: Configure Permissions & AdMob App ID in AndroidManifest
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's/<\/application>/    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"\/>\n    <\/application>/' $MANIFEST
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          txt = open(p).read()
+          perms = """<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+              <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+              <application android:requestLegacyExternalStorage="true\""""
+          admob = """    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>
+              </application>"""
+          txt = txt.replace("<application", perms, 1)
+          txt = txt.replace("</application>", admob, 1)
+          open(p, "w").write(txt)
+          '
+
+      - name: Sync Capacitor After Manifest Update
+        run: npx cap sync android
 
       - name: Build Debug APK
         run: |

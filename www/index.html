@@ -15,11 +15,12 @@
         body {
             background: #f0f4f8;
             color: #1e293b;
-            padding-bottom: 125px; /* Bottom Nav + AdMob Banner Space */
+            padding-bottom: 125px;
             min-height: 100vh;
+            overflow-x: hidden;
         }
         .hidden { display: none !important; }
-        .container { max-width: 520px; margin: 0 auto; padding: 10px; }
+        .container { width: 100%; max-width: 520px; margin: 0 auto; padding: 10px; }
 
         /* Header & Tagline */
         .app-header {
@@ -49,10 +50,10 @@
             font-weight: 700;
             color: #fef08a;
         }
-        .dash-row { display: flex; align-items: stretch; justify-content: space-between; gap: 7px; }
+        .dash-row { display: flex; align-items: stretch; justify-content: space-between; gap: 6px; }
         .dash-left { flex: 0.85; display: flex; flex-direction: column; justify-content: center; }
         .dash-left .greet { font-size: 12px; color: #fde047; font-weight: 700; }
-        .dash-left .st-name { font-size: 14.5px; font-weight: 800; color: #fff; word-break: break-word; }
+        .dash-left .st-name { font-size: 14px; font-weight: 800; color: #fff; word-break: break-word; }
 
         .dash-center-shloka {
             flex: 1.5;
@@ -104,7 +105,7 @@
         .btn-primary { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #ffffff; }
         .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #ffffff; }
 
-        /* COMPACT 3 QUICK TABS (Low Height for Mobile) */
+        /* COMPACT 3 QUICK TABS */
         .quick-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -120,10 +121,10 @@
             cursor: pointer;
             box-shadow: 0 1px 4px rgba(0,0,0,0.04);
         }
-        .quick-item .q-title { font-size: 11.5px; font-weight: 800; color: #1e3a8a; }
+        .quick-item .q-title { font-size: 11px; font-weight: 800; color: #1e3a8a; }
         .quick-item .q-sub { font-size: 9.5px; color: #64748b; margin-top: 1px; }
 
-        /* COMPACT TEST PAPER BUTTON RIGHT BELOW 3 TABS */
+        /* COMPACT TEST PAPER BUTTON (ONLY ON HOME PAGE) */
         .compact-tp-btn {
             width: 100%;
             padding: 8px 12px;
@@ -157,11 +158,10 @@
         .tab-row { display: flex; gap: 6px; margin-bottom: 9px; }
         .tab-btn {
             flex: 1; padding: 8px; border-radius: 8px; border: 1.5px solid #2563eb;
-            background: #eff6ff; color: #1e3a8a; font-weight: 700; font-size: 12.5px; cursor: pointer;
+            background: #eff6ff; color: #1e3a8a; font-weight: 700; font-size: 12px; cursor: pointer;
         }
         .tab-btn.active { background: #2563eb; color: #ffffff; }
 
-        /* Format Cards inside Bhasha Vibhag */
         .format-card {
             background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 8px;
             padding: 10px; margin-top: 8px; font-size: 13px; line-height: 1.55;
@@ -172,14 +172,47 @@
             font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #93c5fd;
         }
 
+        /* FIXED BOTTOM BAR: STRICTLY INSIDE SCREEN WIDTH + ABOVE BANNER AD */
         .bottom-nav {
-            position: fixed; bottom: 0; left: 0; right: 0; height: 54px;
-            background: #ffffff; border-top: 1px solid #cbd5e1;
-            display: flex; justify-content: space-around; align-items: center;
+            position: fixed;
+            bottom: 58px; /* Space below for Banner Ad */
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 16px);
+            max-width: 504px;
+            height: 46px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 6px;
+            gap: 4px;
             z-index: 999;
         }
-        .nav-btn { background: none; border: none; font-size: 13px; font-weight: 700; color: #334155; cursor: pointer; padding: 6px 10px; }
-        .nav-btn.ad-btn { background: #fef3c7; color: #92400e; border-radius: 8px; }
+        .nav-btn {
+            flex: 1;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e293b;
+            cursor: pointer;
+            padding: 6px 2px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nav-btn.ad-btn {
+            flex: 1.3;
+            background: #fef3c7;
+            border-color: #fcd34d;
+            color: #92400e;
+        }
     </style>
 </head>
 <body>
@@ -345,7 +378,7 @@
             </select>
         </div>
 
-        <!-- COMPACT 3 QUICK TABS (LOW HEIGHT) -->
+        <!-- COMPACT 3 QUICK TABS -->
         <div class="quick-grid">
             <div class="quick-item" onclick="openModal('bhashaModal')">
                 <div class="q-title">✍ ભાષા વિભાગ</div>
@@ -361,7 +394,7 @@
             </div>
         </div>
 
-        <!-- COMPACT TEST PAPER BUTTON DIRECTLY BELOW 3 TABS -->
+        <!-- COMPACT TEST PAPER BUTTON (ONLY HERE ON HOME PAGE) -->
         <button class="compact-tp-btn" onclick="openTestPaperPage()">
             📖 Test Paper
         </button>
@@ -406,8 +439,7 @@
         </div>
     </div>
 
-    <!-- ==================== 4. FULL DATA MODALS ==================== -->
-    <!-- BHASHA VIBHAG MODAL WITH COMPLETE FORMATS -->
+    <!-- ==================== 4. DATA MODALS ==================== -->
     <div id="bhashaModal" class="card hidden">
         <div class="card-title" style="justify-content:space-between;">
             <span>✍ ભાષા વિભાગ (લેખન કૌશલ્ય)</span>
@@ -422,7 +454,6 @@
         <div id="bhashaContentDisplay" class="format-card"></div>
     </div>
 
-    <!-- TAJETARNI MAHITI MODAL -->
     <div id="noticeModal" class="card hidden">
         <div class="card-title" style="justify-content:space-between;">
             <span>📢 તાજેતરની માહિતી • પરિપત્ર</span>
@@ -437,13 +468,8 @@
             <strong>📜 GSEB પરિપત્ર (નવું માળખું):</strong><br>
             ધોરણ 5 થી 10 માં એકમ કસોટી અને સત્રાંત પરીક્ષામાં હેતુલક્ષી (MCQ), ખરા-ખોટા, ખાલી જગ્યા અને ટૂંકા પ્રશ્નો પર વિશેષ ભાર મૂકવામાં આવ્યો છે.
         </div>
-        <div class="format-card">
-            <strong>🏆 વિદ્યાર્થી સૂચના:</strong><br>
-            દરરોજ ઓછામાં ઓછું 1 Test Paper અને 1 પાઠની ક્વિઝ પૂર્ણ કરી 500 Study Points નું સર્ટિફિકેટ હાંસલ કરો.
-        </div>
     </div>
 
-    <!-- ANYA VIBHAG (ABOUT / CONTACT / PRIVACY) MODAL -->
     <div id="aboutModal" class="card hidden">
         <div class="card-title" style="justify-content:space-between;">
             <span>🗂 અન્ય વિભાગ અને અમારી માહિતી</span>
@@ -457,16 +483,14 @@
         </div>
         <div class="format-card">
             <strong>📞 સંપર્ક કરો (Contact Us):</strong><br>
-            શાળા રજીસ્ટ્રેશન, અભ્યાસક્રમ સૂચન અથવા ટેકનિકલ સહાય માટે સંપર્ક કરો:<br>
             📧 Email: <b>vidhyasagar.edu@gmail.com</b>
         </div>
         <div class="format-card">
             <strong>🔒 પ્રાઈવસી પોલિસી (Privacy Policy):</strong><br>
-            આ એપ્લિકેશન વિદ્યાર્થીઓના શૈક્ષણિક હેતુ માટે છે. વિદ્યાર્થીનું નામ, ધોરણ અને Study Points સુરક્ષિત રીતે ડિવાઇસમાં સ્ટોર થાય છે અને કોઈ તૃતીય પક્ષને વેચવામાં આવતા નથી.
+            વિદ્યાર્થીનું નામ, ધોરણ અને Study Points સુરક્ષિત રીતે ડિવાઇસમાં સ્ટોર થાય છે અને કોઈ તૃતીય પક્ષને વેચવામાં આવતા નથી.
         </div>
     </div>
 
-    <!-- WALLET & HELP MODALS -->
     <div id="walletModal" class="card hidden">
         <div class="card-title" style="justify-content:space-between;">
             <span>👛 VidhyaSagar Study Coins</span>
@@ -496,11 +520,11 @@
 
 </div>
 
-<!-- FIXED BOTTOM NAVIGATION (AdMob Banner sits just above this bar) -->
+<!-- SCREEN-FIT BOTTOM NAVIGATION (ABOVE BANNER AD) -->
 <div id="bottomNav" class="bottom-nav hidden">
     <button class="nav-btn" onclick="closeModals()">🏠 Home</button>
     <button class="nav-btn" onclick="openModal('helpModal')">❓ Help</button>
-    <button class="nav-btn ad-btn" onclick="watchBonusAd()">🎬 Ad જુઓ (+5 Pts)</button>
+    <button class="nav-btn ad-btn" onclick="watchBonusAd()">🎬 Ad (+5 Pts)</button>
 </div>
 <script src="ads.js"></script>
 <script>
@@ -524,22 +548,22 @@
 
     const BHASHA_DATA = {
         gu: {
-            "અહેવાલ લેખન": "<strong>📝 અહેવાલ લેખનનું માળખું (Format):</strong><br>૧. <b>શીર્ષક:</b> ટૂંકું અને આકર્ષક શીર્ષક લખો.<br>૨. <b>સ્થળ અને તારીખ:</b> ડાબી બાજુ સ્થળ અને તારીખ (દા.ત. અમદાવાદ, તા. ૩૧/૧૨/૨૦૨૬).<br>૩. <b>મુખ્ય ફકરો:</b> કાર્યક્રમ ક્યારે, ક્યાં, કોની અધ્યક્ષતામાં યોજાયો અને મુખ્ય પ્રવૃત્તિઓ શું હતી તે ભૂતકાળમાં લખો.",
-            "વિચાર વિસ્તાર": "<strong>💡 વિચાર વિસ્તારનું માળખું:</strong><br>૧. <b>પ્રસ્તાવના:</b> આપેલી પંક્તિનો સીધો અને સરળ અર્થ સમજાવો.<br>૨. <b>વિસ્તાર:</b> ઉદાહરણો, કહેવતો કે મહાપુરુષોના પ્રસંગો દ્વારા વિચારને સ્પષ્ટ કરો.<br>૩. <b>બોધ:</b> અંતે જીવનમાં ઉતારવા જેવો સંદેશ લખો.",
-            "પત્રલેખન": "<strong>✉ પત્રલેખનનું માળખું:</strong><br>૧. <b>સરનામું અને તારીખ:</b> જમણી બાજુ ઉપર લખનારનું સરનામું.<br>૨. <b>સંબોધન:</b> વડીલોને 'પૂજ્ય', મિત્રને 'પ્રિય'.<br>૩. <b>વિષયવસ્તુ:</b> મુખ્ય વાત 2 ફકરામાં લખો.<br>૪. <b>સમાપન:</b> 'લિ. તમારો આજ્ઞાકિત / મિત્ર'.",
-            "નિબંધ લેખન": "<strong>📖 નિબંધ લેખનના મુદ્દા:</strong><br>૧. આકર્ષક શરૂઆત (સુવિચાર કે કાવ્યપંક્તિથી).<br>૨. વિષયનું મહત્વ, ફાયદા અને ગેરફાયદા.<br>૩. ઉપસંહાર (સારાંશ અને આપણી ફરજ)."
+            "અહેવાલ લેખન": "<strong>📝 અહેવાલ લેખનનું માળખું (Format):</strong><br>૧. <b>શીર્ષક:</b> ટૂંકું અને આકર્ષક શીર્ષક લખો.<br>૨. <b>સ્થળ અને તારીખ:</b> ડાબી બાજુ સ્થળ અને તારીખ.<br>૩. <b>મુખ્ય ફકરો:</b> કાર્યક્રમ ક્યારે, ક્યાં, કોની અધ્યક્ષતામાં યોજાયો તે ભૂતકાળમાં લખો.",
+            "વિચાર વિસ્તાર": "<strong>💡 વિચાર વિસ્તારનું માળખું:</strong><br>૧. <b>પ્રસ્તાવના:</b> પંક્તિનો સરળ અર્થ.<br>૨. <b>વિસ્તાર:</b> ઉદાહરણો દ્વારા સમજૂતી.<br>૩. <b>બોધ:</b> જીવનમાં ઉતારવા જેવો સંદેશ.",
+            "પત્રલેખન": "<strong>✉ પત્રલેખનનું માળખું:</strong><br>૧. <b>સરનામું અને તારીખ</b><br>૨. <b>સંબોધન:</b> પૂજ્ય / પ્રિય<br>૩. <b>મુખ્ય વિષય</b><br>૪. <b>સમાપન:</b> લિ. તમારો આજ્ઞાકિત / મિત્ર.",
+            "નિબંધ લેખન": "<strong>📖 નિબંધ લેખનના મુદ્દા:</strong><br>૧. આકર્ષક શરૂઆત.<br>૨. વિષયનું મહત્વ અને ઉદાહરણ.<br>૩. ઉપસંહાર."
         },
         en: {
-            "Essay Writing": "<strong>📖 Essay Writing Format:</strong><br>1. <b>Title:</b> Write a clear title in the center.<br>2. <b>Introduction:</b> Introduce the topic in 3-4 simple sentences.<br>3. <b>Body Paragraphs:</b> Explain importance, examples, and details.<br>4. <b>Conclusion:</b> Summarize your thoughts clearly.",
-            "Letter Writing": "<strong>✉ Letter Writing Format:</strong><br>1. <b>Sender's Address & Date</b> (Top Right/Left)<br>2. <b>Salutation:</b> Dear Father / Dear Friend / Respected Sir,<br>3. <b>Body:</b> Main message in 2 short paragraphs.<br>4. <b>Closing:</b> Yours lovingly / Yours faithfully.",
-            "Report Writing": "<strong>📝 Report Writing Format:</strong><br>1. <b>Headline:</b> Bold & short title.<br>2. <b>Place & Date:</b> e.g., Rajkot, 31st December.<br>3. <b>Content:</b> Write in Past Tense covering What, When, Where, and How the event happened.",
-            "Application": "<strong>📄 Leave Application Format:</strong><br>To, The Principal, [School Name].<br><b>Subject:</b> Application for leave.<br><b>Respected Sir/Madam,</b> I am a student of Std ___. Kindly grant me leave for ___ days. Thanking you, Yours obediently."
+            "Essay Writing": "<strong>📖 Essay Writing Format:</strong><br>1. <b>Title</b><br>2. <b>Introduction</b><br>3. <b>Body Paragraphs</b><br>4. <b>Conclusion</b>",
+            "Letter Writing": "<strong>✉ Letter Writing Format:</strong><br>1. <b>Address & Date</b><br>2. <b>Salutation:</b> Dear Friend / Respected Sir,<br>3. <b>Body & Closing:</b> Yours faithfully.",
+            "Report Writing": "<strong>📝 Report Writing Format:</strong><br>1. <b>Headline</b><br>2. <b>Place & Date</b><br>3. <b>Past Tense description of the event.</b>",
+            "Application": "<strong>📄 Leave Application Format:</strong><br>To, The Principal.<br><b>Subject:</b> Application for leave.<br><b>Respected Sir/Madam,</b> Kindly grant me leave for ___ days. Yours obediently."
         },
         hi: {
-            "निबंध लेखन": "<strong>📖 निबंध लेखन की रूपरेखा:</strong><br>१. <b>प्रस्तावना:</b> विषय का परिचय और सूक्ति।<br>२. <b>विषय-विस्तार:</b> महत्व, लाभ और उदाहरण।<br>३. <b>उपसंहार:</b> निष्कर्ष और संदेश।",
-            "पत्र लेखन": "<strong>✉ पत्र लेखन का प्रारूप:</strong><br>१. <b>पता और दिनांक</b><br>२. <b>संबोधन:</b> आदरणीय पिताजी / प्रिय मित्र<br>३. <b>विषय-वस्तु:</b> मुख्य संदेश<br>४. <b>समापन:</b> आपका आज्ञाकारी / तुम्हारा मित्र।",
-            "प्रतिवेदन (अहेवाल)": "<strong>📝 प्रतिवेदन लेखन:</strong><br>१. शीर्षक लिखें।<br>२. स्थान और दिनांक लिखें।<br>३. कार्यक्रम का विवरण भूतकाल (Past Tense) में लिखें।",
-            "विचार विस्तार": "<strong>💡 विचार विस्तार:</strong><br>१. पंक्ति का सरल भावार्थ लिखें।<br>२. उदाहरण द्वारा स्पष्ट करें।<br>३. अंत में शिक्षा (सीख) लिखें।"
+            "निबंध लेखन": "<strong>📖 निबंध लेखन की रूपरेखा:</strong><br>१. प्रस्तावना २. विषय-विस्तार ३. उपसंहार।",
+            "पत्र लेखन": "<strong>✉ पत्र लेखन का प्रारूप:</strong><br>१. पता और दिनांक २. संबोधन ३. मुख्य विषय ४. समापन।",
+            "प्रतिवेदन (अहेवाल)": "<strong>📝 प्रतिवेदन लेखन:</strong><br>१. शीर्षक २. स्थान और दिनांक ३. भूतकाल में विवरण।",
+            "विचार विस्तार": "<strong>💡 विचार विस्तार:</strong><br>१. सरल भावार्थ २. उदाहरण ३. सीख।"
         }
     };
 
@@ -632,7 +656,6 @@
             scCard.classList.remove('hidden');
             scCard.innerHTML = `<strong>🏫 તમારી શાળા: ${sc.name}</strong><br>📍 સરનામું: ${sc.addr}`;
         }
-
         const customNotice = localStorage.getItem('vs_custom_notice');
         if (customNotice) {
             const nBox = document.getElementById('schoolNoticeCustom');
@@ -764,566 +787,6 @@
     function logoutSchool() {
         localStorage.removeItem('vs_active_school');
         location.reload();
-    }
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="gu">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VidhyaSagar - Test Paper</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: #eef2f6; color: #1e293b; padding-bottom: 85px; }
-        .hidden { display: none !important; }
-        .container { max-width: 600px; margin: 0 auto; padding: 10px; }
-
-        .top-bar {
-            background: linear-gradient(135deg, #065f46, #059669);
-            color: #fff; padding: 11px 13px; border-radius: 14px;
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 12px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
-        }
-        .top-bar h1 { font-size: 17px; text-align: center; font-weight: 800; }
-        .top-bar p { font-size: 11px; color: #a7f3d0; text-align: center; }
-        .nav-pill {
-            background: rgba(255,255,255,0.2); color: #fff;
-            border: 1px solid rgba(255,255,255,0.4); padding: 6px 10px;
-            border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
-        }
-        .card {
-            background: #fff; border-radius: 14px; padding: 13px;
-            margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
-        }
-        .card-title { font-size: 15px; font-weight: 800; color: #065f46; margin-bottom: 9px; }
-        .form-group { margin-bottom: 10px; }
-        .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: #334155; }
-        .form-control {
-            width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1;
-            border-radius: 9px; font-size: 14px; background: #f8fafc;
-        }
-        .unit-box {
-            max-height: 200px; overflow-y: auto; border: 1px solid #cbd5e1;
-            border-radius: 10px; padding: 6px; background: #f8fafc;
-        }
-        .unit-item {
-            display: flex; align-items: center; gap: 8px; padding: 6px;
-            border-bottom: 1px solid #e2e8f0; font-size: 13px; cursor: pointer;
-        }
-        .unit-item input { width: 16px; height: 16px; accent-color: #059669; }
-        .btn {
-            width: 100%; padding: 12px; border: none; border-radius: 11px;
-            font-size: 15px; font-weight: 800; cursor: pointer; text-align: center;
-        }
-        .btn-green { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-        .btn-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; }
-        .paper-header {
-            background: linear-gradient(135deg, #1e293b, #334155); color: #fff;
-            padding: 12px; border-radius: 12px; text-align: center; margin-bottom: 12px;
-        }
-        .sec-title {
-            background: linear-gradient(90deg, #d1fae5, #ecfdf5); color: #065f46;
-            padding: 8px 11px; border-radius: 8px; font-weight: 800; font-size: 13.5px;
-            margin: 12px 0 9px 0; border-left: 4px solid #059669;
-        }
-        .q-block {
-            background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px;
-            padding: 11px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-        }
-        .q-text { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 9px; line-height: 1.4; }
-
-        /* ATTRACTIVE GRAPHIC OPTION CARDS: (1) Option 1, (2) Option 2... */
-        .opt-card {
-            display: flex; align-items: center; gap: 10px;
-            padding: 9px 11px; margin: 6px 0;
-            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
-            border: 1.5px solid #cbd5e1; border-radius: 11px;
-            font-size: 13.5px; font-weight: 600; color: #1e293b;
-            cursor: pointer; transition: all 0.22s ease;
-        }
-        .opt-card:active { transform: scale(0.98); }
-        .opt-badge {
-            background: #2563eb; color: #fff; font-weight: 800;
-            font-size: 12px; padding: 3px 8px; border-radius: 7px; flex-shrink: 0;
-        }
-
-        /* RIGHT ANSWER EFFECT */
-        .opt-correct {
-            background: linear-gradient(135deg, #dcfce7, #bbf7d0) !important;
-            border-color: #16a34a !important; color: #14532d !important;
-            box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
-            animation: popRight 0.35s ease;
-        }
-        .opt-correct .opt-badge { background: #16a34a !important; }
-
-        /* WRONG ANSWER EFFECT */
-        .opt-wrong {
-            background: linear-gradient(135deg, #fee2e2, #fecaca) !important;
-            border-color: #dc2626 !important; color: #7f1d1d !important;
-            box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
-            animation: shakeWrong 0.35s ease;
-        }
-        .opt-wrong .opt-badge { background: #dc2626 !important; }
-
-        @keyframes popRight {
-            0% { transform: scale(0.96); }
-            60% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
-        @keyframes shakeWrong {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            75% { transform: translateX(6px); }
-        }
-
-        .yn-row { display: flex; gap: 10px; margin-top: 6px; }
-        .yn-btn {
-            flex: 1; padding: 9px; border: 1.5px solid #cbd5e1; border-radius: 10px;
-            text-align: center; font-size: 13.5px; font-weight: 800; cursor: pointer;
-            background: #f8fafc; transition: 0.2s;
-        }
-        .ans-box {
-            background: #fefce8; border: 1px solid #fde047; border-radius: 8px;
-            padding: 8px 10px; margin-top: 6px; font-size: 13px; color: #713f12;
-        }
-        .score-banner {
-            background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
-            padding: 15px; border-radius: 14px; text-align: center; margin-bottom: 12px;
-        }
-    </style>
-</head>
-<body>
-<div class="container">
-    <!-- TOP BAR -->
-    <div class="top-bar">
-        <button class="nav-pill" onclick="goBack()">⬅ પાછા</button>
-        <div>
-            <h1>📝 Test Paper</h1>
-            <p>દરરોજ નવા પ્રશ્નો</p>
-        </div>
-        <button class="nav-pill" onclick="window.location.href='index.html'">🏠 હોમ</button>
-    </div>
-
-    <!-- 1. SYLLABUS & UNIT SELECTION -->
-    <div id="setupView" class="card">
-        <div class="card-title">૧. પરીક્ષાનો અભ્યાસક્રમ પસંદ કરો</div>
-        
-        <div style="display:flex;gap:8px;">
-            <div class="form-group" style="flex:1;">
-                <label>ધોરણ (Standard)</label>
-                <select id="tpStd" class="form-control" onchange="loadUnitsForSelection()">
-                    <option value="5">ધોરણ 5</option>
-                    <option value="6" selected>ધોરણ 6</option>
-                    <option value="7">ધોરણ 7</option>
-                    <option value="8">ધોરણ 8</option>
-                    <option value="9">ધોરણ 9</option>
-                    <option value="10">ધોરણ 10</option>
-                </select>
-            </div>
-            <div class="form-group" style="flex:1;">
-                <label>સેમેસ્ટર (Semester)</label>
-                <select id="tpSem" class="form-control" onchange="loadUnitsForSelection()">
-                    <option value="1" selected>સેમેસ્ટર 1</option>
-                    <option value="2">સેમેસ્ટર 2</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>વિષય પસંદ કરો (Subject)</label>
-            <select id="tpSub" class="form-control" onchange="loadUnitsForSelection()">
-                <option value="english">અંગ્રેજી (English)</option>
-                <option value="maths">ગણિત (Maths)</option>
-                <option value="gujarati">ગુજરાતી (Gujarati)</option>
-                <option value="science">વિજ્ઞાન (Science)</option>
-                <option value="ss">સામાજિક વિજ્ઞાન (Social Science)</option>
-                <option value="hindi">હિન્દી (Hindi)</option>
-                <option value="sanskrit">સંસ્કૃત (Sanskrit)</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-                <label style="margin:0;">૨. પરીક્ષા માટે Unit / પ્રકરણ ટિક કરો:</label>
-                <label style="font-size:12px;color:#059669;cursor:pointer;margin:0;">
-                    <input type="checkbox" id="selectAllUnits" checked onchange="toggleAllUnits(this.checked)"> બધા પસંદ કરો
-                </label>
-            </div>
-            <div id="unitListContainer" class="unit-box">
-                <p style="font-size:13px;color:#64748b;text-align:center;padding:10px;">⏳ પાઠ લોડ થઈ રહ્યા છે...</p>
-            </div>
-        </div>
-
-        <div id="dbStatusText" style="font-size:11.5px;color:#059669;font-weight:700;margin-bottom:8px;"></div>
-
-        <button class="btn btn-green" onclick="generateTestPaper()">🚀 આજનું Test Paper બનાવો</button>
-    </div>
-    <!-- 2. GENERATED TEST PAPER VIEW -->
-    <div id="paperView" class="hidden">
-        <div class="paper-header">
-            <h2 id="paperTitle" style="font-size:16.5px;">ધોરણ 6 - ગણિત (સેમેસ્ટર 2)</h2>
-            <p id="paperUnitsSub" style="font-size:11.5px;color:#cbd5e1;margin-top:4px;"></p>
-        </div>
-
-        <div class="card">
-            <div class="sec-title">વિભાગ A: બહુવિકલ્પ પ્રશ્નો (MCQ — દરેકનો 1 ગુણ)</div>
-            <div id="secAContainer"></div>
-
-            <div class="sec-title">વિભાગ B: ખરા-ખોટા જણાવો (Yes / No — દરેકનો 1 ગુણ)</div>
-            <div id="secBContainer"></div>
-
-            <div class="sec-title">વિભાગ C: યોગ્ય શબ્દ વડે ખાલી જગ્યા પૂરો</div>
-            <div id="secCContainer"></div>
-
-            <div class="sec-title">વિભાગ D: એક-બે વાક્યમાં ઉત્તર લખો</div>
-            <div id="secDContainer"></div>
-
-            <div class="sec-title">વિભાગ E: મુદ્દાસર ઉત્તર લખો (લાંબા પ્રશ્નો)</div>
-            <div id="secEContainer"></div>
-
-            <button class="btn btn-blue" style="margin-top:14px;" onclick="submitTestPaper()">✅ પેપર સબમિટ કરો અને Answer Sheet જુઓ</button>
-        </div>
-    </div>
-
-    <!-- 3. RESULT & ANSWER SHEET VIEW -->
-    <div id="resultView" class="hidden">
-        <div class="score-banner">
-            <h2 style="font-size:17px;">📊 Test Paper રિઝલ્ટ અને Answer Sheet</h2>
-            <p id="objectiveScoreText" style="font-size:19px;font-weight:800;color:#fde047;margin:7px 0;">ઓબ્જેક્ટિવ સ્કોર: 0 / 20</p>
-            <p style="font-size:12px;color:#e0e7ff;">નીચે પાઠ્યપુસ્તક મુજબના સાચા જવાબો આપેલા છે.</p>
-        </div>
-
-        <div class="card" id="answerSheetContainer"></div>
-
-        <div style="display:flex;gap:10px;">
-            <button class="btn btn-green" onclick="generateTestPaper()">🔄 નવું પેપર બનાવો</button>
-            <button class="btn btn-blue" onclick="window.location.href='index.html'">🏠 હોમ પર જાઓ</button>
-        </div>
-    </div>
-</div>
-<script src="ads.js"></script>
-<script>
-    let currentUnitsData = [];
-    let generatedPaper = { mcq: [], tf: [], blanks: [], single: [], long: [] };
-    let userMcqAnswers = {};
-    let userTfAnswers = {};
-
-    // Removes "[સત્ર 1]" or "[સત્ર 2]" prefix cleanly
-    function cleanTitle(title) {
-        if (!title) return "";
-        return title.replace(/^\s*\[સત્ર\s*\d+\]\s*/i, '').trim();
-    }
-
-    window.onload = function() {
-        const params = new URLSearchParams(window.location.search);
-        const st = JSON.parse(localStorage.getItem('vs_student') || 'null');
-
-        document.getElementById('tpStd').value = params.get('std') || (st ? st.std : '6');
-        document.getElementById('tpSem').value = params.get('sem') || (st ? st.sem : '1');
-        document.getElementById('tpSub').value = params.get('sub') || 'english';
-
-        loadUnitsForSelection();
-    };
-
-    function goBack() {
-        if (!document.getElementById('paperView').classList.contains('hidden') ||
-            !document.getElementById('resultView').classList.contains('hidden')) {
-            document.getElementById('paperView').classList.add('hidden');
-            document.getElementById('resultView').classList.add('hidden');
-            document.getElementById('setupView').classList.remove('hidden');
-        } else {
-            window.location.href = 'index.html';
-        }
-    }
-
-    function loadStdScript(std, callback) {
-        const varName = `STD_${std}_DATA`;
-        if (window[varName]) { callback(window[varName]); return; }
-        const script = document.createElement('script');
-        script.src = `data/std${std}.js`;
-        script.onload = () => callback(window[varName] || null);
-        script.onerror = () => callback(null);
-        document.head.appendChild(script);
-    }
-
-    function loadUnitsForSelection() {
-        const std = document.getElementById('tpStd').value;
-        const sem = document.getElementById('tpSem').value;
-        const sub = document.getElementById('tpSub').value;
-        const container = document.getElementById('unitListContainer');
-        const statusEl = document.getElementById('dbStatusText');
-
-        container.innerHTML = `<p style="font-size:13px;color:#64748b;text-align:center;padding:10px;">⏳ ધોરણ ${std} નો અભ્યાસક્રમ લોડ થાય છે...</p>`;
-
-        loadStdScript(std, (stdData) => {
-            if (!stdData || !stdData[sub] || stdData[sub].length === 0) {
-                currentUnitsData = [];
-                container.innerHTML = `<p style="font-size:13px;color:#dc2626;text-align:center;padding:10px;">❌ ધોરણ ${std} - ${sub.toUpperCase()} નો ડેટા ઉપલબ્ધ નથી.</p>`;
-                statusEl.textContent = "";
-                return;
-            }
-
-            const semTag = `સત્ર ${sem}`;
-            let filtered = stdData[sub].filter(u => u.title && u.title.includes(semTag));
-            if (filtered.length === 0) filtered = stdData[sub];
-
-            currentUnitsData = filtered;
-            document.getElementById('selectAllUnits').checked = true;
-
-            container.innerHTML = filtered.map((u, idx) => `
-                <label class="unit-item">
-                    <input type="checkbox" class="unit-chk" value="${idx}" checked>
-                    <span>${cleanTitle(u.title)}</span>
-                </label>
-            `).join('');
-
-            const usedMcq = JSON.parse(localStorage.getItem(`vs_used_${std}_${sem}_${sub}_mcq`) || '[]');
-            const totalMcq = filtered.reduce((acc, u) => acc + (u.mcq ? u.mcq.length : 0), 0);
-            statusEl.textContent = `📊 કુલ ${totalMcq} MCQ ઉપલબ્ધ (બાકી નવા પ્રશ્નો: ${Math.max(0, totalMcq - usedMcq.length)})`;
-        });
-    }
-
-    function toggleAllUnits(checked) {
-        document.querySelectorAll('.unit-chk').forEach(cb => cb.checked = checked);
-    }
-
-    function shuffleArray(arr) {
-        const copy = [...arr];
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-    }
-
-    function pickNonRepeating(storageKey, fullPool, count) {
-        if (!fullPool || fullPool.length === 0) return [];
-        const targetCount = Math.min(count, fullPool.length);
-
-        let usedIds = JSON.parse(localStorage.getItem(storageKey) || '[]');
-        let unused = fullPool.filter(item => !usedIds.includes(item.uid));
-        let picked = [];
-
-        if (unused.length >= targetCount) {
-            picked = shuffleArray(unused).slice(0, targetCount);
-            usedIds.push(...picked.map(x => x.uid));
-        } else {
-            picked = [...shuffleArray(unused)];
-            const remainingNeeded = targetCount - picked.length;
-            usedIds = [];
-            const pickedUids = new Set(picked.map(x => x.uid));
-            const freshPool = shuffleArray(fullPool).filter(x => !pickedUids.has(x.uid));
-            const extra = freshPool.slice(0, remainingNeeded);
-            picked.push(...extra);
-            usedIds.push(...picked.map(x => x.uid));
-        }
-
-        localStorage.setItem(storageKey, JSON.stringify(usedIds));
-        return picked;
-    }
-    function generateTestPaper() {
-        const checkedBoxes = Array.from(document.querySelectorAll('.unit-chk:checked'));
-        if (checkedBoxes.length === 0) {
-            alert("કૃપા કરીને ઓછામાં ઓછો ૧ Unit / પ્રકરણ પસંદ કરો.");
-            return;
-        }
-
-        userMcqAnswers = {};
-        userTfAnswers = {};
-
-        const std = document.getElementById('tpStd').value;
-        const sem = document.getElementById('tpSem').value;
-        const sub = document.getElementById('tpSub').value;
-        const subText = document.getElementById('tpSub').options[document.getElementById('tpSub').selectedIndex].text;
-
-        // Strictly use ONLY the checked units/chapters
-        const selectedUnits = checkedBoxes.map(cb => currentUnitsData[parseInt(cb.value, 10)]);
-        const unitKey = checkedBoxes.map(cb => cb.value).join('_');
-
-        let mcqPool = [], singlePool = [], blankPool = [], longPool = [];
-
-        selectedUnits.forEach((u) => {
-            if (u.mcq) u.mcq.forEach((m, i) => mcqPool.push({ ...m, uid: `mcq_${u.title}_${i}` }));
-            if (u.single) u.single.forEach((s, i) => singlePool.push({ ...s, uid: `sng_${u.title}_${i}` }));
-            if (u.paper) {
-                u.paper.forEach((sec, sIdx) => {
-                    const isLong = sec.section.toLowerCase().includes('imp') || sec.section.includes('દાખલા') || sec.section.includes('લાંબા') || sec.section.includes('short note');
-                    sec.items.forEach((it, iIdx) => {
-                        const obj = { q: it.q, a: it.a, uid: `ppr_${u.title}_${sIdx}_${iIdx}` };
-                        if (isLong) longPool.push(obj);
-                        else blankPool.push(obj);
-                    });
-                });
-            }
-        });
-
-        const pickedMcq = pickNonRepeating(`vs_used_${std}_${sem}_${sub}_${unitKey}_mcq`, mcqPool, 10);
-
-        let tfPool = singlePool.map((item, idx) => {
-            const makeTrue = (idx % 2 === 0);
-            let statementAns = item.a;
-            if (!makeTrue && singlePool.length > 1) {
-                statementAns = singlePool[(idx + 1) % singlePool.length].a;
-            }
-            return {
-                uid: `tf_${item.uid}`,
-                q: `${item.q} ➔ જવાબ: "${statementAns}"`,
-                isTrue: makeTrue,
-                correctAns: makeTrue ? "Yes (ખરું)" : `No (ખોટું — સાચો જવાબ: ${item.a})`
-            };
-        });
-        const pickedTf = pickNonRepeating(`vs_used_${std}_${sem}_${sub}_${unitKey}_tf`, tfPool, 10);
-
-        if (blankPool.length === 0 && singlePool.length > 0) {
-            singlePool.forEach(s => blankPool.push({ uid: `blk_${s.uid}`, q: `${s.q} ➔ _______________`, a: s.a }));
-        }
-        const pickedBlanks = pickNonRepeating(`vs_used_${std}_${sem}_${sub}_${unitKey}_blk`, blankPool, 10);
-        const pickedSingle = pickNonRepeating(`vs_used_${std}_${sem}_${sub}_${unitKey}_sng`, singlePool, 10);
-        const pickedLong = pickNonRepeating(`vs_used_${std}_${sem}_${sub}_${unitKey}_lng`, longPool, 4);
-
-        generatedPaper = { mcq: pickedMcq, tf: pickedTf, blanks: pickedBlanks, single: pickedSingle, long: pickedLong };
-
-        document.getElementById('paperTitle').textContent = `ધોરણ ${std} - ${subText} (સેમેસ્ટર ${sem})`;
-        document.getElementById('paperUnitsSub').textContent = `પસંદ કરેલ પ્રકરણ: ${selectedUnits.map(u => cleanTitle(u.title)).join(' | ')}`;
-
-        renderPaperSections();
-
-        document.getElementById('setupView').classList.add('hidden');
-        document.getElementById('resultView').classList.add('hidden');
-        document.getElementById('paperView').classList.remove('hidden');
-        window.scrollTo(0, 0);
-    }
-
-    function renderPaperSections() {
-        document.getElementById('secAContainer').innerHTML = generatedPaper.mcq.map((m, idx) => `
-            <div class="q-block" id="mcqBlock_${idx}">
-                <div class="q-text">${idx + 1}. ${m.q}</div>
-                ${m.options.map((opt, oIdx) => `
-                    <div class="opt-card" id="opt_${idx}_${oIdx}" onclick="selectMcqOption(${idx}, ${oIdx})">
-                        <span class="opt-badge">(${oIdx + 1})</span>
-                        <span>${opt}</span>
-                    </div>
-                `).join('')}
-            </div>
-        `).join('');
-
-        document.getElementById('secBContainer').innerHTML = generatedPaper.tf.map((t, idx) => `
-            <div class="q-block">
-                <div class="q-text">${idx + 1}. ${t.q}</div>
-                <div class="yn-row">
-                    <div class="yn-btn" id="tf_${idx}_true" onclick="selectTfOption(${idx}, true)">✅ Yes (ખરું)</div>
-                    <div class="yn-btn" id="tf_${idx}_false" onclick="selectTfOption(${idx}, false)">❌ No (ખોટું)</div>
-                </div>
-            </div>
-        `).join('');
-
-        document.getElementById('secCContainer').innerHTML = generatedPaper.blanks.map((b, idx) => `
-            <div class="q-block">
-                <div class="q-text">${idx + 1}. ${b.q}</div>
-                <input type="text" class="form-control" style="padding:7px 10px;font-size:13px;" placeholder="જવાબ અહીં લખો...">
-            </div>
-        `).join('');
-
-        document.getElementById('secDContainer').innerHTML = generatedPaper.single.map((s, idx) => `
-            <div class="q-block">
-                <div class="q-text">${idx + 1}. ${s.q}</div>
-                <input type="text" class="form-control" style="padding:7px 10px;font-size:13px;" placeholder="એક વાક્યમાં ઉત્તર લખો...">
-            </div>
-        `).join('');
-
-        document.getElementById('secEContainer').innerHTML = generatedPaper.long.map((l, idx) => `
-            <div class="q-block">
-                <div class="q-text">${idx + 1}. ${l.q}</div>
-                <textarea class="form-control" rows="2" style="font-size:13px;" placeholder="મુદ્દાસર ઉત્તર લખો..."></textarea>
-            </div>
-        `).join('') || '<p style="font-size:13px;color:#64748b;">આ પ્રકરણમાં લાંબા પ્રશ્નો નથી.</p>';
-    }
-
-    function selectMcqOption(qIdx, optIdx) {
-        if (userMcqAnswers[qIdx] !== undefined) return;
-        userMcqAnswers[qIdx] = optIdx;
-
-        const correctIdx = generatedPaper.mcq[qIdx].ans;
-        const chosenEl = document.getElementById(`opt_${qIdx}_${optIdx}`);
-        const correctEl = document.getElementById(`opt_${qIdx}_${correctIdx}`);
-
-        if (optIdx === correctIdx) {
-            chosenEl.classList.add('opt-correct');
-        } else {
-            chosenEl.classList.add('opt-wrong');
-            if (correctEl) correctEl.classList.add('opt-correct');
-        }
-    }
-
-    function selectTfOption(qIdx, val) {
-        if (userTfAnswers[qIdx] !== undefined) return;
-        userTfAnswers[qIdx] = val;
-
-        const isCorrect = (val === generatedPaper.tf[qIdx].isTrue);
-        const chosenEl = document.getElementById(`tf_${qIdx}_${val}`);
-        const otherEl = document.getElementById(`tf_${qIdx}_${!val}`);
-
-        if (isCorrect) {
-            chosenEl.classList.add('opt-correct');
-        } else {
-            chosenEl.classList.add('opt-wrong');
-            if (otherEl) otherEl.classList.add('opt-correct');
-        }
-    }
-
-    function submitTestPaper() {
-        let score = 0;
-        const maxObj = generatedPaper.mcq.length + generatedPaper.tf.length;
-
-        generatedPaper.mcq.forEach((m, idx) => {
-            if (userMcqAnswers[idx] === m.ans) score++;
-        });
-        generatedPaper.tf.forEach((t, idx) => {
-            if (userTfAnswers[idx] === t.isTrue) score++;
-        });
-
-        let coins = parseInt(localStorage.getItem('vs_coins') || '0', 10) + 5;
-        localStorage.setItem('vs_coins', coins.toString());
-
-        if (typeof showInterstitialAd === 'function') {
-            showInterstitialAd();
-        }
-
-        document.getElementById('objectiveScoreText').textContent = `ઓબ્જેક્ટિવ સ્કોર (MCQ + Yes/No): ${score} / ${maxObj} (+5 Coins 🪙)`;
-
-        let html = `<div class="sec-title">✅ વિભાગ A: MCQ સાચા જવાબો</div>`;
-        html += generatedPaper.mcq.map((m, i) => `
-            <div class="ans-box"><strong>${i + 1}. ${m.q}</strong><br>✔ સાચો જવાબ: <b>(${m.ans + 1}) ${m.options[m.ans]}</b></div>
-        `).join('');
-
-        html += `<div class="sec-title">✅ વિભાગ B: ખરા-ખોટા (Yes/No) સાચા જવાબો</div>`;
-        html += generatedPaper.tf.map((t, i) => `
-            <div class="ans-box"><strong>${i + 1}. ${t.q}</strong><br>✔ સાચો જવાબ: <b>${t.correctAns}</b></div>
-        `).join('');
-
-        html += `<div class="sec-title">✅ વિભાગ C: ખાલી જગ્યાના સાચા જવાબો</div>`;
-        html += generatedPaper.blanks.map((b, i) => `
-            <div class="ans-box"><strong>${i + 1}. ${b.q}</strong><br>✔ જવાબ: <b>${b.a}</b></div>
-        `).join('');
-
-        html += `<div class="sec-title">✅ વિભાગ D: એક વાક્યના પ્રશ્ન-જવાબ</div>`;
-        html += generatedPaper.single.map((s, i) => `
-            <div class="ans-box"><strong>${i + 1}. ${s.q}</strong><br>✔ જવાબ: <b>${s.a}</b></div>
-        `).join('');
-
-        if (generatedPaper.long.length > 0) {
-            html += `<div class="sec-title">✅ વિભાગ E: મુદ્દાસર ઉત્તરો</div>`;
-            html += generatedPaper.long.map((l, i) => `
-                <div class="ans-box"><strong>${i + 1}. ${l.q}</strong><br>✔ ઉત્તર: <b>${l.a}</b></div>
-            `).join('');
-        }
-
-        document.getElementById('answerSheetContainer').innerHTML = html;
-        document.getElementById('paperView').classList.add('hidden');
-        document.getElementById('resultView').classList.remove('hidden');
-        window.scrollTo(0, 0);
     }
 </script>
 </body>

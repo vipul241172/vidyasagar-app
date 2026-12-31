@@ -28,7 +28,7 @@
             font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
             background-color: var(--bg);
             color: var(--text);
-            padding-bottom: 76px;
+            padding-bottom: 78px;
             min-height: 100vh;
         }
         .container {
@@ -38,7 +38,11 @@
         }
         @keyframes nameGlow {
             0%, 100% { transform: scale(1); text-shadow: 0 2px 8px rgba(253, 224, 71, 0.35); }
-            50% { transform: scale(1.04); text-shadow: 0 2px 14px rgba(253, 224, 71, 0.85); }
+            50% { transform: scale(1.04); text-shadow: 0 2px 14px rgba(253, 224, 71, 0.9); }
+        }
+        @keyframes taglinePulse {
+            0%, 100% { opacity: 0.85; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); }
         }
         @keyframes handFlash {
             0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
@@ -48,7 +52,7 @@
             from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Onboarding Screen */
+        /* Onboarding & School Registration Screen */
         #onboardingScreen {
             display: none;
             min-height: 92vh;
@@ -59,56 +63,82 @@
         .onboard-card {
             background: var(--card);
             border-radius: 20px;
-            padding: 20px 18px;
+            padding: 18px 16px;
             box-shadow: 0 10px 25px rgba(30, 58, 138, 0.14);
             border: 1px solid var(--border);
             text-align: center;
         }
         .onboard-logo-wrap {
-            width: 84px;
-            height: 84px;
+            width: 82px;
+            height: 82px;
             margin: 0 auto 8px;
             border-radius: 50%;
             overflow: hidden;
-            background: #1e3a8a;
+            background: #172554;
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 2px solid #f59e0b;
             box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
         }
         .onboard-logo-wrap img {
-            width: 108%;
-            height: 108%;
-            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             border-radius: 50%;
         }
         .brand-title {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 800;
             color: var(--primary);
         }
         .brand-sub {
-            font-size: 13px;
+            font-size: 12px;
             color: var(--muted);
-            margin-bottom: 16px;
+            margin-bottom: 12px;
+        }
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+        .auth-tab-btn {
+            padding: 8px 6px;
+            border: none;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            background: transparent;
+            color: var(--muted);
+        }
+        .auth-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
         }
         .input-group {
             text-align: left;
-            margin-bottom: 14px;
+            margin-bottom: 11px;
         }
         .input-group label {
             display: block;
             font-weight: 700;
-            font-size: 14px;
-            margin-bottom: 5px;
+            font-size: 13px;
+            margin-bottom: 4px;
             color: var(--text);
         }
         .text-input, .form-select {
             width: 100%;
-            padding: 11px 13px;
+            padding: 10px 12px;
             border: 2px solid var(--border);
-            border-radius: 12px;
-            font-size: 15px;
+            border-radius: 11px;
+            font-size: 14px;
             font-weight: 700;
             font-family: inherit;
             background: #f8fafc;
@@ -128,7 +158,7 @@
             background: linear-gradient(135deg, #172554 0%, #1e40af 100%);
             color: #ffffff;
             border-radius: 18px;
-            padding: 12px 14px;
+            padding: 11px 13px;
             margin-bottom: 10px;
             box-shadow: 0 6px 16px rgba(30, 58, 138, 0.24);
         }
@@ -138,12 +168,12 @@
             justify-content: center;
             gap: 10px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-            padding-bottom: 9px;
-            margin-bottom: 10px;
+            padding-bottom: 8px;
+            margin-bottom: 9px;
         }
         .header-logo-circle {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             overflow: hidden;
             background: #172554;
@@ -151,12 +181,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(253, 224, 71, 0.6);
         }
         .header-logo-circle img {
-            width: 112%;
-            height: 112%;
-            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             border-radius: 50%;
         }
         .hero-brand-text {
@@ -176,21 +206,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         .student-left-box {
             display: flex;
             flex-direction: column;
-            gap: 3px;
-            flex: 1;
+            gap: 2px;
+            min-width: 90px;
         }
         .namaste-label {
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 800;
             color: #fde047;
         }
         .animated-student-name {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 800;
             color: #ffffff;
             display: inline-block;
@@ -198,20 +228,43 @@
             animation: nameGlow 2.2s infinite ease-in-out;
             word-break: break-word;
         }
+        /* વચ્ચેની ખાલી જગ્યામાં એનિમેટેડ સુવિચાર અને સંસ્કૃત શ્લોક */
+        .hero-center-shlok {
+            flex: 1;
+            text-align: center;
+            padding: 6px 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed rgba(253, 224, 71, 0.45);
+            border-radius: 12px;
+            animation: taglinePulse 2.8s infinite ease-in-out;
+        }
+        .gu-tagline {
+            font-size: 11px;
+            font-weight: 800;
+            color: #fef08a;
+            line-height: 1.3;
+        }
+        .sanskrit-shlok {
+            font-size: 10px;
+            font-weight: 600;
+            color: #e0f2fe;
+            margin-top: 3px;
+            letter-spacing: 0.2px;
+        }
         .right-stack-box {
             display: flex;
             flex-direction: column;
             align-items: stretch;
-            gap: 5px;
-            min-width: 112px;
+            gap: 4px;
+            min-width: 102px;
         }
         .wallet-pill {
             background: #ffffff;
             color: var(--primary);
-            padding: 4px 10px;
-            border-radius: 10px;
+            padding: 4px 8px;
+            border-radius: 9px;
             font-weight: 800;
-            font-size: 12px;
+            font-size: 11px;
             cursor: pointer;
             text-align: center;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
@@ -219,18 +272,18 @@
         .std-pill {
             background: var(--accent);
             color: #0f172a;
-            padding: 4px 10px;
-            border-radius: 10px;
+            padding: 4px 8px;
+            border-radius: 9px;
             font-weight: 800;
-            font-size: 12px;
+            font-size: 11px;
             text-align: center;
         }
         .logout-btn {
-            background: rgba(239, 68, 68, 0.85);
+            background: rgba(239, 68, 68, 0.9);
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 4px 10px;
-            border-radius: 10px;
+            padding: 4px 8px;
+            border-radius: 9px;
             font-size: 11px;
             font-weight: 700;
             font-family: inherit;
@@ -260,36 +313,37 @@
             font-size: 16px;
             animation: handFlash 1.1s infinite ease-in-out;
         }
-        /* 8 Subjects: 2 Columns x 4 Rows Ultra-Compact Grid */
-        .subject-grid {
+        /* Free થયેલી જગ્યામાં 3 નવા આકર્ષક વિભાગ બટનો */
+        .extra-features-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 7px;
+            margin-bottom: 10px;
         }
-        .subject-label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 8px;
-            border: 1.5px solid var(--border);
-            border-radius: 9px;
+        .feature-tile-btn {
+            background: linear-gradient(135deg, #ffffff, #eff6ff);
+            border: 1.5px solid #93c5fd;
+            border-radius: 12px;
+            padding: 9px 6px;
+            text-align: center;
             cursor: pointer;
-            font-weight: 700;
-            font-size: 13px;
-            line-height: 1.2;
-            transition: all 0.15s;
-            background: #f8fafc;
+            font-family: inherit;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
+            transition: transform 0.15s;
         }
-        .subject-label input[type="radio"] {
-            accent-color: var(--primary);
-            width: 15px;
-            height: 15px;
-            flex-shrink: 0;
+        .feature-tile-btn:active {
+            transform: scale(0.96);
         }
-        .subject-label.selected {
-            border-color: var(--primary);
-            background: #eff6ff;
+        .feature-tile-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .feature-tile-label {
+            font-size: 11px;
+            font-weight: 800;
             color: var(--primary);
+            line-height: 1.25;
         }
         /* Custom Graphics Mode Selector Trigger */
         .mode-trigger-btn {
@@ -335,12 +389,12 @@
         .primary-btn:active {
             transform: scale(0.98);
         }
-        /* Graphics Mode Picker Modal Cards (Bordered & Effective) */
+        /* Graphics Mode Picker Modal Cards */
         .gfx-mode-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 62vh;
+            max-height: 60vh;
             overflow-y: auto;
             padding: 2px;
         }
@@ -353,36 +407,32 @@
             border-radius: 13px;
             background: #ffffff;
             cursor: pointer;
-            transition: all 0.15s;
         }
         .gfx-mode-item.active {
             border-color: #2563eb;
             background: linear-gradient(135deg, #eff6ff, #dbeafe);
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.16);
         }
         .gfx-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             background: #f1f5f9;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 18px;
             flex-shrink: 0;
-            border: 1px solid #e2e8f0;
         }
         .gfx-mode-item.active .gfx-icon {
             background: #2563eb;
             color: #ffffff;
-            border-color: #1d4ed8;
         }
         .gfx-text {
             flex: 1;
             text-align: left;
         }
         .gfx-title {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             color: var(--text);
         }
@@ -391,27 +441,58 @@
             color: var(--muted);
             margin-top: 2px;
         }
-        .gfx-radio-dot {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid #94a3b8;
+        /* ભાષા વિભાગ Tabs & Topic List */
+        .lang-tabs-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .lang-tab {
+            padding: 8px 4px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #f8fafc;
+            font-weight: 800;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .lang-tab.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        .format-item-btn {
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            margin-bottom: 7px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 11px;
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 13.5px;
+            font-family: inherit;
+            color: var(--text);
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            cursor: pointer;
         }
-        .gfx-mode-item.active .gfx-radio-dot {
-            border-color: #2563eb;
+        .format-display-box {
+            display: none;
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 8px;
+            font-size: 13px;
+            line-height: 1.65;
+            white-space: pre-line;
+            color: #1e293b;
         }
-        .gfx-mode-item.active .gfx-radio-dot::after {
-            content: '';
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #2563eb;
-        }
-        /* Fixed Centered Bottom Navigation Bar */
+        /* Fixed Centered Bottom Bar & Modals */
         .bottom-bar {
             position: fixed;
             bottom: 0;
@@ -429,7 +510,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 8px 12px;
-            gap: 8px;
+            gap: 6px;
         }
         .nav-item {
             background: #f8fafc;
@@ -439,7 +520,7 @@
             font-weight: 700;
             color: var(--text);
             cursor: pointer;
-            padding: 8px 10px;
+            padding: 8px 8px;
             border-radius: 10px;
             flex: 1;
             text-align: center;
@@ -448,34 +529,35 @@
             background: linear-gradient(135deg, #f59e0b, #d97706);
             color: #ffffff;
             border: none;
-            padding: 9px 12px;
+            padding: 9px 10px;
             border-radius: 10px;
             font-size: 12px;
             font-weight: 800;
             font-family: inherit;
             cursor: pointer;
             box-shadow: 0 3px 8px rgba(217, 119, 6, 0.3);
-            flex: 1.5;
+            flex: 1.4;
             text-align: center;
             white-space: nowrap;
         }
-        /* Modals */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.68);
+            background: rgba(15, 23, 42, 0.7);
             z-index: 1000;
             align-items: center;
             justify-content: center;
-            padding: 14px;
+            padding: 12px;
         }
         .modal-box {
             background: #ffffff;
             border-radius: 18px;
             padding: 16px;
-            max-width: 440px;
+            max-width: 450px;
             width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.28);
             animation: slideUp 0.2s ease;
         }
@@ -517,41 +599,91 @@
 </head>
 <body>
     <div class="container">
-        <!-- 1. ONBOARDING SCREEN (નામ + ધોરણ Dropdown + સત્ર Dropdown) -->
+        <!-- 1. ONBOARDING & SCHOOL REGISTRATION SCREEN -->
         <div id="onboardingScreen">
             <div class="onboard-card">
                 <div class="onboard-logo-wrap">
-                    <img src="logo.png" alt="VidhyaSagar Logo">
+                    <img src="icon.png" alt="VidhyaSagar Icon" id="onboardBrandImg">
                 </div>
-                <div class="brand-title">VidhyaSagar (વિદ્યાસાગર)</div>
-                <div class="brand-sub">GSEB ગુજરાતી માધ્યમ • સ્માર્ટ અભ્યાસ એપ<br>✨ By : Vipul Chauhan</div>
+                <div class="brand-title" id="onboardBrandTitle">VidhyaSagar (વિદ્યાસાગર)</div>
+                <div class="brand-sub" id="onboardBrandSub">GSEB ગુજરાતી માધ્યમ • સ્માર્ટ અભ્યાસ એપ<br>✨ By : Vipul Chauhan</div>
 
-                <div class="input-group">
-                    <label for="studentNameInput">✍ વિદ્યાર્થીનું નામ લખો:</label>
-                    <input type="text" id="studentNameInput" class="text-input" placeholder="દા.ત. આરવ પટેલ">
-                </div>
-
-                <div class="input-group">
-                    <label for="onboardStdSelect">📚 તમારું ધોરણ પસંદ કરો:</label>
-                    <select id="onboardStdSelect" class="form-select">
-                        <option value="5">ધોરણ 5</option>
-                        <option value="6" selected>ધોરણ 6</option>
-                        <option value="7">ધોરણ 7</option>
-                        <option value="8">ધોરણ 8</option>
-                        <option value="9">ધોરણ 9</option>
-                        <option value="10">ધોરણ 10</option>
-                    </select>
+                <!-- 2 Tabs: વિદ્યાર્થી લોગિન vs શાળા રજીસ્ટ્રેશન -->
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab-btn active" id="tabStudentBtn" onclick="switchAuthTab('student')">
+                        🎓 વિદ્યાર્થી લોગિન
+                    </button>
+                    <button type="button" class="auth-tab-btn" id="tabSchoolBtn" onclick="switchAuthTab('school')">
+                        🏫 શાળા રજીસ્ટ્રેશન
+                    </button>
                 </div>
 
-                <div class="input-group">
-                    <label for="onboardSemSelect">📘 સત્ર પસંદ કરો (Default Semester):</label>
-                    <select id="onboardSemSelect" class="form-select">
-                        <option value="sem1" selected>સત્ર 1 (પ્રથમ સત્ર)</option>
-                        <option value="sem2">સત્ર 2 (દ્વિતીય સત્ર)</option>
-                    </select>
+                <!-- TAB A: વિદ્યાર્થી લોગિન ફોર્મ -->
+                <div id="studentLoginForm">
+                    <div class="input-group">
+                        <label for="studentNameInput">✍ વિદ્યાર્થીનું નામ લખો:</label>
+                        <input type="text" id="studentNameInput" class="text-input" placeholder="દા.ત. આરવ પટેલ">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="onboardStdSelect">📚 તમારું ધોરણ પસંદ કરો:</label>
+                        <select id="onboardStdSelect" class="form-select">
+                            <option value="5">ધોરણ 5</option>
+                            <option value="6" selected>ધોરણ 6</option>
+                            <option value="7">ધોરણ 7</option>
+                            <option value="8">ધોરણ 8</option>
+                            <option value="9">ધોરણ 9</option>
+                            <option value="10">ધોરણ 10</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="onboardSemSelect">📘 સત્ર પસંદ કરો (Default Semester):</label>
+                        <select id="onboardSemSelect" class="form-select">
+                            <option value="sem1" selected>સત્ર 1 (પ્રથમ સત્ર)</option>
+                            <option value="sem2">સત્ર 2 (દ્વિતીય સત્ર)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="studentSchoolCodeInput">🏫 શાળાનો Unique ID (Optional - હોય તો જ લખો):</label>
+                        <input type="text" id="studentSchoolCodeInput" class="text-input" placeholder="દા.ત. SARA-4829 (ખાલી રાખશો તો VidhyaSagar ખુલશે)" style="text-transform: uppercase;">
+                    </div>
+
+                    <button type="button" class="primary-btn" onclick="completeOnboarding()">🚀 અભ્યાસ શરૂ કરો</button>
                 </div>
 
-                <button type="button" class="primary-btn" onclick="completeOnboarding()">🚀 અભ્યાસ શરૂ કરો</button>
+                <!-- TAB B: શાળા રજીસ્ટ્રેશન ફોર્મ -->
+                <div id="schoolRegForm" style="display: none;">
+                    <div class="input-group">
+                        <label for="regSchoolName">🏫 શાળાનું પૂરું નામ:</label>
+                        <input type="text" id="regSchoolName" class="text-input" placeholder="દા.ત. શ્રી સરસ્વતી વિદ્યામંદિર">
+                    </div>
+                    <div class="input-group">
+                        <label for="regSchoolAddress">📍 શાળાનું સરનામું:</label>
+                        <input type="text" id="regSchoolAddress" class="text-input" placeholder="ગામ/શહેર, જિલ્લો">
+                    </div>
+                    <div class="input-group">
+                        <label for="regSchoolContact">📞 સંપર્ક નંબર / ઈમેલ:</label>
+                        <input type="text" id="regSchoolContact" class="text-input" placeholder="મોબાઈલ નંબર અથવા ઈમેલ">
+                    </div>
+                    <div class="input-group">
+                        <label for="regSchoolAbout">ℹ️ શાળા વિશે (About School):</label>
+                        <input type="text" id="regSchoolAbout" class="text-input" placeholder="શાળાની વિશેષતા લખો">
+                    </div>
+                    <div class="input-group">
+                        <label for="regSchoolPass">🔑 શાળા Admin પાસવર્ડ:</label>
+                        <input type="password" id="regSchoolPass" class="text-input" placeholder="પાસવર્ડ સેટ કરો">
+                    </div>
+                    <div class="input-group">
+                        <label for="regSchoolLogo">🖼️ શાળાનો લોગો અપલોડ કરો (Optional):</label>
+                        <input type="file" id="regSchoolLogo" class="text-input" accept="image/*" onchange="handleSchoolLogoUpload(event)">
+                    </div>
+
+                    <button type="button" class="primary-btn" style="background: linear-gradient(135deg, #047857, #10b981);" onclick="registerNewSchool()">
+                        ✅ શાળા રજીસ્ટર કરો અને Unique ID મેળવો
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -561,11 +693,11 @@
             <div class="hero-header">
                 <div class="hero-top">
                     <div class="header-logo-circle">
-                        <img src="logo.png" alt="VidhyaSagar Logo">
+                        <img src="icon.png" alt="Logo" id="headerBrandLogo">
                     </div>
                     <div class="hero-brand-text">
-                        <div class="hero-brand">VidhyaSagar (વિદ્યાસાગર)</div>
-                        <div class="hero-author">✨ By : Vipul Chauhan</div>
+                        <div class="hero-brand" id="headerBrandTitle">VidhyaSagar (વિદ્યાસાગર)</div>
+                        <div class="hero-author" id="headerBrandSub">✨ By : Vipul Chauhan</div>
                     </div>
                 </div>
 
@@ -574,6 +706,12 @@
                     <div class="student-left-box">
                         <span class="namaste-label">નમસ્તે!</span>
                         <span class="animated-student-name" id="displayStudentName">વિદ્યાર્થી</span>
+                    </div>
+
+                    <!-- વચ્ચે: એનિમેટેડ ગુજરાતી સુવિચાર અને સંસ્કૃત શ્લોક -->
+                    <div class="hero-center-shlok">
+                        <div class="gu-tagline">✨ વિદ્યા વિનયેન શોભતે ✨<br>જ્ઞાન એ જ સાચું ધન છે!</div>
+                        <div class="sanskrit-shlok">॥ सा विद्या या विमुक्तये ॥</div>
                     </div>
 
                     <!-- જમણી બાજુ: Wallet, ધોરણ અને Logout એકબીજાની નીચે -->
@@ -586,47 +724,40 @@
                     </div>
                 </div>
             </div>
-
-            <!-- 1. 8 Subjects Grid (2 Columns x 4 Rows - Ultra Compact) -->
+            <!-- 1. Subject Dropdown (જગ્યા બચાવવા માટે Dropdown) -->
             <div class="section-card">
                 <div class="section-title">📚 વિષય પસંદ કરો (<span id="activeSemTag" style="color:var(--accent);">સત્ર 1</span>)</div>
-                <div class="subject-grid">
-                    <label class="subject-label selected" id="lbl_english" onclick="selectSubject('english')">
-                        <input type="radio" name="subject" value="english" checked>
-                        <span>🔤 English</span>
-                    </label>
-                    <label class="subject-label" id="lbl_maths" onclick="selectSubject('maths')">
-                        <input type="radio" name="subject" value="maths">
-                        <span>📐 ગણિત</span>
-                    </label>
-                    <label class="subject-label" id="lbl_science" onclick="selectSubject('science')">
-                        <input type="radio" name="subject" value="science">
-                        <span>🔬 વિજ્ઞાન</span>
-                    </label>
-                    <label class="subject-label" id="lbl_ss" onclick="selectSubject('ss')">
-                        <input type="radio" name="subject" value="ss">
-                        <span>🌍 સામાજિક વિજ્ઞાન</span>
-                    </label>
-                    <label class="subject-label" id="lbl_gujarati" onclick="selectSubject('gujarati')">
-                        <input type="radio" name="subject" value="gujarati">
-                        <span>📖 ગુજરાતી</span>
-                    </label>
-                    <label class="subject-label" id="lbl_hindi" onclick="selectSubject('hindi')">
-                        <input type="radio" name="subject" value="hindi">
-                        <span>🇮🇳 હિન્દી</span>
-                    </label>
-                    <label class="subject-label" id="lbl_sanskrit" onclick="selectSubject('sanskrit')">
-                        <input type="radio" name="subject" value="sanskrit">
-                        <span>🕉️ સંસ્કૃત</span>
-                    </label>
-                    <label class="subject-label" id="lbl_computer" onclick="selectSubject('computer')">
-                        <input type="radio" name="subject" value="computer">
-                        <span>💻 કમ્પ્યુટર</span>
-                    </label>
-                </div>
+                <select id="subjectSelect" class="form-select" onchange="onSubjectDropdownChange()">
+                    <option value="english" selected>🔤 English (અંગ્રેજી)</option>
+                    <option value="maths">📐 ગણિત (Maths)</option>
+                    <option value="science">🔬 વિજ્ઞાન (Science)</option>
+                    <option value="ss">🌍 સામાજિક વિજ્ઞાન (Social Science)</option>
+                    <option value="gujarati">📖 ગુજરાતી (Gujarati)</option>
+                    <option value="hindi">🇮🇳 હિન્દી (Hindi)</option>
+                    <option value="sanskrit">🕉️ સંસ્કૃત (Sanskrit)</option>
+                    <option value="computer">💻 કમ્પ્યુટર (Computer)</option>
+                </select>
             </div>
 
-            <!-- 2. અભ્યાસ, બોર્ડ પેપર અને ચેલેન્જ મોડ (Flash Hand Icon સાથે) -->
+            <!-- 2. ફ્રી થયેલી જગ્યામાં 3 નવા આકર્ષક વિભાગો -->
+            <div class="extra-features-grid">
+                <button type="button" class="feature-tile-btn" onclick="openBhashaModal()">
+                    <span class="feature-tile-icon">✍️</span>
+                    <span class="feature-tile-label">ભાષા વિભાગ<br><small style="color:#64748b;">નિબંધ/પત્ર/અહેવાલ</small></span>
+                </button>
+
+                <button type="button" class="feature-tile-btn" onclick="openCircularModal()">
+                    <span class="feature-tile-icon">📢</span>
+                    <span class="feature-tile-label">તાજેતરની માહિતી<br><small style="color:#64748b;">ટાઈમટેબલ / પરિપત્ર</small></span>
+                </button>
+
+                <button type="button" class="feature-tile-btn" onclick="openOtherSectionModal()">
+                    <span class="feature-tile-icon">🗂️</span>
+                    <span class="feature-tile-label">અન્ય વિભાગ<br><small style="color:#64748b;">શાળા / અમારા વિશે</small></span>
+                </button>
+            </div>
+
+            <!-- 3. અભ્યાસ, બોર્ડ પેપર અને ચેલેન્જ મોડ (Flash Hand Icon સાથે) -->
             <div class="section-card">
                 <div class="section-title">
                     <span>🎯 અભ્યાસ, બોર્ડ પેપર અને ચેલેન્જ મોડ</span>
@@ -658,7 +789,7 @@
         </div>
     </div>
 
-    <!-- Graphics Mode Picker Modal (Bordered & Effective) -->
+    <!-- Graphics Mode Picker Modal -->
     <div id="modePickerModal" class="modal-overlay" onclick="if(event.target===this) closeModePickerModal()">
         <div class="modal-box">
             <h3>🎯 અભ્યાસ અને પરીક્ષાનો પ્રકાર પસંદ કરો</h3>
@@ -669,7 +800,6 @@
                         <div class="gfx-title">MCQ Quiz (પાઠ મુજબ ક્વિઝ)</div>
                         <div class="gfx-sub">દરેક સાચા જવાબ પર +2 Study Points</div>
                     </div>
-                    <div class="gfx-radio-dot"></div>
                 </div>
 
                 <div class="gfx-mode-item" data-mode="rapid" onclick="chooseGraphicsMode('rapid', this)">
@@ -678,16 +808,14 @@
                         <div class="gfx-title">૬૦ સેકન્ડ ઝડપી ચેલેન્જ (ટાઈમર ગેમ)</div>
                         <div class="gfx-sub">સતત ૩ સાચા જવાબ પર ડબલ પોઈન્ટ્સ!</div>
                     </div>
-                    <div class="gfx-radio-dot"></div>
                 </div>
 
                 <div class="gfx-mode-item" data-mode="all_paper" onclick="chooseGraphicsMode('all_paper', this)">
                     <div class="gfx-icon">📋</div>
                     <div class="gfx-text">
                         <div class="gfx-title">સંપૂર્ણ સત્રનું સ્માર્ટ બોર્ડ પેપર</div>
-                        <div class="gfx-sub">બધા પાઠના પ્રશ્નોનું રેન્ડમ રિવિઝન પેપર</div>
+                        <div class="gfx-sub">બધા પાઠના પ્રશ્નોનું રિવિઝન પેપર</div>
                     </div>
-                    <div class="gfx-radio-dot"></div>
                 </div>
 
                 <div class="gfx-mode-item" data-mode="single" onclick="chooseGraphicsMode('single', this)">
@@ -696,7 +824,6 @@
                         <div class="gfx-title">એક વાક્યમાં પ્રશ્ન-જવાબ</div>
                         <div class="gfx-sub">દરેક પાઠના ટૂંકા પ્રશ્નો અને જવાબ</div>
                     </div>
-                    <div class="gfx-radio-dot"></div>
                 </div>
 
                 <div class="gfx-mode-item" data-mode="paper" onclick="chooseGraphicsMode('paper', this)">
@@ -705,7 +832,6 @@
                         <div class="gfx-title">પાઠ મુજબ બોર્ડ પેપર સોલ્યુશન</div>
                         <div class="gfx-sub">ખાલી જગ્યા, ખરા-ખોટા અને પ્રશ્નોનું સોલ્યુશન</div>
                     </div>
-                    <div class="gfx-radio-dot"></div>
                 </div>
 
                 <div class="gfx-mode-item" data-mode="imp" onclick="chooseGraphicsMode('imp', this)">
@@ -714,7 +840,6 @@
                         <div class="gfx-title">પરીક્ષા માટે ખાસ મહત્વના (IMP) પ્રશ્નો</div>
                         <div class="gfx-sub">વાર્ષિક પરીક્ષા માટે અગત્યના લાંબા પ્રશ્નો</div>
                     </div>
-                    <div class="gfx-radio-dot"></div>
                 </div>
 
                 <div class="gfx-mode-item" id="gfx_supp_item" data-mode="supp" onclick="chooseGraphicsMode('supp', this)">
@@ -723,14 +848,13 @@
                         <div class="gfx-title">પૂરક વાચન સોલ્યુશન</div>
                         <div class="gfx-sub">પૂરક વાચનના તમામ પાઠનું સંપૂર્ણ સોલ્યુશન</div>
                     </div>
-                    <div class="gfx-radio-dot"></div>
                 </div>
             </div>
             <button type="button" class="close-modal-btn" onclick="closeModePickerModal()">બંધ કરો</button>
         </div>
     </div>
 
-    <!-- Wallet Modal -->
+    <!-- Wallet Modal (500 / 1000 / 1500 Points Certificate સૂચના સાથે) -->
     <div id="walletModal" class="modal-overlay" onclick="if(event.target===this) closeWalletModal()">
         <div class="modal-box">
             <h3>👛 VidhyaSagar Study Coins</h3>
@@ -739,9 +863,9 @@
                 આજની Bonus Ad: <strong id="dailyAdCount">0</strong> / 5 વપરાઈ ગઈ છે
             </p>
             <ul class="modal-list">
+                <li><strong>🛡️ વિશેષ સર્ટિફિકેટ (Certificate):</strong> તમારા વોલેટમાં <strong>500 Points</strong> ભેગા થતા તમને શાળાના નામ અને ફોટા સાથેનું <strong>શાનદાર સર્ટિફિકેટ</strong> મળશે! (1000 Pts પર <em>Excellent</em> અને 1500 Pts પર <em>Very Very Excellent</em> એવોર્ડ મળશે).</li>
                 <li><strong>💡 50-50 Hint:</strong> 2 ખોટા વિકલ્પ દૂર કરવા (<strong>5 Points</strong>)</li>
                 <li><strong>🌐 ગુજરાતી અર્થ:</strong> અંગ્રેજી પ્રશ્ન/જવાબનું ગુજરાતી (<strong>5 Points</strong>)</li>
-                <li><strong>🏆 Points કમાણી:</strong> દરેક સાચા જવાબ પર <strong>+2 Points</strong> અને Ad પર <strong>+5 Points</strong>.</li>
             </ul>
             <button type="button" class="primary-btn" onclick="watchBonusAd()">🎬 Ad જુઓ અને +5 Points મેળવો</button>
             <button type="button" class="close-modal-btn" onclick="closeWalletModal()">બંધ કરો</button>
@@ -755,12 +879,69 @@
             <ul class="modal-list">
                 <li><strong>1️⃣</strong> શરૂઆતમાં પસંદ કરેલ ધોરણ અને સત્ર કાયમ સેવ રહેશે. બદલવા માટે Logout કરો.</li>
                 <li><strong>2️⃣</strong> ક્વિઝમાં દરેક સાચા જવાબ પર <strong>+2 Points</strong> મળશે.</li>
-                <li><strong>3️⃣</strong> Points થી <strong>💡 50-50</strong> અને <strong>🌐 ગુજરાતી અર્થ</strong> અનલોક થશે.</li>
+                <li><strong>3️⃣ 🛡️ સર્ટિફિકેટ:</strong> <strong>500, 1000 અને 1500 Points</strong> ભેગા થતા તમે તમારું ડિજિટલ પ્રશંસા સર્ટિફિકેટ ડાઉનલોડ કરી શકશો.</li>
             </ul>
             <button type="button" class="close-modal-btn" onclick="closeHelpModal()">સમજાઈ ગયું ✅</button>
         </div>
     </div>
 
+    <!-- ✍️ ભાષા વિભાગ Modal (ગુજરાતી, English, हिन्दी) -->
+    <div id="bhashaModal" class="modal-overlay" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-box">
+            <h3>✍️ ભાષા વિભાગ (લેખન કૌશલ્ય)</h3>
+            <div class="lang-tabs-row">
+                <button type="button" class="lang-tab active" id="ltab_gu" onclick="selectBhashaLang('gu')">ગુજરાતી</button>
+                <button type="button" class="lang-tab" id="ltab_en" onclick="selectBhashaLang('en')">English</button>
+                <button type="button" class="lang-tab" id="ltab_hi" onclick="selectBhashaLang('hi')">हिन्दी</button>
+            </div>
+
+            <div id="bhashaTopicList"></div>
+            <div id="bhashaFormatDisplay" class="format-display-box"></div>
+
+            <button type="button" class="close-modal-btn" onclick="document.getElementById('bhashaModal').style.display='none'">બંધ કરો</button>
+        </div>
+    </div>
+
+    <!-- 📢 તાજેતરની માહિતી / પરીક્ષા ટાઈમટેબલ / પરિપત્ર Modal -->
+    <div id="circularModal" class="modal-overlay" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-box">
+            <h3>📢 તાજેતરની માહિતી • ટાઈમટેબલ • પરિપત્ર</h3>
+            <div id="schoolNoticeBox" style="display:none; background:#eff6ff; border:1.5px solid #3b82f6; border-radius:12px; padding:10px; margin-bottom:10px; font-size:13px;"></div>
+            <ul class="modal-list">
+                <li><strong>📅 પરીક્ષા ટાઈમટેબલ:</strong> સત્રાંત અને વાર્ષિક પરીક્ષાનું ટાઈમટેબલ શાળાની સૂચના મુજબ રહેશે. દરેક વિષયના Smart Full-Semester Paper થી રોજ મહાવરો કરો.</li>
+                <li><strong>📜 GSEB પરિપત્ર:</strong> ધોરણ 5 થી 8 માં એકમ કસોટી (Periodic Assessment Test) અને સત્રાંત પરીક્ષાના નવા માળખા મુજબ હેતુલક્ષી (MCQ) અને ટૂંકા પ્રશ્નો પર વિશેષ ભાર મૂકવામાં આવ્યો છે.</li>
+                <li><strong>🏆 વિદ્યાર્થી સૂચના:</strong> દરેક વિદ્યાર્થીએ રોજ ઓછામાં ઓછા 1 પાઠની ક્વિઝ પૂર્ણ કરી 500 Study Points નું સર્ટિફિકેટ હાંસલ કરવું.</li>
+            </ul>
+            <button type="button" class="close-modal-btn" onclick="document.getElementById('circularModal').style.display='none'">બંધ કરો</button>
+        </div>
+    </div>
+
+    <!-- 🗂️ અન્ય વિભાગ (About Us, Contact Us, Privacy Policy & School Info) -->
+    <div id="otherSectionModal" class="modal-overlay" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-box">
+            <h3>🗂️ અન્ય વિભાગ અને અમારી માહિતી</h3>
+
+            <div id="activeSchoolInfoCard" style="display:none; background:#ecfdf5; border:1.5px solid #10b981; border-radius:12px; padding:10px; margin-bottom:10px; font-size:13px; line-height:1.5;"></div>
+
+            <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:11px; margin-bottom:8px; font-size:12.5px; line-height:1.6;">
+                <p style="font-weight:800; color:var(--primary); margin-bottom:3px;">ℹ️ અમારા વિશે (About Us):</p>
+                <p><strong>VidhyaSagar (વિદ્યાસાગર)</strong> એ GSEB ગુજરાતી માધ્યમના ધોરણ 5 થી 10 ના વિદ્યાર્થીઓ માટે તૈયાર કરાયેલ ડિજિટલ અભ્યાસ એપ્લિકેશન છે. નિર્માતા: <strong>Vipul Chauhan</strong>.</p>
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:11px; margin-bottom:8px; font-size:12.5px; line-height:1.6;">
+                <p style="font-weight:800; color:var(--primary); margin-bottom:3px;">📞 સંપર્ક કરો (Contact Us):</p>
+                <p>શાળા રજીસ્ટ્રેશન, અભ્યાસક્રમ સૂચન અથવા ટેકનિકલ સહાય માટે સંપર્ક કરો:<br>
+                📧 Email: <strong>vidhyasagar.edu@gmail.com</strong></p>
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:11px; font-size:12px; line-height:1.55;">
+                <p style="font-weight:800; color:var(--primary); margin-bottom:3px;">🔒 પ્રાઈવસી પોલિસી (Privacy Policy - Google Play Policy):</p>
+                <p>આ એપ્લિકેશન વિદ્યાર્થીઓના શૈક્ષણિક હેતુ માટે છે. વિદ્યાર્થીનું નામ, ધોરણ અને Study Points સુરક્ષિત રીતે ડિવાઇસમાં સ્ટોર થાય છે અને કોઈ તૃતીય પક્ષ (Third Party) ને વેચવામાં આવતા નથી. જાહેરાતો Google AdMob ની Child-Safe નીતિ મુજબ દર્શાવવામાં આવે છે.</p>
+            </div>
+
+            <button type="button" class="close-modal-btn" onclick="document.getElementById('otherSectionModal').style.display='none'">બંધ કરો</button>
+        </div>
+    </div>
 
     <!-- AdMob, SoundFX & Student+Std Wallet Logic -->
     <script src="ads.js"></script>
@@ -768,6 +949,7 @@
     <script>
         let currentSubject = 'english';
         let currentMode = 'mcq';
+        let tempSchoolLogoDataUrl = '';
 
         const modeLabels = {
             mcq: '✅ MCQ Quiz (પાઠ મુજબ ક્વિઝ)',
@@ -789,6 +971,65 @@
             supp: '📖 પૂરક વાચન (Supplementary Reading) ના તમામ પાઠનું સંપૂર્ણ સોલ્યુશન.'
         };
 
+        // શાળા રજીસ્ટ્રેશન vs વિદ્યાર્થી લોગિન ટેબ
+        function switchAuthTab(tab) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            document.getElementById('tabStudentBtn').classList.toggle('active', tab === 'student');
+            document.getElementById('tabSchoolBtn').classList.toggle('active', tab === 'school');
+            document.getElementById('studentLoginForm').style.display = (tab === 'student') ? 'block' : 'none';
+            document.getElementById('schoolRegForm').style.display = (tab === 'school') ? 'block' : 'none';
+        }
+
+        function handleSchoolLogoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                tempSchoolLogoDataUrl = e.target.result;
+                document.getElementById('onboardBrandImg').src = tempSchoolLogoDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function registerNewSchool() {
+            const sName = document.getElementById('regSchoolName').value.trim();
+            const sAddr = document.getElementById('regSchoolAddress').value.trim();
+            const sContact = document.getElementById('regSchoolContact').value.trim();
+            const sAbout = document.getElementById('regSchoolAbout').value.trim();
+            const sPass = document.getElementById('regSchoolPass').value.trim();
+
+            if (!sName || !sAddr || !sPass) {
+                alert('⚠️ કૃપા કરીને શાળાનું નામ, સરનામું અને પાસવર્ડ અવશ્ય લખો!');
+                return;
+            }
+
+            // શાળાના નામના અક્ષરો + 4 અંકનો Unique School Code જનરેટ કરવો
+            const cleanAlpha = sName.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+            const prefix = (cleanAlpha.length >= 4) ? cleanAlpha.substring(0, 4) : 'SCHL';
+            const randDigits = Math.floor(1000 + Math.random() * 9000);
+            const uniqueCode = `${prefix}-${randDigits}`;
+
+            const schoolRecord = {
+                code: uniqueCode,
+                name: sName,
+                address: sAddr,
+                contact: sContact,
+                about: sAbout,
+                password: sPass,
+                logo: tempSchoolLogoDataUrl || 'icon.png'
+            };
+
+            const allSchools = JSON.parse(localStorage.getItem('vidhyasagar_schools_db') || '{}');
+            allSchools[uniqueCode] = schoolRecord;
+            localStorage.setItem('vidhyasagar_schools_db', JSON.stringify(allSchools));
+
+            if (typeof SoundFX !== 'undefined') SoundFX.coin();
+            alert(`🎉 શાળાનું રજીસ્ટ્રેશન સફળ રહ્યું!\n\n🏫 શાળા: ${sName}\n🔑 તમારો Unique School ID: ${uniqueCode}\n\nઆ ID તમારા વિદ્યાર્થીઓને આપો જેથી તેઓ શાળાના નામ અને લોગો સાથે લોગિન કરી શકે!`);
+
+            switchAuthTab('student');
+            document.getElementById('studentSchoolCodeInput').value = uniqueCode;
+        }
+
         function completeOnboarding() {
             const nameInput = document.getElementById('studentNameInput').value.trim();
             if (!nameInput) {
@@ -797,6 +1038,18 @@
             }
             const stdVal = parseInt(document.getElementById('onboardStdSelect').value, 10) || 6;
             const semVal = document.getElementById('onboardSemSelect').value || 'sem1';
+            const enteredCode = document.getElementById('studentSchoolCodeInput').value.trim().toUpperCase();
+
+            let activeSchool = null;
+            if (enteredCode) {
+                const allSchools = JSON.parse(localStorage.getItem('vidhyasagar_schools_db') || '{}');
+                if (allSchools[enteredCode]) {
+                    activeSchool = allSchools[enteredCode];
+                } else {
+                    alert('⚠️ દાખલ કરેલ School Unique ID મળ્યો નથી! કૃપા કરીને સાચો ID લખો અથવા ખાલી રાખીને VidhyaSagar શરૂ કરો.');
+                    return;
+                }
+            }
 
             if (typeof SoundFX !== 'undefined') SoundFX.coin();
             if (typeof saveStudentProfile === 'function') {
@@ -808,7 +1061,133 @@
                 }));
             }
             localStorage.setItem('vidhyasagar_default_sem', semVal);
+
+            if (activeSchool) {
+                localStorage.setItem('vidhyasagar_active_school', JSON.stringify(activeSchool));
+            } else {
+                localStorage.removeItem('vidhyasagar_active_school');
+            }
+
             initHomeDashboard();
+        }
+        // ✍️ ભાષા વિભાગ ડેટા (ગુજરાતી, English, हिन्दी)
+        const bhashaFormatsData = {
+            gu: [
+                {
+                    title: '📰 અહેવાલ લેખન (Report Writing)',
+                    text: '📌 અહેવાલ લેખનનું માળખું:\n\n૧. શીર્ષક: (આકર્ષક અને ટૂંકું શીર્ષક લખવું)\n૨. સ્થળ અને તારીખ: દા.ત. રાણપર, તા. ૩૧/૧૨/૨૦૨૬\n૩. પ્રારંભ: અમારી શાળામાં [તારીખ] ના રોજ [કાર્યક્રમનું નામ] ખૂબ જ ઉત્સાહપૂર્વક ઉજવવામાં આવ્યો.\n૪. મુખ્ય વિગત: કાર્યક્રમની શરૂઆત પ્રાર્થના અને દીપ પ્રાગટ્યથી થઈ. મુખ્ય મહેમાન અને આચાર્યશ્રીએ પ્રેરક ઉદ્બોધન કર્યું.\n૫. સમાપન: અંતે આભારવિધિ અને રાષ્ટ્રગીત સાથે કાર્યક્રમ પૂર્ણ થયો.'
+                },
+                {
+                    title: '💡 વિચાર વિસ્તાર (Expansion of Idea)',
+                    text: '📌 વિચાર વિસ્તારનું માળખું:\n\n૧. પ્રસ્તાવના: આપેલી પંક્તિનો મૂળ અર્થ અને ભાવ સ્પષ્ટ કરવો.\n૨. સમજૂતી અને દ્રષ્ટાંત: જીવનના ઉદાહરણો અથવા મહાપુરુષોના પ્રસંગો દ્વારા વિચાર સમજાવવો.\n૩. બોધ: આ પંક્તિ આપણને જીવનમાં શું શીખવે છે તે લખી સમાપન કરવું.\n\nઉદાહરણ: "સિદ્ધિ તેને જઈ વરે, જે પરસેવે ન્હાય" — સખત પરિશ્રમ વિના સફળતા મળતી નથી.'
+                },
+                {
+                    title: '✉️ પત્ર લેખન (Letter Writing)',
+                    text: '📌 અનૌપચારિક પત્રનું માળખું:\n\n[પત્ર લખનારનું સરનામું]\nતારીખ: ૩૧/૧૨/૨૦૨૬\n\nપ્રિય મિત્ર / પૂજ્ય પિતાજી,\nસાદર પ્રણામ / સપ્રેમ નમસ્કાર.\n\n[પત્રનો મુખ્ય વિષય — કુશળમંગળ પૂછીને મુખ્ય વાત લખવી]\n\nવડીલોને પ્રણામ અને નાનાઓને વહાલ.\nલિ. તારો/તમારો સ્નેહી,\n[તમારું નામ]'
+                },
+                {
+                    title: '📝 નિબંધ લેખન (Essay Writing)',
+                    text: '📌 નિબંધ લેખનના મુદ્દા:\n\n૧. પ્રસ્તાવના (વિષયનો પરિચય)\n૨. વિષયનું મહત્વ અને ફાયદા\n૩. વર્તમાન પરિસ્થિતિ / ઉદાહરણો\n૪. આપણી ફરજ / ઉપાયો\n૫. ઉપસંહાર (સારાંશ)'
+                }
+            ],
+            en: [
+                {
+                    title: '📰 Report Writing Format',
+                    text: '📌 Report Writing Structure:\n\n1. Heading / Title (In Capital Letters)\n2. Place & Date: e.g., Ranpar, 31st December 2026\n3. Introduction: What happened, when, and where.\n4. Body Paragraph: Main highlights, chief guest speech, and student activities.\n5. Conclusion: Vote of thanks and National Anthem.'
+                },
+                {
+                    title: '💡 Expansion of Idea Format',
+                    text: '📌 Expansion of Idea Structure:\n\n1. Meaning of the Proverb: Explain the literal and deeper meaning.\n2. Examples: Give real-life examples or moral stories.\n3. Conclusion: Summarize the moral lesson for students.\n\nExample: "Where there is a will, there is a way."'
+                },
+                {
+                    title: '✉️ Letter / Application Format',
+                    text: '📌 Application to Principal:\n\nTo,\nThe Principal,\n[School Name],\n[City/Village].\n\nDate: 31/12/2026\nSubject: Application for two days leave.\n\nRespected Sir/Madam,\nWith due respect, I state that I am a student of Std [X]. Kindly grant me leave for two days.\n\nThanking you.\nYours obediently,\n[Student Name]'
+                },
+                {
+                    title: '📝 Essay Writing Format',
+                    text: '📌 Essay Writing Outline:\n\n1. Introduction (Define the topic)\n2. Importance & Advantages\n3. Examples in Daily Life\n4. Conclusion (Final message)'
+                }
+            ],
+            hi: [
+                {
+                    title: '📰 प्रतिवेदन (अहेवाल) लेखन',
+                    text: '📌 प्रतिवेदन लेखन का प्रारूप:\n\n१. शीर्षक: (संक्षिप्त और आकर्षक शीर्षक)\n२. स्थान और दिनांक: दि. ३१/૧૨/२०२६\n३. प्रारंभ: विद्यालय में आयोजित कार्यक्रम का परिचय।\n४. मुख्य विवरण: कार्यक्रम की मुख्य गतिविधियाँ और अतिथि संदेश।\n५. समापन: धन्यवाद ज्ञापन और राष्ट्रगान।'
+                },
+                {
+                    title: '💡 विचार विस्तार (भावार्थ)',
+                    text: '📌 विचार विस्तार का प्रारूप:\n\n१. पंक्ति का सरल अर्थ स्पष्ट करें।\n२. उदाहरण और महापुरुषों के प्रसंग द्वारा विचार समझाएँ।\n३. अंत में जीवनोपयोगी शिक्षा लिखें।'
+                },
+                {
+                    title: '✉️ पत्र लेखन (प्रार्थना पत्र)',
+                    text: '📌 प्रधानाचार्य को प्रार्थना पत्र:\n\nसेवा में,\nश्रीमान प्रधानाचार्य महोदय,\n[विद्यालय का नाम]\n\nविषय: दो दिन के अवकाश हेतु प्रार्थना पत्र।\n\nमहोदय,\nसविनय निवेदन है कि मुझे आवश्यक कार्य होने के कारण दो दिन का अवकाश प्रदान करने की कृपा करें।\n\nआपका आज्ञाकारी शिष्य,\n[विद्यार्थी का नाम]'
+                },
+                {
+                    title: '📝 निबंध लेखन',
+                    text: '📌 निबंध लेखन की रूपरेखा:\n\n१. प्रस्तावना\n२. विषय का महत्व और लाभ\n३. वर्तमान स्थिति और उदाहरण\n४. उपसंहार'
+                }
+            ]
+        };
+        function openBhashaModal() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            selectBhashaLang('gu');
+            document.getElementById('bhashaModal').style.display = 'flex';
+        }
+
+        function selectBhashaLang(lang) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            ['gu', 'en', 'hi'].forEach(l => {
+                document.getElementById('ltab_' + l).classList.toggle('active', l === lang);
+            });
+            const displayBox = document.getElementById('bhashaFormatDisplay');
+            displayBox.style.display = 'none';
+
+            const list = bhashaFormatsData[lang] || [];
+            document.getElementById('bhashaTopicList').innerHTML = list.map((item, idx) => `
+                <button type="button" class="format-item-btn" onclick="showBhashaFormat('${lang}', ${idx})">
+                    <span>${item.title}</span>
+                    <span>➔</span>
+                </button>
+            `).join('');
+        }
+
+        function showBhashaFormat(lang, idx) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            const item = bhashaFormatsData[lang][idx];
+            const displayBox = document.getElementById('bhashaFormatDisplay');
+            displayBox.innerText = item.text;
+            displayBox.style.display = 'block';
+        }
+
+        function openCircularModal() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            const activeSchool = JSON.parse(localStorage.getItem('vidhyasagar_active_school') || 'null');
+            const sBox = document.getElementById('schoolNoticeBox');
+            if (activeSchool) {
+                sBox.style.display = 'block';
+                sBox.innerHTML = `🏫 <strong>${activeSchool.name}</strong> તરફથી સૂચના:<br>દરેક વિદ્યાર્થીએ રોજ ઓછામાં ઓછા 1 પાઠનું રિવિઝન કરવું.`;
+            } else {
+                sBox.style.display = 'none';
+            }
+            document.getElementById('circularModal').style.display = 'flex';
+        }
+
+        function openOtherSectionModal() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            const activeSchool = JSON.parse(localStorage.getItem('vidhyasagar_active_school') || 'null');
+            const card = document.getElementById('activeSchoolInfoCard');
+            if (activeSchool) {
+                card.style.display = 'block';
+                card.innerHTML = `
+                    <strong>🏫 તમારી શાળાની વિગત:</strong><br>
+                    • શાળા: <strong>${activeSchool.name}</strong> (${activeSchool.code})<br>
+                    • સરનામું: ${activeSchool.address}<br>
+                    ${activeSchool.contact ? `• સંપર્ક: ${activeSchool.contact}<br>` : ''}
+                    ${activeSchool.about ? `• શાળા વિશે: ${activeSchool.about}` : ''}
+                `;
+            } else {
+                card.style.display = 'none';
+            }
+            document.getElementById('otherSectionModal').style.display = 'flex';
         }
 
         function initHomeDashboard() {
@@ -827,32 +1206,32 @@
             document.getElementById('mainApp').style.display = 'block';
             document.getElementById('bottomNavBar').style.display = 'block';
 
+            const activeSchool = JSON.parse(localStorage.getItem('vidhyasagar_active_school') || 'null');
+            if (activeSchool) {
+                document.getElementById('headerBrandTitle').innerText = activeSchool.name;
+                document.getElementById('headerBrandSub').innerText = `📍 ${activeSchool.address} • ID: ${activeSchool.code}`;
+                document.getElementById('headerBrandLogo').src = activeSchool.logo || 'icon.png';
+            } else {
+                document.getElementById('headerBrandTitle').innerText = 'VidhyaSagar (વિદ્યાસાગર)';
+                document.getElementById('headerBrandSub').innerText = '✨ By : Vipul Chauhan';
+                document.getElementById('headerBrandLogo').src = 'icon.png';
+            }
+
             document.getElementById('displayStudentName').innerText = profile.name;
             document.getElementById('displayStudentStd').innerText = '🎓 ધોરણ ' + profile.std;
 
             const savedSem = localStorage.getItem('vidhyasagar_default_sem') || 'sem1';
-            const semTagEl = document.getElementById('activeSemTag');
-            if (semTagEl) {
-                semTagEl.innerText = (savedSem === 'sem1') ? 'સત્ર 1' : 'સત્ર 2';
-            }
+            document.getElementById('activeSemTag').innerText = (savedSem === 'sem1') ? 'સત્ર 1' : 'સત્ર 2';
 
             if (typeof updateCoinUI === 'function') updateCoinUI();
         }
-
-        function selectSubject(sub) {
+        function onSubjectDropdownChange() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            currentSubject = sub;
-            const allSubs = ['english', 'maths', 'science', 'ss', 'gujarati', 'hindi', 'sanskrit', 'computer'];
-            allSubs.forEach(s => {
-                const lbl = document.getElementById('lbl_' + s);
-                if (lbl) lbl.classList.toggle('selected', s === sub);
-            });
-            const radio = document.querySelector(`input[name="subject"][value="${sub}"]`);
-            if (radio) radio.checked = true;
+            currentSubject = document.getElementById('subjectSelect').value || 'english';
 
             const suppItem = document.getElementById('gfx_supp_item');
             if (suppItem) {
-                const hasSupp = (sub === 'english' || sub === 'gujarati' || sub === 'hindi');
+                const hasSupp = (currentSubject === 'english' || currentSubject === 'gujarati' || currentSubject === 'hindi');
                 suppItem.style.display = hasSupp ? 'flex' : 'none';
                 if (!hasSupp && currentMode === 'supp') {
                     const firstItem = document.querySelector('.gfx-mode-item[data-mode="mcq"]');
@@ -889,8 +1268,9 @@
                 : JSON.parse(localStorage.getItem('vidhyasagar_student_profile') || '{"std":6}');
             const std = profile.std || 6;
             const sem = localStorage.getItem('vidhyasagar_default_sem') || 'sem1';
+            const sub = document.getElementById('subjectSelect').value || 'english';
 
-            const url = `exam.html?std=${std}&sem=${sem}&subject=${currentSubject}&mode=${currentMode}`;
+            const url = `exam.html?std=${std}&sem=${sem}&subject=${sub}&mode=${currentMode}`;
             window.location.href = url;
         }
 

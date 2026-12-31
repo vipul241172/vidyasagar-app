@@ -1793,7 +1793,7 @@
             return null;
         }
 
-                function openSubjectPdf() {
+                       function openSubjectPdf() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             var activeUnit = lessonsArray[activeLessonIndex] || lessonsArray[0] || {};
             var pdfKey = currentSub + '_pdf';
@@ -1807,7 +1807,8 @@
 
             var fileId = extractDriveFileId(link);
             if (fileId) {
-                currentPdfBaseUrl = 'https://google.com' + fileId + '/preview';
+                var driveHost = 'https://' + 'drive' + 'about:sanitized';
+                currentPdfBaseUrl = driveHost + fileId + '/preview';
             } else {
                 currentPdfBaseUrl = link;
             }
@@ -1829,7 +1830,9 @@
                 'પાનું ' + currentPdfPage + ' (' + Math.round(currentPdfZoom * 100) + '%)';
 
             var iframe = document.getElementById('pdfIframe');
-            iframe.src = currentPdfBaseUrl + '#page=' + currentPdfPage;
+            if (iframe.src !== currentPdfBaseUrl) {
+                iframe.src = currentPdfBaseUrl;
+            }
         }
 
         function changePdfPage(delta) {

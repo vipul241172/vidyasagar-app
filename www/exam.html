@@ -1784,22 +1784,30 @@
             return match ? match[1] : null;
         }
 
+                // 📖 Direct PDF Viewer (Gmail પૂછ્યા વગર + Next/Prev Page Shift + Zoom)
+        function extractDriveFileId(url) {
+            var m1 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (m1 && m1[1]) return m1[1];
+            var m2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (m2 && m2[1]) return m2[1];
+            return null;
+        }
+
         function openSubjectPdf() {
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
-            const activeUnit = lessonsArray[activeLessonIndex] || lessonsArray[0] || {};
-            const pdfKey = `${currentSub}_pdf`;
-            const pdfObj = stdData?.[pdfKey] || stdData?.pdfs?.[currentSub] || {};
-            let link = activeUnit.pdf || pdfObj[currentSem] || (typeof pdfObj === 'string' ? pdfObj : '');
+            var activeUnit = lessonsArray[activeLessonIndex] || lessonsArray[0] || {};
+            var pdfKey = currentSub + '_pdf';
+            var pdfObj = (stdData && stdData[pdfKey]) || (stdData && stdData.pdfs && stdData.pdfs[currentSub]) || {};
+            var link = activeUnit.pdf || pdfObj[currentSem] || (typeof pdfObj === 'string' ? pdfObj : '');
 
             if (!link || typeof link !== 'string') {
                 alert('📖 આ વિષય અને સત્રની PDF લિંક ટૂંક સમયમાં ઉમેરાશે.');
                 return;
             }
 
-            const fileId = extractDriveFileId(link);
+            var fileId = extractDriveFileId(link);
             if (fileId) {
-                const directDownloadUrl = `https://google.com{fileId}`;
-                currentPdfBaseUrl = `https://google.com{encodeURIComponent(directDownloadUrl)}`;
+                currentPdfBaseUrl = 'https://google.com' + fileId + '/preview';
             } else {
                 currentPdfBaseUrl = link;
             }
@@ -1811,14 +1819,17 @@
         }
 
         function applyPdfView() {
-            const wrapper = document.getElementById('pdfZoomWrapper');
+            var wrapper = document.getElementById('pdfZoomWrapper');
             if (wrapper) {
-                wrapper.style.transform = `scale(${currentPdfZoom})`;
-                wrapper.style.width = `${100 / currentPdfZoom}%`;
-                wrapper.style.height = `${100 / currentPdfZoom}%`;
+                wrapper.style.transform = 'scale(' + currentPdfZoom + ')';
+                wrapper.style.width = (100 / currentPdfZoom) + '%';
+                wrapper.style.height = (100 / currentPdfZoom) + '%';
             }
-            document.getElementById('pdfPageIndicator').innerText = `પાનું ${currentPdfPage} (${Math.round(currentPdfZoom * 100)}%)`;
-            document.getElementById('pdfIframe').src = `${currentPdfBaseUrl}#page=${currentPdfPage}`;
+            document.getElementById('pdfPageIndicator').innerText =
+                'પાનું ' + currentPdfPage + ' (' + Math.round(currentPdfZoom * 100) + '%)';
+
+            var iframe = document.getElementById('pdfIframe');
+            iframe.src = currentPdfBaseUrl + '#page=' + currentPdfPage;
         }
 
         function changePdfPage(delta) {

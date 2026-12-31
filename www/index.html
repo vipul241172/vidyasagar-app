@@ -1834,6 +1834,20 @@
             if (typeof SoundFX !== 'undefined') SoundFX.tap();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+        function logoutStudent() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            localStorage.removeItem('vidhyasagar_student_profile');
+            localStorage.removeItem('vidhyasagar_active_school');
+            localStorage.removeItem('vidhyasagar_default_sem');
+            localStorage.removeItem('vidhyasagar_logged_admin_code');
+
+            // સીધું Onboarding અને School Registration પેજ ખોલવું
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('bottomNavBar').style.display = 'none';
+            document.getElementById('schoolAdminDashboard').style.display = 'none';
+            document.getElementById('onboardingScreen').style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
         document.addEventListener('DOMContentLoaded', initHomeDashboard);
     </script>

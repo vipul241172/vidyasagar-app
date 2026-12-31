@@ -1,1187 +1,1933 @@
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VidhyaSagar - અભ્યાસ અને પરીક્ષા</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <!-- Android + Browser માં 100% Working Certificate Image Download માટે -->
-  <script src="https://cloudflare.com"></script>
-  <script src="ads.js"></script>
-
-  <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --accent: #f59e0b;
-      --success: #10b981;
-      --danger: #ef4444;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 75px;
-      overflow-x: hidden;
-    }
-
-    /* ટોપ નેવિગેશન બાર */
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: #fff;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-    }
-
-    .nav-btn {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: #fff;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .nav-btn:active { transform: scale(0.96); }
-
-    .header-title {
-      text-align: center;
-      flex: 1;
-      padding: 0 6px;
-    }
-
-    .header-title h2 {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .header-title span {
-      font-size: 11px;
-      opacity: 0.9;
-      display: block;
-    }
-
-    .wallet-pill {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 800;
-      border: 1.5px solid #f59e0b;
-      white-space: nowrap;
-    }
-    /* કન્ટેનર અને પાઠની યાદી */
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-
-    .book-pdf-banner {
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #fff;
-      padding: 12px 14px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 10px rgba(16,185,129,0.25);
-      cursor: pointer;
-    }
-
-    .lesson-card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      border-left: 4px solid var(--primary-light);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .lesson-card:active { transform: scale(0.98); }
-
-    .lesson-info h4 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .lesson-info p {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .lesson-badge {
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    /* મોડ સિલેક્શન ટેબ્સ */
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .mode-tab {
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 8px 4px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .mode-tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* ક્વિઝ કાર્ડ અને પાતળા (Compact) 4 MCQ વિકલ્પો */
-    .quiz-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-    }
-
-    .q-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .q-text {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.45;
-      color: #0f172a;
-      margin-bottom: 12px;
-      background: #f8fafc;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-    }
-
-    /* ખાસ પાતળા (Compact) MCQ વિકલ્પો */
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 7px 10px;
-      min-height: 36px;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: #1e293b;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .opt-prefix {
-      background: #e2e8f0;
-      color: #334155;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .opt-btn.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-    }
-
-    .opt-btn.correct .opt-prefix {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .opt-btn.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-    }
-
-    .opt-btn.wrong .opt-prefix {
-      background: #dc2626;
-      color: #fff;
-    }
-    /* Flashcard, One-Liner & Paper Solution */
-    .flashcard {
-      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-      color: #fff;
-      border-radius: 14px;
-      padding: 22px 16px;
-      min-height: 170px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(37,99,235,0.25);
-    }
-
-    .flashcard.flipped {
-      background: linear-gradient(135deg, #065f46, #10b981);
-    }
-
-    .qa-item {
-      background: #fff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      border-left: 4px solid #f59e0b;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    }
-
-    .qa-item .q { font-size: 13px; font-weight: 700; color: #1e3a8a; margin-bottom: 4px; }
-    .qa-item .a { font-size: 13px; color: #334155; line-height: 1.4; }
-
-    /* મોડલ (Modal) સ્ટાઇલ */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.8);
-      z-index: 999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      overflow-y: auto;
-    }
-
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 16px;
-      padding: 14px;
-      position: relative;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    }
-
-    /* સર્ટિફિકેટ ડિઝાઇન (2 Golden Shield Medals + અંડરલાઇન નામ) */
-    .cert-wrapper {
-      background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      border: 4px double #b45309;
-      border-radius: 12px;
-      padding: 16px 12px;
-      text-align: center;
-      position: relative;
-      color: #1e293b;
-    }
-
-    .cert-header {
-      font-size: 18px;
-      font-weight: 900;
-      color: #92400e;
-      letter-spacing: 0.5px;
-      margin-bottom: 2px;
-    }
-
-    .cert-sub {
-      font-size: 11px;
-      font-weight: 700;
-      color: #b45309;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    /* ફોટાની બાજુમાં 2 ગોલ્ડન Shield Medal */
-    .cert-photo-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 10px 0;
-    }
-
-    .golden-shield {
-      width: 46px;
-      height: 54px;
-      background: linear-gradient(145deg, #fde047, #f59e0b, #b45309);
-      clip-path: polygon(50% 0%, 100% 15%, 88% 72%, 50% 100%, 12% 72%, 0% 15%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 900;
-      font-size: 10px;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-      box-shadow: 0 4px 8px rgba(180,83,9,0.4);
-    }
-
-    .cert-student-photo {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 3px solid #d97706;
-      object-fit: cover;
-      background: #fff;
-    }
-
-    /* વિદ્યાર્થીનું નામ અંડરલાઇન સાથે */
-    .cert-name-line {
-      margin: 10px 0 8px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #1e293b;
-    }
-
-    .cert-name-underline {
-      display: inline-block;
-      min-width: 170px;
-      border-bottom: 2px solid #92400e;
-      font-size: 16px;
-      font-weight: 800;
-      color: #1e3a8a;
-      padding: 0 8px 2px;
-    }
-
-    .cert-body-text {
-      font-size: 12px;
-      line-height: 1.5;
-      color: #334155;
-      margin-bottom: 10px;
-    }
-
-    .cert-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-top: 12px;
-      padding-top: 8px;
-      border-top: 1px dashed #d97706;
-      font-size: 11px;
-      font-weight: 700;
-      color: #78350f;
-    }
-
-    /* Bottom Fixed Bar */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0;
-      z-index: 90;
-    }
-
-    .bottom-item {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .bottom-item.active { color: var(--primary); }
-    .hidden { display: none !important; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+    <title>VidhyaSagar - અભ્યાસ, બોર્ડ પેપર અને સર્ટિફિકેટ</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #cbd5e1;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 82px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 10px 12px;
+        }
+        .exam-header {
+            background: linear-gradient(135deg, #172554, #1e40af);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 14px rgba(30, 58, 138, 0.24);
+        }
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-title {
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .header-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        @keyframes bookPageFlip {
+            0%, 100% { transform: perspective(200px) rotateY(0deg) scale(1); }
+            25% { transform: perspective(200px) rotateY(-25deg) scale(1.12); }
+            50% { transform: perspective(200px) rotateY(25deg) scale(1.15); }
+            75% { transform: perspective(200px) rotateY(-15deg) scale(1.08); }
+        }
+        @keyframes btnShine {
+            0% { left: -100%; }
+            50%, 100% { left: 150%; }
+        }
+        .pdf-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 9px;
+            padding: 9px 12px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
+            color: #78350f;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 13.5px;
+            font-family: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.32);
+        }
+        .pdf-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            animation: btnShine 2.8s infinite;
+        }
+        .flip-book-icon {
+            display: inline-block;
+            font-size: 19px;
+            animation: bookPageFlip 1.8s infinite ease-in-out;
+        }
+        /* Lesson List View */
+        .lesson-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 13px;
+            padding: 11px 14px;
+            margin-bottom: 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.15s;
+        }
+        .lesson-card:active {
+            transform: scale(0.98);
+        }
+        .lesson-title {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--text);
+        }
+        .lesson-sub {
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .lesson-arrow {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 12px;
+        }
+        /* Rapid Fire Timer & Combo Bar */
+        .rapid-bar {
+            display: none;
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
+        }
+        .timer-pill {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+        .combo-pill {
+            background: #ffffff;
+            color: #c2410c;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 12px;
+        }
+        /* Quiz Container */
+        .quiz-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .quiz-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #10b981);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .hint-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .hint-btn {
+            padding: 7px 8px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--primary);
+        }
+        .hint-btn.fifty {
+            background: #fefce8;
+            border-color: #fde047;
+            color: #854d0e;
+        }
+        .question-box {
+            background: linear-gradient(135deg, #f8fafc, #eff6ff);
+            border-left: 4px solid var(--primary);
+            padding: 10px 12px;
+            border-radius: 11px;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+        .gu-translation {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed #93c5fd;
+            color: #0369a1;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        /* Compact Options: (1) Option 1 to (4) Option 4 (પાતળી ઊંચાઈ) */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            padding: 8px 11px;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border: 1.5px solid #cbd5e1;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            color: var(--text);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+            transition: transform 0.12s, border-color 0.2s;
+        }
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+        .option-tag {
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            flex-shrink: 0;
+            border: 1px solid #93c5fd;
+        }
+        .option-btn.correct {
+            border-color: var(--success);
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #065f46;
+        }
+        .option-btn.correct .option-tag {
+            background: var(--success);
+            color: #ffffff;
+            border-color: #059669;
+        }
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+        }
+        .option-btn.wrong .option-tag {
+            background: var(--danger);
+            color: #ffffff;
+            border-color: #dc2626;
+        }
+        .option-btn.hidden-50 {
+            opacity: 0.22;
+            pointer-events: none;
+        }
+        #nextQuestionBtn {
+            display: none;
+            width: 100%;
+            margin-top: 11px;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.28);
+        }
+        /* Single Sentence & Smart Paper Solution */
+        .flashcard-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+        }
+        .answer-reveal {
+            display: none;
+            margin-top: 8px;
+            padding: 9px 11px;
+            background: #ecfdf5;
+            border-left: 4px solid var(--success);
+            border-radius: 9px;
+            color: #065f46;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+        .show-ans-mini-btn {
+            padding: 6px 12px;
+            margin-top: 7px;
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1.5px solid #93c5fd;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .smart-toolbar {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .tool-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 11px;
+            border: 2px solid var(--primary-light);
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 13.5px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .paper-section-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 13px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .paper-sec-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--primary);
+            border-bottom: 2px solid #eff6ff;
+            padding-bottom: 7px;
+            margin-bottom: 9px;
+        }
+        .paper-item {
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+        .paper-item:last-child {
+            border-bottom: none;
+        }
+        .paper-ans {
+            color: #047857;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+        /* Result Card */
+        .result-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 20px 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+        .score-big {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 8px 0;
+        }
+        .action-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            border: none;
+            border-radius: 11px;
+            font-size: 14.5px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 9px;
+        }
+        .action-btn.secondary {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+        .action-btn.claimed {
+            background: #10b981;
+            opacity: 0.85;
+            cursor: default;
+        }
+        /* Bottom Bar & Modals */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            z-index: 900;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+        }
+        .bottom-bar-inner {
+            max-width: 540px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            gap: 6px;
+        }
+        .nav-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            padding: 7px 10px;
+        }
+        .wallet-tag {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow-y: auto;
+        }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 14px;
+            width: 100%;
+            max-width: 490px;
+            max-height: 94vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .pdf-controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            background: #eff6ff;
+            padding: 7px 8px;
+            border-radius: 10px;
+            margin: 8px 0;
+            border: 1px solid #bfdbfe;
+        }
+        .pdf-ctrl-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .pdf-scroll-area {
+            width: 100%;
+            height: 62vh;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #334155;
+            position: relative;
+        }
+        .pdf-zoom-wrapper {
+            transform-origin: top left;
+            transition: transform 0.2s ease;
+            width: 100%;
+            height: 100%;
+        }
+        .pdf-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #ffffff;
+        }
+        .floating-point {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 14px;
+            z-index: 1200;
+            display: none;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            z-index: 1500;
+            pointer-events: none;
+            animation: confettiFall 2.5s linear forwards;
+        }
+        /* Reward Certificate Design */
+        .cert-input-group {
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .cert-input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+        .cert-input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: inherit;
+            font-weight: 600;
+        }
+        .cert-card-preview {
+            position: relative;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 50%, #eff6ff 100%);
+            border: 4px double #d97706;
+            border-radius: 16px;
+            padding: 14px 12px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(217, 119, 6, 0.25);
+            margin: 8px 0;
+        }
+        .cert-top-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid #fde68a;
+            padding-bottom: 6px;
+        }
+        .cert-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: #172554;
+            border: 2px solid #d97706;
+            flex-shrink: 0;
+        }
+        .cert-title-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #fde047;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 900;
+            margin: 4px 0;
+            box-shadow: 0 3px 8px rgba(30, 58, 138, 0.25);
+        }
+        .cert-congrats {
+            font-size: 16px;
+            font-weight: 900;
+            color: #b45309;
+            margin-top: 2px;
+        }
+        /* ફોટાની ડાબી-જમણી બાજુ 2 ગોલ્ડન Shield Medal */
+        .cert-photo-shield-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 8px auto;
+        }
+        .shield-medal-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 58px;
+            background: linear-gradient(135deg, #fde047, #f59e0b, #b45309);
+            border: 2px solid #1e3a8a;
+            border-radius: 10px 10px 26px 26px;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(180, 83, 9, 0.35);
+            font-size: 22px;
+        }
+        .shield-medal-box span {
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            margin-top: 1px;
+        }
+        .cert-student-photo {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f59e0b;
+            background: #fef3c7;
+            flex-shrink: 0;
+        }
+        .cert-body-text {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #1e293b;
+            margin: 6px 0 10px;
+        }
+        .cert-name-line {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .cert-name-underlined {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1e3a8a;
+            border-bottom: 2px solid #1e3a8a;
+            padding: 0 12px 1px;
+            display: inline-block;
+        }
+        .cert-sign-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-top: 14px;
+            padding-top: 6px;
+        }
+        .cert-sign-box {
+            border-top: 1.5px solid #64748b;
+            padding-top: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #334155;
+        }
+    </style>
 </head>
 <body>
+    <div id="floatingPoint" class="floating-point">+2 Points 🪙</div>
 
-  <!-- ટોપ નેવિગેશન બાર -->
-  <div class="top-bar">
-    <button class="nav-btn" onclick="handleBackNavigation()">⬅ પાછા</button>
-    <div class="header-title">
-      <h2 id="subjectTitle">વિષય લોડ થાય છે...</h2>
-      <span id="stdSubInfo">ધોરણ 5 થી 10 (GSEB)</span>
-    </div>
-    <div class="wallet-pill">🪙 <span id="walletPoints">0</span></div>
-  </div>
-
-  <!-- મુખ્ય કન્ટેનર -->
-  <div class="container">
-
-    <!-- વિભાગ 1: પાઠની યાદી (Lesson Selection View) -->
-    <div id="lessonListView">
-      <!-- સંપૂર્ણ પાઠ્યપુસ્તક PDF બટન -->
-      <div class="book-pdf-banner" onclick="openBookPdfModal()">
-        <div>
-          <div style="font-size: 14px; font-weight: 800;">📖 સંપૂર્ણ પાઠ્યપુસ્તક (Book PDF)</div>
-          <div style="font-size: 11px; opacity: 0.9;">સમગ્ર વિષયની ચોપડી અહીંથી વાંચો</div>
-        </div>
-        <div style="background: rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;">ખોલો ➔</div>
-      </div>
-
-      <!-- ફુલ સેમેસ્ટર મોડેલ પેપર બટન -->
-      <div class="book-pdf-banner" style="background: linear-gradient(135deg, #7c3aed, #9333ea); box-shadow: 0 4px 10px rgba(124,58,237,0.25);" onclick="startFullSemesterExam()">
-        <div>
-          <div style="font-size: 14px; font-weight: 800;">🏆 ફુલ સેમેસ્ટર મોક ટેસ્ટ (25 પ્રશ્નો)</div>
-          <div style="font-size: 11px; opacity: 0.9;">પરીક્ષા આપો અને ડિજિટલ સર્ટિફિકેટ મેળવો</div>
-        </div>
-        <div style="background: rgba(255,255,255,0.2); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;">શરૂ કરો ➔</div>
-      </div>
-
-      <h3 style="font-size: 14px; color: #334155; margin: 10px 0 8px;">📚 પ્રકરણ / પાઠ પસંદ કરો:</h3>
-      <div id="lessonsContainer"></div>
-    </div>
-
-    <!-- વિભાગ 2: અભ્યાસ અને પરીક્ષા મોડ (Study & Quiz View) -->
-    <div id="studyView" class="hidden">
-      <div style="background: #e0e7ff; color: #1e3a8a; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
-        <span id="currentLessonName">પાઠનું નામ</span>
-        <span onclick="showLessonList()" style="font-size: 11px; background: #1e3a8a; color: #fff; padding: 3px 8px; border-radius: 6px; cursor: pointer;">પાઠ બદલો</span>
-      </div>
-
-      <!-- 4 અભ્યાસ ટેબ્સ -->
-      <div class="mode-tabs">
-        <div class="mode-tab active" id="tab-mcq" onclick="switchMode('mcq')">📝 MCQ ટેસ્ટ</div>
-        <div class="mode-tab" id="tab-flash" onclick="switchMode('flash')">🎴 ફ્લેશકાર્ડ</div>
-        <div class="mode-tab" id="tab-oneliner" onclick="switchMode('oneliner')">⚡ એક વાક્ય</div>
-        <div class="mode-tab" id="tab-paper" onclick="switchMode('paper')">📄 પેપર સોલ્યુશન</div>
-      </div>
-
-      <!-- મોડ A: પાતળા (Compact) 4 MCQ વિકલ્પો વાળી ક્વિઝ -->
-      <div id="mode-mcq" class="quiz-card">
-        <div class="q-meta">
-          <span id="qCounter">પ્રશ્ન 1 / 10</span>
-          <span style="color: #16a34a;">સાચા: <b id="qScore">0</b></span>
-        </div>
-        <div class="q-text" id="qText">પ્રશ્ન અહીં દેખાશે...</div>
-        <div class="options-list" id="optionsList"></div>
-
-        <div style="display: flex; justify-content: space-between; margin-top: 12px; gap: 8px;">
-          <button class="nav-btn" style="background: #64748b; flex: 1; justify-content: center;" onclick="prevQuestion()">⬅ પાછળ</button>
-          <button class="nav-btn" style="background: #1e3a8a; flex: 2; justify-content: center;" id="nextBtn" onclick="nextQuestion()">આગળ વધો ➔</button>
-        </div>
-      </div>
-
-      <!-- મોડ B: ફ્લેશકાર્ડ (Flashcard) -->
-      <div id="mode-flash" class="hidden">
-        <div class="flashcard" id="flashcardBox" onclick="flipFlashcard()">
-          <div style="font-size: 11px; opacity: 0.85; margin-bottom: 8px;" id="flashSideLabel">પ્રશ્ન (જવાબ જોવા ટચ કરો)</div>
-          <div style="font-size: 16px; font-weight: 800; line-height: 1.45;" id="flashContent">પ્રશ્ન લોડ થાય છે...</div>
-        </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px;">
-          <button class="nav-btn" style="background: #475569; flex: 1; justify-content: center;" onclick="changeFlashcard(-1)">⬅ પાછળ</button>
-          <span id="flashCounter" style="font-size: 12px; font-weight: 800; color: #334155;">1 / 10</span>
-          <button class="nav-btn" style="background: #1e3a8a; flex: 1; justify-content: center;" onclick="changeFlashcard(1)">આગળ ➔</button>
-        </div>
-      </div>
-
-      <!-- મોડ C: એક વાક્યના પ્રશ્નો (One-Liner) -->
-      <div id="mode-oneliner" class="hidden">
-        <div id="onelinerContainer"></div>
-      </div>
-
-      <!-- મોડ D: પેપર સોલ્યુશન (Paper Solution) -->
-      <div id="mode-paper" class="hidden">
-        <div id="paperContainer"></div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- વિભાગ 3: પરીક્ષા પરિણામ અને સર્ટિફિકેટ મોડલ -->
-  <div id="resultModal" class="modal-overlay">
-    <div class="modal-box">
-      <div style="text-align: center; margin-bottom: 10px;">
-        <h3 style="font-size: 16px; color: #1e3a8a; font-weight: 800;">🎉 પરીક્ષા પૂર્ણ થઈ!</h3>
-        <p id="resultSummaryText" style="font-size: 12px; color: #475569; margin-top: 2px;">તમારો સ્કોર: 8 / 10 (80%)</p>
-      </div>
-
-      <!-- ડાઉનલોડ થનાર સર્ટિફિકેટ કાર્ડ (Capture Area) -->
-      <div id="certificateCaptureArea" class="cert-wrapper">
-        <div class="cert-header">🏆 VIDHYASAGAR ACADEMY 🏆</div>
-        <div class="cert-sub">GSEB • ધોરણ 5 થી 10 ડિજિટલ પ્રમાણપત્ર</div>
-
-        <!-- ફોટાની બાજુમાં 2 ગોલ્ડન Shield Medal -->
-        <div class="cert-photo-row">
-          <div class="golden-shield">
-            <span>★</span>
-            <span>GOLD</span>
-          </div>
-
-          <img id="certStudentPhoto" class="cert-student-photo" src="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23dbeafe'/><text x='50' y='62' font-size='42' text-anchor='middle'>🎓</text></svg>" alt="Student Photo" crossorigin="anonymous" />
-
-          <div class="golden-shield">
-            <span>★</span>
-            <span>TOP</span>
-          </div>
+    <div class="container">
+        <!-- Exam Top Header -->
+        <div class="exam-header">
+            <div class="header-row">
+                <div class="header-title" id="examHeaderTitle">ધોરણ 6 • English</div>
+                <div class="header-badge" id="examModeBadge">MCQ Quiz</div>
+            </div>
+            <button type="button" class="pdf-btn" onclick="openSubjectPdf()">
+                <span class="flip-book-icon">📖</span>
+                <span>પુસ્તક અહીંયા થી ક્લિક કરીને વાંચો</span>
+            </button>
         </div>
 
-        <!-- વિદ્યાર્થીનું નામ અંડરલાઇન સાથે -->
-        <div class="cert-name-line">
-          વિદ્યાર્થીનું નામ: <span id="certStudentName" class="cert-name-underline">વિદ્યાર્થી</span>
+        <!-- 1. LESSON LIST VIEW -->
+        <div id="lessonListView">
+            <div style="text-align: center; padding: 30px; color: var(--muted); font-weight: 700;">
+                ⏳ પાઠનું લિસ્ટ લોડ થઈ રહ્યું છે...
+            </div>
         </div>
 
-        <div class="cert-body-text">
-          આથી પ્રમાણિત કરવામાં આવે છે કે તેમણે <b id="certStdSubject">ધોરણ - વિષય</b> ના
-          <b id="certLessonTitle">પ્રકરણ</b> ની ઓનલાઇન કસોટીમાં
-          <b id="certScoreBadge" style="color: #b45309;">10/10 (100%)</b> ગુણ સાથે ઉત્કૃષ્ટ દેખાવ કર્યો છે.
+        <!-- 2. MCQ QUIZ & RAPID FIRE VIEW -->
+        <div id="mcqQuizView" style="display: none;">
+            <div class="rapid-bar" id="rapidFireBar">
+                <div class="timer-pill">⏱ <span id="rapidTimerText">60</span>s</div>
+                <div style="font-size: 13px;">⚡ ઝડપી ચેલેન્જ</div>
+                <div class="combo-pill" id="comboBadge">🔥 Combo: 0</div>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-top-meta">
+                    <span id="qCounter">પ્રશ્ન 1 / 18</span>
+                    <span id="qScore">સાચા: 0</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="qProgressFill"></div>
+                </div>
+
+                <div class="hint-bar">
+                    <button type="button" class="hint-btn" id="guHintBtn" onclick="useGujaratiHint()">
+                        🌐 ગુજરાતી (5 Pts)
+                    </button>
+                    <button type="button" class="hint-btn fifty" id="fiftyHintBtn" onclick="useFiftyFiftyHint()">
+                        💡 50-50 (5 Pts)
+                    </button>
+                </div>
+
+                <div class="question-box">
+                    <div id="qText">પ્રશ્ન લોડ થઈ રહ્યો છે...</div>
+                    <div id="qGuText" class="gu-translation" style="display: none;"></div>
+                </div>
+
+                <div class="options-list" id="optionsContainer"></div>
+
+                <!-- Answer સિલેક્ટ કર્યા પછી તરત દેખાતું બટન -->
+                <button type="button" id="nextQuestionBtn" onclick="goToNextQuestion()">
+                    આગળનો પ્રશ્ન ➔
+                </button>
+            </div>
+        </div>
+        <!-- 3. SINGLE SENTENCE VIEW -->
+        <div id="singleSentenceView" style="display: none;">
+            <div id="singleListContainer"></div>
+            <button type="button" class="action-btn secondary" onclick="showLessonList()">
+                📚 બધા પાઠનું લિસ્ટ જુઓ
+            </button>
         </div>
 
-        <div class="cert-footer">
-          <div>તારીખ: <span id="certDate">--/--/2026</span></div>
-          <div>🏅 +<span id="certEarnedPts">50</span> Points</div>
-          <div>સહી: VidhyaSagar</div>
+        <!-- 4. SMART FULL-SEMESTER PAPER / UNIT PAPER / IMP / SUPP VIEW -->
+        <div id="paperSolutionView" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
+                <h3 id="paperViewTitle" style="font-size: 16px; color: var(--primary);">📄 પેપર સોલ્યુશન</h3>
+                <button type="button" class="hint-btn" id="paperGuBtn" onclick="unlockPaperGujarati()">
+                    🌐 ગુજરાતી (5 Pts)
+                </button>
+            </div>
+
+            <!-- Smart Full Paper Control -->
+            <div class="smart-toolbar" id="smartPaperToolbar" style="display: none;">
+                <button type="button" class="tool-btn" onclick="generateSmartFullPaper()">
+                    🔄 નવું પેપર મેળવો
+                </button>
+            </div>
+
+            <div id="paperContentContainer"></div>
+
+            <!-- પાઠ/પેપર દીઠ ફક્ત 1 જ વાર ક્લિક થશે -->
+            <button type="button" class="action-btn" id="completePaperBtn" onclick="completePaperReward()">
+                ✅ આખું પેપર પૂર્ણ થયું (+5 Points)
+            </button>
+            <button type="button" class="action-btn secondary" id="paperBackListBtn" onclick="showLessonList()">
+                📚 બધા પાઠનું લિસ્ટ જુઓ
+            </button>
         </div>
-      </div>
 
-      <!-- સર્ટિફિકેટ ડાઉનલોડ અને બંધ કરવાના બટનો -->
-      <div style="display: flex; gap: 8px; margin-top: 12px;">
-        <button id="downloadCertBtn" class="nav-btn" style="background: linear-gradient(135deg, #059669, #10b981); flex: 2; justify-content: center; padding: 10px; font-size: 13px;" onclick="downloadCertificateImage()">
-          📥 સર્ટિફિકેટ ડાઉનલોડ કરો
-        </button>
-        <button class="nav-btn" style="background: #64748b; flex: 1; justify-content: center; padding: 10px;" onclick="closeModal('resultModal')">
-          બંધ કરો
-        </button>
-      </div>
+        <!-- 5. QUIZ & RAPID FIRE RESULT VIEW -->
+        <div id="quizResultView" style="display: none;">
+            <div class="result-card">
+                <div style="font-size: 48px;" id="resultEmoji">🎉</div>
+                <h2 id="resultHeading">પાઠ પૂર્ણ થયો!</h2>
+                <div class="score-big" id="finalScoreText">0 / 0 સાચા જવાબ</div>
+                <p id="finalEarnedText" style="color: var(--success); font-weight: 700; margin-bottom: 14px;">
+                    તમે +0 Study Points કમાયા છો!
+                </p>
+                <button type="button" class="action-btn" id="nextLessonBtn" onclick="startNextLesson()">
+                    ➡ આગળનો પાઠ શરૂ કરો
+                </button>
+                <button type="button" class="action-btn secondary" id="resultListBtn" onclick="showLessonList()">
+                    📚 બધા પાઠનું લિસ્ટ જુઓ
+                </button>
+            </div>
+        </div>
     </div>
-  </div>
 
-
-  <!-- વિભાગ 4: સંપૂર્ણ પાઠ્યપુસ્તક PDF મોડલ -->
-  <div id="bookPdfModal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 520px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-        <h3 style="font-size: 15px; font-weight: 800; color: #1e3a8a;">📖 પાઠ્યપુસ્તક PDF વ્યૂઅર</h3>
-        <button class="nav-btn" style="background: #ef4444; padding: 4px 10px;" onclick="closeModal('bookPdfModal')">✕</button>
-      </div>
-      <div id="pdfViewerContainer" style="background: #f8fafc; border-radius: 10px; padding: 14px; text-align: center; border: 1px solid #cbd5e1;">
-        <p style="font-size: 13px; color: #334155; margin-bottom: 12px;" id="pdfBookDesc">
-          આ વિષયની સત્તાવાર GSEB પાઠ્યપુસ્તક (PDF) નીચેના બટન પર ક્લિક કરીને ખોલો અથવા ડાઉનલોડ કરો.
-        </p>
-        <a id="externalPdfLink" href="#" target="_blank" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 700;">
-          📄 પાઠ્યપુસ્તક PDF ખોલો
-        </a>
-      </div>
+    <!-- Centered Bottom Bar -->
+    <div class="bottom-bar">
+        <div class="bottom-bar-inner">
+            <button type="button" class="nav-btn" onclick="handleBackNav()">🔙 Back</button>
+            <button type="button" class="nav-btn" onclick="window.location.href='index.html'">🏠 Home</button>
+            <button type="button" class="nav-btn" onclick="openExamHelpModal()">❓ Help</button>
+            <div class="wallet-tag" id="examCoinBalance" onclick="checkAndOpenCertificate(true)">👛 0 Pts</div>
+        </div>
     </div>
-  </div>
 
-  <!-- વિભાગ 5: 500 Points Milestone Reward Popup -->
-  <div id="rewardPopupModal" class="modal-overlay">
-    <div class="modal-box" style="text-align: center; border: 3px solid #f59e0b;">
-      <div style="font-size: 42px; margin-bottom: 6px;">🎁🏆🎉</div>
-      <h3 style="font-size: 18px; font-weight: 900; color: #b45309;">અભિનંદન! 500 Points પૂર્ણ!</h3>
-      <p style="font-size: 13px; color: #334155; margin: 8px 0 14px; line-height: 1.5;">
-        તમે મહેનત કરીને <b>500+ VidhyaSagar Points</b> મેળવ્યા છે! હવે તમે હોમ પેજ પર જઈને તમારું <b>Special Reward Claim</b> કરી શકો છો.
-      </p>
-      <button class="nav-btn" style="background: #f59e0b; color: #fff; width: 100%; justify-content: center; padding: 10px; font-size: 14px;" onclick="closeModal('rewardPopupModal')">
-        ખૂબ સરસ! આગળ વધો ➔
-      </button>
+    <!-- PDF Reader Modal -->
+    <div id="pdfModal" class="modal-overlay" onclick="if(event.target===this) closeExamModal('pdfModal')">
+        <div class="modal-box">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-size: 15px; color: var(--primary);">📖 પાઠ્યપુસ્તક વાંચન</h3>
+                <button type="button" onclick="closeExamModal('pdfModal')" style="border:none; background:#fee2e2; color:#991b1b; padding:5px 10px; border-radius:8px; font-weight:700; cursor:pointer;">✖ બંધ કરો</button>
+            </div>
+
+            <div class="pdf-controls-bar">
+                <button type="button" class="pdf-ctrl-btn" onclick="changePdfPage(-1)">◀ પાછલું પાનું</button>
+                <span id="pdfPageIndicator" style="font-size: 12px; font-weight: 800; color: var(--primary);">પાનું 1</span>
+                <button type="button" class="pdf-ctrl-btn" onclick="changePdfPage(1)">આગળનું પાનું ▶</button>
+                <div style="display: flex; gap: 4px;">
+                    <button type="button" class="pdf-ctrl-btn" style="background:#047857;" onclick="zoomPdf(-0.2)">➖</button>
+                    <button type="button" class="pdf-ctrl-btn" style="background:#047857;" onclick="zoomPdf(0.2)">➕</button>
+                </div>
+            </div>
+
+            <div class="pdf-scroll-area" id="pdfScrollArea">
+                <div class="pdf-zoom-wrapper" id="pdfZoomWrapper">
+                    <iframe id="pdfIframe" class="pdf-frame" src=""></iframe>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <!-- નીચેનું ફિક્સ નેવિગેશન બાર (Bottom Bar) -->
-  <div class="bottom-bar">
-    <div class="bottom-item" onclick="handleBackNavigation()">
-      <div style="font-size: 16px;">⬅️</div>
-      <div>પાછા</div>
+    <!-- Help Modal -->
+    <div id="examHelpModal" class="modal-overlay" onclick="if(event.target===this) closeExamModal('examHelpModal')">
+        <div class="modal-box">
+            <h3 style="color: var(--primary); margin-bottom: 10px;">🎬 નિયમો અને મદદ</h3>
+            <p style="font-size: 14px; line-height: 1.7; margin-bottom: 12px;">
+                1️⃣ ક્વિઝમાં દરેક સાચા જવાબ પર <strong>+2 Points</strong> મળશે.<br>
+                2️⃣ <strong>⚡ ઝડપી ચેલેન્જ</strong> માં 60 સેકન્ડમાં સતત ૩ સાચા જવાબ પર <strong>ડબલ પોઈન્ટ્સ (2x)</strong> મળશે.<br>
+                3️⃣ <strong>🛡️ વિશેષ સર્ટિફિકેટ:</strong> <strong>500, 1000 અને 1500 Points</strong> પૂર્ણ થતા તમને શાળાના લોગો અને ફોટા સાથેનું <strong>શાનદાર પ્રદર્શન પ્રમાણપત્ર</strong> મળશે!
+            </p>
+            <button type="button" class="action-btn" onclick="closeExamModal('examHelpModal')">સમજાઈ ગયું ✅</button>
+        </div>
     </div>
-    <div class="bottom-item active" onclick="goHome()">
-      <div style="font-size: 16px;">🏠</div>
-      <div>હોમ</div>
+
+    <!-- 500 / 1000 / 1500+ Points Achievement Certificate Modal -->
+    <div id="certificateModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 style="color: #b45309; margin-bottom: 4px;">🛡️ અભિનંદન! તમે ખાસ સિદ્ધિ મેળવી છે</h3>
+            <p id="certMilestoneMsg" style="text-align: center; font-size: 12px; color: #334155; margin-bottom: 8px;">
+                તમે 500 Study Points પૂર્ણ કરી લીધા છે! નીચે શાળાનું નામ અને ફોટો ઉમેરી સર્ટિફિકેટ ડાઉનલોડ કરો.
+            </p>
+
+            <div class="cert-input-group">
+                <label for="certSchoolInput">🏫 શાળાનું નામ:</label>
+                <input type="text" id="certSchoolInput" class="cert-input" placeholder="દા.ત. શ્રી સરસ્વતી વિદ્યાલય" oninput="updateCertificatePreview()">
+            </div>
+
+            <div class="cert-input-group">
+                <label for="certPhotoInput">📸 વિદ્યાર્થીનો ફોટો અપલોડ કરો (Optional):</label>
+                <input type="file" id="certPhotoInput" class="cert-input" accept="image/*" onchange="handleCertPhotoUpload(event)">
+            </div>
+
+            <!-- Live Certificate Preview Card -->
+            <div class="cert-card-preview" id="certPreviewBox">
+                <div class="cert-top-banner">
+                    <img src="icon.png" class="cert-logo" alt="App Logo" id="certAppLogoImg"
+                         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='../icon.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo.png';}">
+                    <div style="flex:1;">
+                        <div style="font-size: 14px; font-weight: 900; color: #1e3a8a;" id="certHeaderBrand">VidhyaSagar (વિદ્યાસાગર)</div>
+                        <div style="font-size: 10px; color: #64748b;" id="certHeaderSub">GSEB ગુજરાતી માધ્યમ • By : Vipul Chauhan</div>
+                    </div>
+                    <img src="icon.png" class="cert-logo" alt="School Logo" id="certSchoolLogoImg"
+                         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='../icon.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo.png';}">
+                </div>
+
+                <!-- માત્ર ગુજરાતી પ્રમાણપત્ર શીર્ષક -->
+                <div class="cert-title-pill" id="certLevelTitle">શાનદાર પ્રદર્શન પ્રમાણપત્ર</div>
+                <div class="cert-congrats">🎉 CONGRATULATIONS! અભિનંદન 🎉</div>
+
+                <!-- ફોટાની ડાબી અને જમણી બાજુ 2 ગોલ્ડન Shield Medal -->
+                <div class="cert-photo-shield-row">
+                    <div class="shield-medal-box">🏅<span>GOLD</span></div>
+                    <img src="icon.png" class="cert-student-photo" id="certStudentPhotoImg" alt="Student Photo"
+                         onerror="if(!this.dataset.t){this.dataset.t=1;this.src='../icon.png';}else if(this.dataset.t==1){this.dataset.t=2;this.src='logo.png';}">
+                    <div class="shield-medal-box">🏅<span>STAR</span></div>
+                </div>
+
+                <!-- વિદ્યાર્થીનું નામ: ______ (અંડરલાઇન અને એકસરખા ફોન્ટ સાઈઝ) -->
+                <div class="cert-body-text">
+                    <div class="cert-name-line">
+                        વિદ્યાર્થીનું નામ: <span class="cert-name-underlined" id="certStudentNameSpan">વિદ્યાર્થી</span>
+                    </div>
+                    શાળા: <strong id="certSchoolNameSpan">__________________</strong><br>
+                    <strong>ધોરણ <span id="certStdSpan">6</span> (<span id="certSemSpan">સત્ર 1</span>)</strong> —
+                    <strong id="certPraiseWord" style="color: #b45309;">શાનદાર પ્રદર્શન</strong> બદલ અભિનંદન.
+                </div>
+
+                <div class="cert-sign-row">
+                    <div class="cert-sign-box">વાલીની સહી</div>
+                    <div class="cert-sign-box">શિક્ષકની સહી</div>
+                    <div class="cert-sign-box">વિદ્યાર્થીની સહી</div>
+                </div>
+            </div>
+
+            <button type="button" class="action-btn" style="background: linear-gradient(135deg, #d97706, #b45309);" onclick="downloadCertificateImage()">
+                📥 સર્ટિફિકેટ ડાઉનલોડ કરો (Download)
+            </button>
+            <button type="button" class="action-btn secondary" onclick="closeExamModal('certificateModal')">
+                બંધ કરો
+            </button>
+        </div>
     </div>
-    <div class="bottom-item" onclick="showLessonList()">
-      <div style="font-size: 16px;">📚</div>
-      <div>પાઠ</div>
-    </div>
-    <div class="bottom-item" onclick="openHelpAlert()">
-      <div style="font-size: 16px;">❓</div>
-      <div>મદદ</div>
-    </div>
-  </div>
+    <script src="ads.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentStd = urlParams.get('std') || '6';
+        const currentSem = urlParams.get('sem') || 'sem1';
+        const currentSub = urlParams.get('subject') || 'english';
+        const currentMode = urlParams.get('mode') || 'mcq';
 
+        let stdData = null;
+        let lessonsArray = [];
+        let activeLessonIndex = 0;
 
-  <script>
-    // 1. ગ્લોબલ સ્ટેટ અને URL પેરામીટર્સ
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentStd = urlParams.get('std') || localStorage.getItem('vs_selected_std') || '8';
-    const currentSub = urlParams.get('sub') || localStorage.getItem('vs_selected_sub') || 'gujarati';
+        // Quiz & Rapid Fire State
+        let quizQuestions = [];
+        let currentQIndex = 0;
+        let correctCount = 0;
+        let earnedInSession = 0;
+        let answerLocked = false;
+        let gujaratiUnlocked = false;
+        let fiftyUsed = false;
 
-    const subjectNamesGu = {
-      gujarati: 'ગુજરાતી',
-      maths: 'ગણિત',
-      science: 'વિજ્ઞાન',
-      ss: 'સામાજિક વિજ્ઞાન',
-      english: 'અંગ્રેજી',
-      hindi: 'હિન્દી',
-      sanskrit: 'સંસ્કૃત'
-    };
+        // Rapid Fire Timer & Combo
+        let rapidTimer = null;
+        let rapidSecondsLeft = 60;
+        let comboStreak = 0;
 
-    let subjectData = { bookPdf: '#', lessons: [] };
-    let activeLesson = null;
-    let activeMode = 'mcq';
-    let currentQIndex = 0;
-    let userAnswers = [];
-    let quizScore = 0;
-    let currentFlashIndex = 0;
-    let isFlashFlipped = false;
-    let isFullSemExam = false;
+        // PDF Direct Viewer State
+        let currentPdfBaseUrl = '';
+        let currentPdfPage = 1;
+        let currentPdfZoom = 1.0;
 
-    // 2. પેજ લોડ થતાં જ પ્રોફાઇલ, પોઈન્ટ્સ અને ડેટા લોડ કરો
-    window.addEventListener('DOMContentLoaded', () => {
-      updateWalletDisplay();
-      const subLabel = subjectNamesGu[currentSub] || currentSub.toUpperCase();
-      document.getElementById('subjectTitle').innerText = `ધોરણ ${currentStd} - ${subLabel}`;
-      document.getElementById('stdSubInfo').innerText = `GSEB અભ્યાસક્રમ • ${subLabel}`;
+        // Certificate Photo Base64
+        let uploadedStudentPhotoDataUrl = null;
 
-      // Mobile Back Button History State સેટ કરો
-      history.replaceState({ page: 'lessons' }, '', '');
-      loadSubjectScript();
-    });
+        const subjectLabelsGu = {
+            english: 'English',
+            maths: 'ગણિત',
+            science: 'વિજ્ઞાન',
+            ss: 'સામાજિક વિજ્ઞાન',
+            gujarati: 'ગુજરાતી',
+            hindi: 'હિન્દી',
+            sanskrit: 'સંસ્કૃત',
+            computer: 'કમ્પ્યુટર'
+        };
 
-    function updateWalletDisplay() {
-      const pts = parseInt(localStorage.getItem('vs_points') || '0', 10);
-      document.getElementById('walletPoints').innerText = pts;
-    }
+        const modeNames = {
+            mcq: 'MCQ Quiz',
+            rapid: '⚡ ૬૦ સેકન્ડ ઝડપી ચેલેન્જ',
+            all_paper: '📋 સંપૂર્ણ સત્રનું સ્માર્ટ પેપર',
+            single: '🃏 એક વાક્યમાં જવાબ',
+            paper: '📄 બોર્ડ પેપર સોલ્યુશન',
+            imp: '⭐ પરીક્ષા IMP પ્રશ્નો',
+            supp: '📖 પૂરક વાચન સોલ્યુશન'
+        };
 
-    // 3. વિષયની ડેટા ફાઇલ (data/std_8_gujarati.js વગેરે) ડાયનેમિક લોડ કરો
-    function loadSubjectScript() {
-      const scriptPath = `data/std_${currentStd}_${currentSub}.js`;
-      const script = document.createElement('script');
-      script.src = scriptPath;
+        // 📱 Mobile Back Button & Modal Navigation Manager
+        const examModalIds = ['pdfModal', 'examHelpModal', 'certificateModal'];
 
-      script.onload = () => {
-        if (window.SUBJECT_DATA && Array.isArray(window.SUBJECT_DATA.lessons)) {
-          subjectData = window.SUBJECT_DATA;
-        } else {
-          subjectData = getFallbackSubjectData();
-        }
-        renderLessonList();
-      };
-
-      script.onerror = () => {
-        // જો ડેટા ફાઇલ હજી ન બની હોય તો ડેમો પ્રકરણો બતાવો જેથી એપ અટકે નહીં
-        subjectData = getFallbackSubjectData();
-        renderLessonList();
-      };
-
-      document.body.appendChild(script);
-    }
-
-    // 4. ડેમો/ફોલબેક ડેટા (જ્યારે કોઈ વિષયની JS ફાઇલ ખૂટતી હોય ત્યારે)
-    function getFallbackSubjectData() {
-      const subName = subjectNamesGu[currentSub] || currentSub;
-      return {
-        bookPdf: `https://gcrtgujarat.org{currentStd}_${currentSub}.pdf`,
-        lessons: [
-          {
-            id: 1,
-            title: `પાઠ 1: ${subName} પ્રારંભિક અભ્યાસ`,
-            mcqs: [
-              { q: `ધોરણ ${currentStd} ${subName} ના પ્રથમ પાઠનો મુખ્ય ઉદ્દેશ શું છે?`, opts: ['મૂળભૂત સમજ કેળવવી', 'માત્ર વાંચન કરવું', 'રમત રમવી', 'એકપણ નહીં'], ans: 0 },
-              { q: 'ગુજરાત રાજ્ય શાળા પાઠ્યપુસ્તક મંડળનું વડું મથક ક્યાં આવેલું છે?', opts: ['અમદાવાદ', 'ગાંધીનગર', 'વડોદરા', 'રાજકોટ'], ans: 1 },
-              { q: 'અભ્યાસમાં નિયમિતતા રાખવાથી શું ફાયદો થાય છે?', opts: ['યાદશક્તિ વધે છે', 'આત્મવિશ્વાસ વધે છે', 'સારા ગુણ આવે છે', 'આપેલ તમામ'], ans: 3 },
-              { q: 'પ્રશ્નોત્તરી (Quiz) દ્વારા કઈ કુશળતા વિકસે છે?', opts: ['ઝડપી નિર્ણયશક્તિ', 'લેખન ઝડપ', 'ચિત્રકળા', 'ગાયન'], ans: 0 },
-              { q: 'VidhyaSagar એપમાં દરેક સાચા જવાબ પર શું મળે છે?', opts: ['માત્ર સ્ટાર', 'VidhyaSagar Points', 'નોટિફિકેશન', 'કંઈ નહીં'], ans: 1 }
-            ],
-            flashcards: [
-              { q: 'GSEB નું પૂરું નામ શું છે?', a: 'Gujarat Secondary and Higher Secondary Education Board' },
-              { q: 'સફળતાની ચાવી શું છે?', a: 'નિયમિત અભ્યાસ અને પુનરાવર્તન (Revision)' }
-            ],
-            oneliners: [
-              { q: 'પ્રશ્ન 1: ગુજરાત બોર્ડનું મુખ્ય મથક ક્યાં છે?', a: 'જવાબ: ગાંધીનગર ખાતે આવેલું છે.' },
-              { q: 'પ્રશ્ન 2: પરીક્ષામાં સારા ગુણ મેળવવા શું કરવું જોઈએ?', a: 'જવાબ: દરેક પાઠના MCQ અને એક વાક્યના પ્રશ્નોનો મહાવરો કરવો જોઈએ.' }
-            ],
-            papers: [
-              { q: 'મોડેલ પ્રશ્ન: પાઠનો સારાંશ તમારા શબ્દોમાં લખો. (3 ગુણ)', a: 'ઉત્તર: વિદ્યાર્થીએ પાઠના મુખ્ય મુદ્દાઓ, પાત્રો અને તેમાંથી મળતો બોધ મુદ્દાસર લખવો.' }
-            ]
-          }
-        ]
-      };
-    }
-
-    // 5. પાઠની યાદી બતાવો
-    function renderLessonList() {
-      const container = document.getElementById('lessonsContainer');
-      container.innerHTML = '';
-
-      subjectData.lessons.forEach((lesson, idx) => {
-        const mcqCount = (lesson.mcqs || []).length;
-        const card = document.createElement('div');
-        card.className = 'lesson-card';
-        card.innerHTML = `
-          <div class="lesson-info">
-            <h4>${lesson.title}</h4>
-            <p>MCQ: ${mcqCount} • ફ્લેશકાર્ડ • એક વાક્ય • સોલ્યુશન</p>
-          </div>
-          <div class="lesson-badge">અભ્યાસ ➔</div>
-        `;
-        card.onclick = () => openLesson(idx);
-        container.appendChild(card);
-      });
-    }
-
-    function openLesson(index) {
-      isFullSemExam = false;
-      activeLesson = subjectData.lessons[index];
-      document.getElementById('currentLessonName').innerText = activeLesson.title;
-
-      document.getElementById('lessonListView').classList.add('hidden');
-      document.getElementById('studyView').classList.remove('hidden');
-
-      // Mobile Back Button માટે History ઉમેરો
-      history.pushState({ page: 'study', lessonIdx: index }, '', '');
-      switchMode('mcq');
-    }
-
-    // 6. ફુલ સેમેસ્ટર મોક ટેસ્ટ (બધા પાઠમાંથી 25 પ્રશ્નો)
-    function startFullSemesterExam() {
-      let allMcqs = [];
-      subjectData.lessons.forEach(l => {
-        if (l.mcqs) allMcqs = allMcqs.concat(l.mcqs);
-      });
-
-      if (allMcqs.length === 0) {
-        alert('આ વિષયના પ્રશ્નો હજી ઉપલબ્ધ નથી.');
-        return;
-      }
-
-      // પ્રશ્નોને શફલ (Shuffle) કરીને મહત્તમ 25 લો
-      allMcqs.sort(() => Math.random() - 0.5);
-      const selectedMcqs = allMcqs.slice(0, 25);
-
-      isFullSemExam = true;
-      activeLesson = {
-        title: 'ફુલ સેમેસ્ટર મોક ટેસ્ટ',
-        mcqs: selectedMcqs,
-        flashcards: [],
-        oneliners: [],
-        papers: []
-      };
-
-      document.getElementById('currentLessonName').innerText = '🏆 ફુલ સેમેસ્ટર મોક ટેસ્ટ';
-      document.getElementById('lessonListView').classList.add('hidden');
-      document.getElementById('studyView').classList.remove('hidden');
-      history.pushState({ page: 'study', fullSem: true }, '', '');
-      switchMode('mcq');
-    }
-
-    // 7. સંપૂર્ણ પાઠ્યપુસ્તક PDF મોડલ ખોલો
-    function openBookPdfModal() {
-      const pdfUrl = subjectData.bookPdf && subjectData.bookPdf !== '#'
-        ? subjectData.bookPdf
-        : `https://google.com{currentStd}+${currentSub}+textbook+pdf+gujarati`;
-
-      document.getElementById('externalPdfLink').href = pdfUrl;
-      document.getElementById('bookPdfModal').style.display = 'flex';
-      history.pushState({ modal: 'bookPdfModal' }, '', '');
-    }
-
-    // 8. 4 અભ્યાસ મોડ્સ સ્વિચ કરવાનું લોજિક
-    function switchMode(mode) {
-      activeMode = mode;
-      ['mcq', 'flash', 'oneliner', 'paper'].forEach(m => {
-        document.getElementById(`tab-${m}`).classList.remove('active');
-        document.getElementById(`mode-${m}`).classList.add('hidden');
-      });
-
-      document.getElementById(`tab-${mode}`).classList.add('active');
-      document.getElementById(`mode-${mode}`).classList.remove('hidden');
-
-      if (mode === 'mcq') initMcqQuiz();
-      if (mode === 'flash') initFlashcards();
-      if (mode === 'oneliner') renderOneLiners();
-      if (mode === 'paper') renderPaperSolutions();
-    }
-
-    // 9. પાતળા (Compact) 4 MCQ વિકલ્પો વાળી ક્વિઝનું લોજિક
-    function initMcqQuiz() {
-      const mcqs = activeLesson.mcqs || [];
-      if (mcqs.length === 0) {
-        document.getElementById('qText').innerText = 'આ પાઠમાં હજી MCQ પ્રશ્નો ઉમેરાયા નથી.';
-        document.getElementById('optionsList').innerHTML = '';
-        return;
-      }
-      currentQIndex = 0;
-      userAnswers = new Array(mcqs.length).fill(null);
-      quizScore = 0;
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      const mcqs = activeLesson.mcqs;
-      const item = mcqs[currentQIndex];
-      const prefixes = ['A', 'B', 'C', 'D'];
-
-      document.getElementById('qCounter').innerText = `પ્રશ્ન ${currentQIndex + 1} / ${mcqs.length}`;
-      document.getElementById('qScore').innerText = quizScore;
-      document.getElementById('qText').innerText = item.q;
-
-      const optContainer = document.getElementById('optionsList');
-      optContainer.innerHTML = '';
-
-      item.opts.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'opt-btn';
-
-        const chosen = userAnswers[currentQIndex];
-        if (chosen !== null) {
-          if (idx === item.ans) btn.classList.add('correct');
-          else if (idx === chosen && chosen !== item.ans) btn.classList.add('wrong');
+        function openExamModal(modalId) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.style.display = 'flex';
+            history.pushState({ examModal: modalId }, '', '#' + modalId);
         }
 
-        btn.innerHTML = `<span class="opt-prefix">${prefixes[idx] || idx + 1}</span><span>${optText}</span>`;
-        btn.onclick = () => selectOption(idx);
-        optContainer.appendChild(btn);
-      });
+        function closeExamModal(modalId) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            const el = document.getElementById(modalId);
+            if (el) el.style.display = 'none';
+            if (modalId === 'pdfModal') {
+                document.getElementById('pdfIframe').src = '';
+            }
+            if (window.location.hash === '#' + modalId) {
+                history.back();
+            }
+        }
 
-      const nextBtn = document.getElementById('nextBtn');
-      nextBtn.innerText = (currentQIndex === mcqs.length - 1) ? 'પરિણામ અને સર્ટિફિકેટ 🏆' : 'આગળ વધો ➔';
-    }
+        function openExamHelpModal() {
+            openExamModal('examHelpModal');
+        }
 
-    function selectOption(selectedIndex) {
-      if (userAnswers[currentQIndex] !== null) return; // એકવાર જવાબ આપ્યા પછી બદલી ન શકાય
-
-      const correctIndex = activeLesson.mcqs[currentQIndex].ans;
-      userAnswers[currentQIndex] = selectedIndex;
-
-      if (selectedIndex === correctIndex) {
-        quizScore++;
-        addPoints(5); // દરેક સાચા જવાબ પર 5 Points
-      }
-      renderQuestion();
-    }
-
-    function prevQuestion() {
-      if (currentQIndex > 0) {
-        currentQIndex--;
-        renderQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      const mcqs = activeLesson.mcqs || [];
-      if (mcqs.length === 0) return;
-
-      if (currentQIndex < mcqs.length - 1) {
-        currentQIndex++;
-        renderQuestion();
-      } else {
-        finishExamAndShowCertificate();
-      }
-    }
-
-    // 10. ફ્લેશકાર્ડ, એક વાક્ય અને પેપર સોલ્યુશન રેન્ડરર્સ
-    function initFlashcards() {
-      currentFlashIndex = 0;
-      isFlashFlipped = false;
-      renderFlashcard();
-    }
-
-    function renderFlashcard() {
-      const cards = activeLesson.flashcards || [];
-      const box = document.getElementById('flashcardBox');
-      box.classList.remove('flipped');
-      isFlashFlipped = false;
-
-      if (cards.length === 0) {
-        document.getElementById('flashSideLabel').innerText = 'માહિતી';
-        document.getElementById('flashContent').innerText = 'આ પાઠ માટે ફ્લેશકાર્ડ ઉપલબ્ધ નથી.';
-        document.getElementById('flashCounter').innerText = '0 / 0';
-        return;
-      }
-
-      document.getElementById('flashSideLabel').innerText = 'પ્રશ્ન (જવાબ જોવા કાર્ડ પર ટચ કરો)';
-      document.getElementById('flashContent').innerText = cards[currentFlashIndex].q;
-      document.getElementById('flashCounter').innerText = `${currentFlashIndex + 1} / ${cards.length}`;
-    }
-
-    function flipFlashcard() {
-      const cards = activeLesson.flashcards || [];
-      if (cards.length === 0) return;
-      const box = document.getElementById('flashcardBox');
-      isFlashFlipped = !isFlashFlipped;
-
-      if (isFlashFlipped) {
-        box.classList.add('flipped');
-        document.getElementById('flashSideLabel').innerText = '✅ સાચો જવાબ';
-        document.getElementById('flashContent').innerText = cards[currentFlashIndex].a;
-      } else {
-        box.classList.remove('flipped');
-        document.getElementById('flashSideLabel').innerText = 'પ્રશ્ન (જવાબ જોવા કાર્ડ પર ટચ કરો)';
-        document.getElementById('flashContent').innerText = cards[currentFlashIndex].q;
-      }
-    }
-
-    function changeFlashcard(step) {
-      const cards = activeLesson.flashcards || [];
-      if (cards.length === 0) return;
-      currentFlashIndex = (currentFlashIndex + step + cards.length) % cards.length;
-      renderFlashcard();
-    }
-
-    function renderOneLiners() {
-      const list = activeLesson.oneliners || [];
-      const container = document.getElementById('onelinerContainer');
-      if (list.length === 0) {
-        container.innerHTML = '<div class="qa-item"><div class="a">આ પાઠના એક વાક્યના પ્રશ્નો ટૂંક સમયમાં ઉમેરાશે.</div></div>';
-        return;
-      }
-      container.innerHTML = list.map(item => `
-        <div class="qa-item">
-          <div class="q">${item.q}</div>
-          <div class="a">${item.a}</div>
-        </div>
-      `).join('');
-    }
-
-    function renderPaperSolutions() {
-      const list = activeLesson.papers || [];
-      const container = document.getElementById('paperContainer');
-      if (list.length === 0) {
-        container.innerHTML = '<div class="qa-item"><div class="a">આ પાઠના પેપર સોલ્યુશન ટૂંક સમયમાં ઉમેરાશે.</div></div>';
-        return;
-      }
-      container.innerHTML = list.map(item => `
-        <div class="qa-item" style="border-left-color: #10b981;">
-          <div class="q">${item.q}</div>
-          <div class="a">${item.a}</div>
-        </div>
-      `).join('');
-    }
-
-
-    // 11. Points ઉમેરવા અને 500 Points પર Reward Popup બતાવવું
-    function addPoints(ptsToAdd) {
-      const oldPts = parseInt(localStorage.getItem('vs_points') || '0', 10);
-      const newPts = oldPts + ptsToAdd;
-      localStorage.setItem('vs_points', newPts.toString());
-      updateWalletDisplay();
-
-      // 500 પોઈન્ટ્સનો માઈલસ્ટોન પૂરો થાય ત્યારે 1 વાર પોપઅપ બતાવો
-      const popupShown = localStorage.getItem('vs_500_popup_shown');
-      if (oldPts < 500 && newPts >= 500 && !popupShown) {
-        localStorage.setItem('vs_500_popup_shown', 'true');
-        setTimeout(() => {
-          document.getElementById('rewardPopupModal').style.display = 'flex';
-        }, 600);
-      }
-    }
-
-    // 12. પરીક્ષા પૂર્ણ થતાં સર્ટિફિકેટ તૈયાર કરવું
-    function finishExamAndShowCertificate() {
-      const total = activeLesson.mcqs.length;
-      const percent = Math.round((quizScore / total) * 100);
-      const bonusPts = quizScore * 5;
-
-      // પ્રોફાઇલમાંથી વિદ્યાર્થીનું નામ અને ફોટો લો
-      const studentName = localStorage.getItem('vs_student_name') || 'વિદ્યાર્થી મિત્ર';
-      const studentPhoto = localStorage.getItem('vs_student_photo');
-      const subLabel = subjectNamesGu[currentSub] || currentSub;
-
-      document.getElementById('resultSummaryText').innerText = `તમારો સ્કોર: ${quizScore} / ${total} (${percent}%)`;
-      document.getElementById('certStudentName').innerText = studentName;
-      document.getElementById('certStdSubject').innerText = `ધોરણ ${currentStd} - ${subLabel}`;
-      document.getElementById('certLessonTitle').innerText = activeLesson.title;
-      document.getElementById('certScoreBadge').innerText = `${quizScore}/${total} (${percent}%)`;
-      document.getElementById('certEarnedPts').innerText = bonusPts;
-
-      const today = new Date();
-      document.getElementById('certDate').innerText = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`;
-
-      if (studentPhoto && studentPhoto.startsWith('data:image')) {
-        document.getElementById('certStudentPhoto').src = studentPhoto;
-      }
-
-      // AdMob Interstitial Ad બતાવો (જો ads.js લોડ હોય તો)
-      if (typeof showInterstitialAd === 'function') {
-        showInterstitialAd();
-      }
-
-      document.getElementById('resultModal').style.display = 'flex';
-      history.pushState({ modal: 'resultModal' }, '', '');
-    }
-
-    // 13. 100% Working Certificate Download (Android WebView + Chrome Browser બંને માટે)
-    async function downloadCertificateImage() {
-      const btn = document.getElementById('downloadCertBtn');
-      const captureArea = document.getElementById('certificateCaptureArea');
-      const originalText = btn.innerText;
-
-      btn.innerText = '⏳ ડાઉનલોડ થાય છે...';
-      btn.disabled = true;
-
-      try {
-        const canvas = await html2canvas(captureArea, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: '#fffbeb'
+        window.addEventListener('popstate', function () {
+            examModalIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.style.display === 'flex') {
+                    el.style.display = 'none';
+                    if (id === 'pdfModal') {
+                        document.getElementById('pdfIframe').src = '';
+                    }
+                }
+            });
         });
 
-        const dataUrl = canvas.toDataURL('image/png');
-        const fileName = `VidhyaSagar_Certificate_Std${currentStd}_${Date.now()}.png`;
-
-        // Method A: જો Android Native Bridge (AndroidInterface) ઉપલબ્ધ હોય તો
-        if (window.Android && typeof window.Android.saveBase64Image === 'function') {
-          window.Android.saveBase64Image(dataUrl, fileName);
-          alert('✅ સર્ટિફિકેટ તમારી ગેલેરી/ડાઉનલોડ ફોલ્ડરમાં સેવ થઈ ગયું છે!');
-        }
-        // Method B: Cordova / Capacitor / Standard Browser Blob Download
-        else {
-          canvas.toBlob((blob) => {
-            if (!blob) {
-              fallbackDataUrlDownload(dataUrl, fileName);
-              return;
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
             }
-            const blobUrl = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = blobUrl;
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-          }, 'image/png');
+            return copy;
         }
-      } catch (err) {
-        console.error('Certificate Download Error:', err);
-        alert('સર્ટિફિકેટ ડાઉનલોડ કરવામાં સમસ્યા આવી. કૃપા કરીને સ્ક્રીનશોટ લો.');
-      } finally {
-        btn.innerText = originalText;
-        btn.disabled = false;
-      }
-    }
 
-    function fallbackDataUrlDownload(dataUrl, fileName) {
-      const link = document.createElement('a');
-      link.href = dataUrl;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-
-    // 14. મોબાઇલ બેક બટન ફિક્સ (Android Hardware Back Button + UI Back Button)
-    window.addEventListener('popstate', function () {
-      // 1. જો કોઈ મોડલ ખુલ્લું હોય તો પહેલા તેને બંધ કરો
-      const openModals = ['resultModal', 'bookPdfModal', 'rewardPopupModal'];
-      for (const mId of openModals) {
-        const el = document.getElementById(mId);
-        if (el && el.style.display === 'flex') {
-          el.style.display = 'none';
-          return;
+        function resolveLoadedStdData(stdNum) {
+            const candidates = [
+                `STD_${stdNum}_DATA`,
+                `STD${stdNum}_DATA`,
+                `std_${stdNum}_data`,
+                `std${stdNum}_data`,
+                `STD_DATA`,
+                `appData`
+            ];
+            for (const name of candidates) {
+                try {
+                    if (window[name]) return window[name];
+                    const val = (0, eval)(`typeof ${name} !== 'undefined' ? ${name} : null`);
+                    if (val) return val;
+                } catch (e) {}
+            }
+            return null;
         }
-      }
 
-      // 2. જો વિદ્યાર્થી અભ્યાસ/ક્વિઝ સ્ક્રીનમાં હોય તો પાઠની યાદી પર પાછા લાવો
-      const studyView = document.getElementById('studyView');
-      if (studyView && !studyView.classList.contains('hidden')) {
-        showLessonList(true);
-        return;
-      }
+        function initExamPage() {
+            const subLabel = subjectLabelsGu[currentSub] || currentSub;
+            document.getElementById('examHeaderTitle').innerText = `ધોરણ ${currentStd} • ${subLabel}`;
+            document.getElementById('examModeBadge').innerText = modeNames[currentMode] || 'MCQ Quiz';
 
-      // 3. નહીંતર સુરક્ષિત રીતે હોમ પેજ (index.html) પર જાઓ
-      window.location.href = 'index.html';
-    });
+            if (typeof updateCoinUI === 'function') updateCoinUI();
 
-    function handleBackNavigation() {
-      // મોડલ ખુલ્લું હોય તો બંધ કરો
-      const openModals = ['resultModal', 'bookPdfModal', 'rewardPopupModal'];
-      for (const mId of openModals) {
-        const el = document.getElementById(mId);
-        if (el && el.style.display === 'flex') {
-          closeModal(mId);
-          return;
+            const script = document.createElement('script');
+            script.src = `data/std${currentStd}.js`;
+            script.onload = () => {
+                stdData = resolveLoadedStdData(currentStd);
+                if (!stdData) {
+                    document.getElementById('lessonListView').innerHTML =
+                        `<div class="flashcard-box" style="text-align:center;">⚠️ ધોરણ ${currentStd} નો ડેટા મળ્યો નથી.</div>`;
+                    return;
+                }
+                prepareLessons();
+            };
+            script.onerror = () => {
+                document.getElementById('lessonListView').innerHTML =
+                    `<div class="flashcard-box" style="text-align:center;">⏳ ધોરણ ${currentStd} નો અભ્યાસક્રમ ટૂંક સમયમાં ઉમેરાશે!</div>`;
+            };
+            document.body.appendChild(script);
         }
-      }
 
-      // અભ્યાસ સ્ક્રીનમાંથી પાઠની યાદીમાં જાઓ
-      const studyView = document.getElementById('studyView');
-      if (studyView && !studyView.classList.contains('hidden')) {
-        showLessonList();
-        return;
-      }
+        function prepareLessons() {
+            const subData = stdData[currentSub] || [];
+            const semTag = currentSem === 'sem1' ? 'સત્ર 1' : 'સત્ર 2';
 
-      // હોમ પેજ પર પાછા જાઓ
-      goHome();
-    }
+            if (Array.isArray(subData)) {
+                if (currentMode === 'supp') {
+                    lessonsArray = subData.filter(u =>
+                        (u.title || '').toLowerCase().includes('supp') ||
+                        (u.title || '').includes('પૂરક') ||
+                        u.isSupplementary === true
+                    );
+                } else {
+                    const filtered = subData.filter(u => {
+                        const t = u.title || '';
+                        const isSupp = t.toLowerCase().includes('supp') || t.includes('પૂરક') || u.isSupplementary === true;
+                        if (isSupp) return false;
+                        if (t.includes('સત્ર 1') || t.includes('સત્ર 2')) {
+                            return t.includes(semTag);
+                        }
+                        return true;
+                    });
+                    lessonsArray = filtered.length ? filtered : subData;
+                }
+            } else {
+                if (currentMode === 'supp') {
+                    lessonsArray = subData.supplementary || stdData.supplementary || [];
+                } else {
+                    const semObj = subData[currentSem];
+                    lessonsArray = Array.isArray(semObj) ? semObj : (semObj?.units || semObj?.chapters || []);
+                }
+            }
 
-    function showLessonList(fromPopState = false) {
-      document.getElementById('studyView').classList.add('hidden');
-      document.getElementById('lessonListView').classList.remove('hidden');
-      if (!fromPopState) {
-        history.pushState({ page: 'lessons' }, '', '');
-      }
-    }
+            if (!lessonsArray || lessonsArray.length === 0) {
+                hideAllViews();
+                const listView = document.getElementById('lessonListView');
+                listView.style.display = 'block';
+                listView.innerHTML = `<div class="flashcard-box" style="text-align:center;">⏳ આ વિષય અને સત્ર માટે અભ્યાસ સામગ્રી ટૂંક સમયમાં ઉમેરાશે!</div>`;
+                return;
+            }
 
-    function closeModal(modalId) {
-      const el = document.getElementById(modalId);
-      if (el) el.style.display = 'none';
-    }
+            if (currentMode === 'all_paper') {
+                generateSmartFullPaper();
+                return;
+            }
+            if (currentMode === 'rapid') {
+                startRapidFireMode();
+                return;
+            }
+            renderLessonList();
+        }
 
-    function goHome() {
-      window.location.href = 'index.html';
-    }
+        function renderLessonList() {
+            stopRapidTimer();
+            hideAllViews();
+            const listView = document.getElementById('lessonListView');
+            listView.style.display = 'block';
 
-    function openHelpAlert() {
-      alert('📌 VidhyaSagar મદદ:\n\n1. કોઈપણ પાઠ પસંદ કરી MCQ, ફ્લેશકાર્ડ, એક વાક્ય અને પેપર સોલ્યુશન વાંચો.\n2. દરેક સાચા MCQ પર 5 Points મળશે.\n3. પરીક્ષા પૂર્ણ થયે તમારું ડિજિટલ સર્ટિફિકેટ ડાઉનલોડ કરો.');
-    }
-  </script>
+            listView.innerHTML = lessonsArray.map((item, idx) => {
+                const rawTitle = item.title || item.unit || item.chapter || `પ્રકરણ ${idx + 1}`;
+                const cleanTitle = rawTitle.replace(/\[સત્ર\s*[12]\]\s*/gi, '').trim();
+                const qLen = (item.mcq || item.mcqs || []).length;
+                return `
+                    <div class="lesson-card" onclick="openLesson(${idx})">
+                        <div>
+                            <div class="lesson-title">${cleanTitle}</div>
+                            <div class="lesson-sub">${qLen} પ્રશ્નો • ${modeNames[currentMode]}</div>
+                        </div>
+                        <div class="lesson-arrow">શરૂ કરો ➔</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function hideAllViews() {
+            ['lessonListView', 'mcqQuizView', 'singleSentenceView', 'paperSolutionView', 'quizResultView'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+        }
+        function openLesson(index) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            activeLessonIndex = index;
+            const lesson = lessonsArray[index];
+
+            if (currentMode === 'mcq') {
+                startMcqQuiz(lesson);
+            } else if (currentMode === 'single') {
+                startSingleSentence(lesson);
+            } else {
+                startPaperOrImp(lesson);
+            }
+        }
+
+        function startMcqQuiz(lesson) {
+            stopRapidTimer();
+            hideAllViews();
+            document.getElementById('mcqQuizView').style.display = 'block';
+            document.getElementById('rapidFireBar').style.display = 'none';
+
+            quizQuestions = lesson.mcq || lesson.mcqs || lesson.questions || [];
+            currentQIndex = 0;
+            correctCount = 0;
+            earnedInSession = 0;
+            comboStreak = 0;
+
+            if (!quizQuestions.length) {
+                hideAllViews();
+                const listView = document.getElementById('lessonListView');
+                listView.style.display = 'block';
+                listView.innerHTML = `<div class="flashcard-box" style="text-align:center;">આ પાઠમાં હાલ કોઈ MCQ પ્રશ્નો નથી.</div>`;
+                return;
+            }
+
+            document.getElementById('guHintBtn').style.display = (currentSub === 'english') ? 'block' : 'none';
+            renderCurrentQuestion();
+        }
+
+        function startRapidFireMode() {
+            hideAllViews();
+            document.getElementById('mcqQuizView').style.display = 'block';
+            document.getElementById('rapidFireBar').style.display = 'flex';
+
+            let allMcqs = [];
+            lessonsArray.forEach(lesson => {
+                const list = lesson.mcq || lesson.mcqs || lesson.questions || [];
+                allMcqs = allMcqs.concat(list);
+            });
+
+            if (!allMcqs.length) {
+                hideAllViews();
+                const listView = document.getElementById('lessonListView');
+                listView.style.display = 'block';
+                listView.innerHTML = `<div class="flashcard-box" style="text-align:center;">આ વિભાગમાં ઝડપી ચેલેન્જ માટે પ્રશ્નો ઉપલબ્ધ નથી.</div>`;
+                return;
+            }
+
+            quizQuestions = shuffleArray(allMcqs);
+            currentQIndex = 0;
+            correctCount = 0;
+            earnedInSession = 0;
+            comboStreak = 0;
+            rapidSecondsLeft = 60;
+
+            document.getElementById('guHintBtn').style.display = (currentSub === 'english') ? 'block' : 'none';
+            updateRapidUI();
+            renderCurrentQuestion();
+
+            stopRapidTimer();
+            rapidTimer = setInterval(() => {
+                rapidSecondsLeft--;
+                updateRapidUI();
+                if (rapidSecondsLeft <= 0) {
+                    stopRapidTimer();
+                    showQuizResult(true);
+                }
+            }, 1000);
+        }
+
+        function stopRapidTimer() {
+            if (rapidTimer) {
+                clearInterval(rapidTimer);
+                rapidTimer = null;
+            }
+        }
+
+        function updateRapidUI() {
+            const tEl = document.getElementById('rapidTimerText');
+            const cEl = document.getElementById('comboBadge');
+            if (tEl) tEl.innerText = rapidSecondsLeft;
+            if (cEl) {
+                cEl.innerText = comboStreak >= 3 ? `🔥 ${comboStreak}x COMBO (2x Pts!)` : `🔥 Combo: ${comboStreak}`;
+            }
+        }
+
+        function renderCurrentQuestion() {
+            answerLocked = false;
+            gujaratiUnlocked = false;
+            fiftyUsed = false;
+
+            const qObj = quizQuestions[currentQIndex];
+            const total = quizQuestions.length;
+
+            document.getElementById('qCounter').innerText = `પ્રશ્ન ${currentQIndex + 1} / ${total}`;
+            document.getElementById('qScore').innerText = `સાચા: ${correctCount}`;
+            document.getElementById('qProgressFill').style.width = `${(currentQIndex / total) * 100}%`;
+
+            document.getElementById('qText').innerText = qObj.q || qObj.question || '';
+            const guBox = document.getElementById('qGuText');
+            guBox.style.display = 'none';
+            guBox.innerText = qObj.q_gu || '';
+
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            nextBtn.style.display = 'none';
+            nextBtn.innerText = (currentQIndex === total - 1) ? '✅ ક્વિઝ સબમિટ કરો' : 'આગળનો પ્રશ્ન ➔';
+
+            const opts = qObj.options || [];
+            const container = document.getElementById('optionsContainer');
+
+            container.innerHTML = opts.map((optText, i) => `
+                <button type="button" class="option-btn" id="optBtn_${i}" onclick="selectMcqOption(${i})">
+                    <span class="option-tag">(${i + 1})</span>
+                    <span class="opt-label">${optText}</span>
+                </button>
+            `).join('');
+        }
+
+        function getCorrectIndex(qObj) {
+            const opts = qObj.options || [];
+            const rawAns = qObj.ans !== undefined ? qObj.ans : (qObj.a !== undefined ? qObj.a : qObj.answer);
+            if (typeof rawAns === 'number') return rawAns;
+            const ansStr = String(rawAns ?? '').trim().toLowerCase();
+            let idx = opts.findIndex(o => String(o).trim().toLowerCase() === ansStr);
+            if (idx === -1 && ['a', 'b', 'c', 'd'].includes(ansStr)) {
+                idx = ['a', 'b', 'c', 'd'].indexOf(ansStr);
+            }
+            return idx;
+        }
+
+        function selectMcqOption(selectedIdx) {
+            if (answerLocked) return;
+            answerLocked = true;
+
+            const qObj = quizQuestions[currentQIndex];
+            const correctIdx = getCorrectIndex(qObj);
+
+            const selectedBtn = document.getElementById(`optBtn_${selectedIdx}`);
+            if (selectedIdx === correctIdx) {
+                if (selectedBtn) selectedBtn.classList.add('correct');
+                correctCount++;
+                comboStreak++;
+
+                const ptsToAdd = (currentMode === 'rapid' && comboStreak >= 3) ? 4 : 2;
+                earnedInSession += ptsToAdd;
+
+                document.getElementById('qScore').innerText = `સાચા: ${correctCount}`;
+                if (typeof SoundFX !== 'undefined') SoundFX.correct();
+                if (typeof addCoins === 'function') addCoins(ptsToAdd);
+                showFloatingPoint(`+${ptsToAdd} Points 🪙`);
+                checkAndOpenCertificate(false);
+            } else {
+                comboStreak = 0;
+                if (selectedBtn) selectedBtn.classList.add('wrong');
+                const rightBtn = document.getElementById(`optBtn_${correctIdx}`);
+                if (rightBtn) rightBtn.classList.add('correct');
+                if (typeof SoundFX !== 'undefined') SoundFX.wrong();
+            }
+
+            if (currentMode === 'rapid') updateRapidUI();
+
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            nextBtn.style.display = 'block';
+            nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function goToNextQuestion() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            if (currentQIndex < quizQuestions.length - 1) {
+                currentQIndex++;
+                renderCurrentQuestion();
+            } else {
+                stopRapidTimer();
+                showQuizResult(false);
+            }
+        }
+
+        function showFloatingPoint(msg) {
+            const fp = document.getElementById('floatingPoint');
+            fp.innerText = msg;
+            fp.style.display = 'block';
+            setTimeout(() => { fp.style.display = 'none'; }, 1200);
+        }
+
+        function triggerConfetti() {
+            const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ef4444', '#8b5cf6'];
+            for (let i = 0; i < 45; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (1.8 + Math.random() * 1.5) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3500);
+            }
+        }
+        // કડક 5-Point કપાત: ગુજરાતી અર્થ
+        function useGujaratiHint() {
+            if (gujaratiUnlocked) return;
+            if (typeof deductCoins === 'function' && !deductCoins(5)) {
+                alert('⚠️ ગુજરાતી અર્થ જોવા માટે ઓછામાં ઓછા 5 Study Points જરૂરી છે!');
+                return;
+            }
+            gujaratiUnlocked = true;
+            const qObj = quizQuestions[currentQIndex];
+            const guBox = document.getElementById('qGuText');
+
+            let extraOptGu = '';
+            if (typeof qObj.options_gu === 'string' && qObj.options_gu.trim()) {
+                extraOptGu = '\n📌 વિકલ્પો: ' + qObj.options_gu;
+            }
+            guBox.innerText = '🌐 ' + (qObj.q_gu || 'ગુજરાતી અનુવાદ ઉપલબ્ધ નથી.') + extraOptGu;
+            guBox.style.display = 'block';
+
+            if (Array.isArray(qObj.options_gu)) {
+                qObj.options_gu.forEach((optGu, idx) => {
+                    const btn = document.getElementById(`optBtn_${idx}`);
+                    if (btn && optGu) {
+                        const lbl = btn.querySelector('.opt-label');
+                        if (lbl && !lbl.innerHTML.includes('<br>')) {
+                            lbl.innerHTML += `<br><small style="color:#0369a1;">(${optGu})</small>`;
+                        }
+                    }
+                });
+            }
+        }
+
+        // કડક 5-Point કપાત: 50-50 Hint
+        function useFiftyFiftyHint() {
+            if (fiftyUsed || answerLocked) return;
+            if (typeof deductCoins === 'function' && !deductCoins(5)) {
+                alert('⚠️ 50-50 Hint વાપરવા માટે 5 Study Points જરૂરી છે!');
+                return;
+            }
+            fiftyUsed = true;
+            const qObj = quizQuestions[currentQIndex];
+            const opts = qObj.options || [];
+            let correctIdx = getCorrectIndex(qObj);
+            if (correctIdx === -1) correctIdx = 0;
+
+            let hiddenCount = 0;
+            for (let i = 0; i < opts.length; i++) {
+                if (i !== correctIdx && hiddenCount < 2) {
+                    const btn = document.getElementById(`optBtn_${i}`);
+                    if (btn) btn.classList.add('hidden-50');
+                    hiddenCount++;
+                }
+            }
+        }
+
+        // Single Sentence Flashcards
+        function startSingleSentence(lesson) {
+            hideAllViews();
+            document.getElementById('singleSentenceView').style.display = 'block';
+            const list = lesson.single_sentence || lesson.single || lesson.one_line || [];
+            const container = document.getElementById('singleListContainer');
+
+            if (!list.length) {
+                container.innerHTML = `<div class="flashcard-box">આ પાઠ માટે એક વાક્યના પ્રશ્નો ટૂંક સમયમાં ઉમેરાશે.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map((item, i) => `
+                <div class="flashcard-box">
+                    <div style="font-weight:700; font-size:15px;">પ્રશ્ન ${i + 1}: ${item.q}</div>
+                    ${item.q_gu ? `<div style="color:#0369a1; font-size:13px; margin-top:4px;">(${item.q_gu})</div>` : ''}
+                    <button type="button" class="show-ans-mini-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">
+                        👁 જવાબ જુઓ
+                    </button>
+                    <div class="answer-reveal">
+                        ✅ ${item.a || item.ans}
+                        ${item.a_gu ? `<div style="font-weight:500; font-size:13px; margin-top:4px;">(${item.a_gu})</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Unit-wise Paper Solution / IMP / Supplementary
+        function startPaperOrImp(lesson) {
+            hideAllViews();
+            document.getElementById('paperSolutionView').style.display = 'block';
+            document.getElementById('smartPaperToolbar').style.display = 'none';
+            document.getElementById('paperBackListBtn').style.display = 'block';
+
+            const cleanTitle = (lesson.title || modeNames[currentMode]).replace(/\[સત્ર\s*[12]\]\s*/gi, '').trim();
+            document.getElementById('paperViewTitle').innerText = `📄 ${cleanTitle}`;
+            document.getElementById('paperGuBtn').style.display = (currentSub === 'english') ? 'inline-block' : 'none';
+
+            setupPaperCompleteButton(`unit_${currentStd}_${currentSem}_${currentSub}_${currentMode}_${activeLessonIndex}`);
+
+            const sections = currentMode === 'imp'
+                ? (lesson.imp || lesson.paper_solution || lesson.paper || [])
+                : (lesson.paper_solution || lesson.paper || lesson.sections || []);
+
+            const container = document.getElementById('paperContentContainer');
+            if (!sections.length) {
+                container.innerHTML = `<div class="flashcard-box">આ વિભાગનું સોલ્યુશન ટૂંક સમયમાં ઉમેરાશે.</div>`;
+                return;
+            }
+
+            container.innerHTML = sections.map(sec => `
+                <div class="paper-section-card">
+                    <div class="paper-sec-title">${sec.heading || sec.section || 'વિભાગ'}</div>
+                    ${(sec.items || sec.questions || []).map((q, idx) => `
+                        <div class="paper-item">
+                            <div><strong>${idx + 1}.</strong> ${q.q || q.question}</div>
+                            ${q.q_gu ? `<div class="paper-gu-text" style="display:none; color:#0369a1; font-size:13px;">(${q.q_gu})</div>` : ''}
+                            <div class="paper-ans">👉 ${q.a || q.ans || q.answer}</div>
+                            ${q.a_gu ? `<div class="paper-gu-text" style="display:none; color:#0284c7; font-size:13px;">(${q.a_gu})</div>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+        // Smart Full-Semester Paper Generator
+        function generateSmartFullPaper() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            hideAllViews();
+            document.getElementById('paperSolutionView').style.display = 'block';
+            document.getElementById('smartPaperToolbar').style.display = 'block';
+            document.getElementById('paperBackListBtn').style.display = 'none';
+            document.getElementById('paperViewTitle').innerText = `📋 સંપૂર્ણ સત્રનું સ્માર્ટ બોર્ડ પેપર`;
+            document.getElementById('paperGuBtn').style.display = (currentSub === 'english') ? 'inline-block' : 'none';
+
+            setupPaperCompleteButton(`smart_${currentStd}_${currentSem}_${currentSub}_${Date.now()}`);
+
+            let poolMcq = [], poolSingle = [], poolLong = [];
+
+            lessonsArray.forEach(lesson => {
+                (lesson.mcq || lesson.mcqs || []).forEach(m => {
+                    const opts = m.options || [];
+                    const cIdx = getCorrectIndex(m);
+                    const ansText = (cIdx >= 0 && opts[cIdx]) ? opts[cIdx] : (m.ans || m.a || '');
+                    poolMcq.push({ q: m.q, q_gu: m.q_gu, options: opts, a: ansText, a_gu: m.a_gu });
+                });
+                (lesson.single_sentence || lesson.single || lesson.one_line || []).forEach(s => {
+                    poolSingle.push({ q: s.q, q_gu: s.q_gu, a: s.a || s.ans, a_gu: s.a_gu });
+                });
+                const impList = lesson.imp || lesson.paper_solution || lesson.paper || [];
+                impList.forEach(sec => {
+                    (sec.items || sec.questions || []).forEach(item => {
+                        poolLong.push({ q: item.q || item.question, q_gu: item.q_gu, a: item.a || item.ans || item.answer, a_gu: item.a_gu });
+                    });
+                });
+            });
+
+            const selMcq = shuffleArray(poolMcq).slice(0, 10);
+            const selSingle = shuffleArray(poolSingle).slice(0, 10);
+            const selLong = shuffleArray(poolLong).slice(0, 6);
+            const container = document.getElementById('paperContentContainer');
+            container.innerHTML = '';
+
+            const buildSection = (title, items, isMcq) => {
+                if (!items.length) return '';
+                const rows = items.map((item, i) => {
+                    const optLine = isMcq
+                        ? `<div style="font-size:13px; color:#475569; margin:4px 0;">${(item.options || []).map((o, idx) => `(${idx + 1}) ${o}`).join(' &nbsp; ')}</div>`
+                        : '';
+                    const qGuLine = item.q_gu ? `<div class="paper-gu-text" style="display:none; color:#0369a1; font-size:13px;">(${item.q_gu})</div>` : '';
+                    const aGuLine = item.a_gu ? `<div style="font-weight:500; font-size:13px; margin-top:3px;">(${item.a_gu})</div>` : '';
+                    return `
+                        <div class="paper-item">
+                            <div><strong>${i + 1}.</strong> ${item.q}</div>
+                            ${qGuLine}
+                            ${optLine}
+                            <button type="button" class="show-ans-mini-btn" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">👁 જવાબ જુઓ</button>
+                            <div class="answer-reveal">✅ ${item.a}${aGuLine}</div>
+                        </div>`;
+                }).join('');
+                return `<div class="paper-section-card"><div class="paper-sec-title">${title}</div>${rows}</div>`;
+            };
+
+            const finalHtml =
+                buildSection(`વિભાગ A : બહુવિકલ્પી પ્રશ્નો (${selMcq.length} ગુણ)`, selMcq, true) +
+                buildSection(`વિભાગ B : એક વાક્યમાં જવાબ આપો (${selSingle.length} ગુણ)`, selSingle, false) +
+                buildSection(`વિભાગ C : બોર્ડ સ્ટાઇલ અને IMP લાંબા પ્રશ્નો (${selLong.length} પ્રશ્નો)`, selLong, false);
+
+            container.innerHTML = finalHtml || `<div class="flashcard-box">ડેટા લોડ થઈ શક્યો નથી.</div>`;
+        }
+
+        let currentPaperUniqueId = '';
+        const claimedPaperIds = new Set();
+
+        function setupPaperCompleteButton(uniqueId) {
+            currentPaperUniqueId = uniqueId;
+            const btn = document.getElementById('completePaperBtn');
+            if (!btn) return;
+            if (claimedPaperIds.has(uniqueId)) {
+                btn.disabled = true;
+                btn.classList.add('claimed');
+                btn.innerText = '✅ આ પાઠ/પેપરના +5 Points મળી ગયા છે';
+            } else {
+                btn.disabled = false;
+                btn.classList.remove('claimed');
+                btn.innerText = '✅ આખું પેપર પૂર્ણ થયું (+5 Points)';
+            }
+        }
+
+        function completePaperReward() {
+            if (claimedPaperIds.has(currentPaperUniqueId)) return;
+            claimedPaperIds.add(currentPaperUniqueId);
+            if (typeof addCoins === 'function') addCoins(5);
+            setupPaperCompleteButton(currentPaperUniqueId);
+            triggerConfetti();
+            showFloatingPoint('+5 Points 🪙');
+            checkAndOpenCertificate(false);
+        }
+
+        function unlockPaperGujarati() {
+            if (typeof deductCoins === 'function' && !deductCoins(5)) {
+                alert('⚠️ ગુજરાતી અર્થ માટે 5 Study Points જરૂરી છે!');
+                return;
+            }
+            document.querySelectorAll('.paper-gu-text').forEach(el => el.style.display = 'block');
+        }
+        // 🏆 500 / 1000 / 1500+ Points Achievement Certificate System
+        function checkAndOpenCertificate(manualClick) {
+            const coins = (typeof getCoins === 'function') ? getCoins() : 0;
+            const wKey = (typeof getWalletKey === 'function') ? getWalletKey() : 'vidhyasagar_default';
+
+            let milestone = 0;
+            if (coins >= 1500) milestone = 1500;
+            else if (coins >= 1000) milestone = 1000;
+            else if (coins >= 500) milestone = 500;
+
+            if (milestone === 0) {
+                if (manualClick) {
+                    alert(`👛 તમારા વોલેટમાં હાલ ${coins} Study Points છે.\n\n🛡️ 500 Points પૂરા થતા તમને શાળાના લોગો અને ફોટા સાથેનું ખાસ સર્ટિફિકેટ મળશે!`);
+                }
+                return;
+            }
+
+            const shownKey = `${wKey}_cert_shown_${milestone}`;
+            if (!manualClick && localStorage.getItem(shownKey) === 'yes') return;
+            localStorage.setItem(shownKey, 'yes');
+
+            openCertificateModal(milestone, coins);
+        }
+
+        function openCertificateModal(milestone, coins) {
+            const profile = (typeof getStudentProfile === 'function')
+                ? getStudentProfile()
+                : JSON.parse(localStorage.getItem('vidhyasagar_student_profile') || '{"name":"વિદ્યાર્થી","std":6}');
+            const activeSchool = JSON.parse(localStorage.getItem('vidhyasagar_active_school') || 'null');
+
+            let levelBadge = 'શાનદાર પ્રદર્શન પ્રમાણપત્ર';
+            let praiseWord = 'શાનદાર પ્રદર્શન';
+            if (coins >= 1500) {
+                levelBadge = 'સર્વશ્રેષ્ઠ પ્રદર્શન પ્રમાણપત્ર';
+                praiseWord = 'સર્વશ્રેષ્ઠ (Very Very Excellent)';
+            } else if (coins >= 1000) {
+                levelBadge = 'અતિ ઉત્તમ પ્રદર્શન પ્રમાણપત્ર';
+                praiseWord = 'અતિ ઉત્તમ (Excellent)';
+            }
+
+            document.getElementById('certMilestoneMsg').innerText =
+                `🎉 અભિનંદન! તમે ${coins} Study Points મેળવી લીધા છે! નીચે શાળાનું નામ અને ફોટો ઉમેરી સર્ટિફિકેટ ડાઉનલોડ કરો.`;
+            document.getElementById('certLevelTitle').innerText = levelBadge;
+            document.getElementById('certPraiseWord').innerText = praiseWord;
+            document.getElementById('certStudentNameSpan').innerText = profile.name || 'વિદ્યાર્થી';
+            document.getElementById('certStdSpan').innerText = profile.std || currentStd;
+            document.getElementById('certSemSpan').innerText = (currentSem === 'sem1') ? 'સત્ર 1' : 'સત્ર 2';
+
+            if (activeSchool) {
+                document.getElementById('certHeaderBrand').innerText = activeSchool.name;
+                document.getElementById('certHeaderSub').innerText = `${activeSchool.address} • VidhyaSagar`;
+                document.getElementById('certSchoolLogoImg').src = activeSchool.logo || 'icon.png';
+                document.getElementById('certSchoolInput').value = activeSchool.name;
+            } else {
+                const savedSchool = localStorage.getItem('vidhyasagar_school_name') || '';
+                document.getElementById('certSchoolInput').value = savedSchool;
+            }
+            updateCertificatePreview();
+
+            triggerConfetti();
+            openExamModal('certificateModal');
+        }
+
+        function updateCertificatePreview() {
+            const school = document.getElementById('certSchoolInput').value.trim();
+            localStorage.setItem('vidhyasagar_school_name', school);
+            document.getElementById('certSchoolNameSpan').innerText = school || '__________________';
+        }
+
+        function handleCertPhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                uploadedStudentPhotoDataUrl = e.target.result;
+                document.getElementById('certStudentPhotoImg').src = uploadedStudentPhotoDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function drawGoldenShieldOnCanvas(ctx, cx, cy, label) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(cx - 34, cy - 32);
+            ctx.lineTo(cx + 34, cy - 32);
+            ctx.lineTo(cx + 34, cy + 4);
+            ctx.quadraticCurveTo(cx + 34, cy + 32, cx, cy + 46);
+            ctx.quadraticCurveTo(cx - 34, cy + 32, cx - 34, cy + 4);
+            ctx.closePath();
+
+            const sGrad = ctx.createLinearGradient(cx - 34, cy - 32, cx + 34, cy + 46);
+            sGrad.addColorStop(0, '#fde047');
+            sGrad.addColorStop(0.5, '#f59e0b');
+            sGrad.addColorStop(1, '#b45309');
+            ctx.fillStyle = sGrad;
+            ctx.fill();
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('★', cx, cy + 6);
+            ctx.font = 'bold 10px sans-serif';
+            ctx.fillText(label, cx, cy + 24);
+            ctx.restore();
+        }
+        function downloadCertificateImage() {
+            if (typeof SoundFX !== 'undefined') SoundFX.coin();
+            const canvas = document.createElement('canvas');
+            canvas.width = 1000;
+            canvas.height = 700;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, 1000, 700);
+            grad.addColorStop(0, '#fffbeb');
+            grad.addColorStop(0.5, '#ffffff');
+            grad.addColorStop(1, '#eff6ff');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1000, 700);
+
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 12;
+            ctx.strokeRect(20, 20, 960, 660);
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(36, 36, 928, 628);
+
+            const brandTop = document.getElementById('certHeaderBrand').innerText;
+            const brandSub = document.getElementById('certHeaderSub').innerText;
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#1e3a8a';
+            ctx.font = 'bold 32px sans-serif';
+            ctx.fillText(brandTop, 500, 92);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '17px sans-serif';
+            ctx.fillText(brandSub, 500, 122);
+
+            const levelText = document.getElementById('certLevelTitle').innerText;
+            ctx.fillStyle = '#1d4ed8';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText(levelText, 500, 168);
+
+            ctx.fillStyle = '#b45309';
+            ctx.font = 'bold 30px sans-serif';
+            ctx.fillText('🎉 CONGRATULATIONS! અભિનંદન 🎉', 500, 212);
+
+            drawGoldenShieldOnCanvas(ctx, 355, 305, 'GOLD');
+            drawGoldenShieldOnCanvas(ctx, 645, 305, 'STAR');
+
+            const stName = document.getElementById('certStudentNameSpan').innerText;
+            const scName = document.getElementById('certSchoolNameSpan').innerText;
+            const stdTxt = document.getElementById('certStdSpan').innerText;
+            const semTxt = document.getElementById('certSemSpan').innerText;
+            const praiseTxt = document.getElementById('certPraiseWord').innerText;
+
+            const exportCanvasFile = () => {
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 26px sans-serif';
+                const nameLine = `વિદ્યાર્થીનું નામ: ${stName}`;
+                ctx.fillText(nameLine, 500, 415);
+
+                const lineW = ctx.measureText(nameLine).width;
+                ctx.strokeStyle = '#1e3a8a';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(500 - lineW / 2, 424);
+                ctx.lineTo(500 + lineW / 2, 424);
+                ctx.stroke();
+
+                ctx.font = '22px sans-serif';
+                ctx.fillStyle = '#334155';
+                ctx.fillText(`શાળા: ${scName}`, 500, 462);
+                ctx.fillText(`ધોરણ ${stdTxt} (${semTxt}) — ${praiseTxt} બદલ અભિનંદન.`, 500, 500);
+
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                [200, 500, 800].forEach(x => {
+                    ctx.beginPath();
+                    ctx.moveTo(x - 100, 600);
+                    ctx.lineTo(x + 100, 600);
+                    ctx.stroke();
+                });
+                ctx.font = 'bold 18px sans-serif';
+                ctx.fillStyle = '#1e293b';
+                ctx.fillText('વાલીની સહી', 200, 630);
+                ctx.fillText('શિક્ષકની સહી', 500, 630);
+                ctx.fillText('વિદ્યાર્થીની સહી', 800, 630);
+
+                const fileName = `VidhyaSagar_Certificate_${stName.replace(/\s+/g, '_')}.png`;
+                canvas.toBlob(async function (blob) {
+                    if (!blob) return;
+                    if (navigator.share && navigator.canShare) {
+                        try {
+                            const fileObj = new File([blob], fileName, { type: 'image/png' });
+                            if (navigator.canShare({ files: [fileObj] })) {
+                                await navigator.share({
+                                    files: [fileObj],
+                                    title: 'VidhyaSagar Certificate',
+                                    text: `🎉 ${stName} નું પ્રશંસા પ્રમાણપત્ર`
+                                });
+                                return;
+                            }
+                        } catch (err) {}
+                    }
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+                }, 'image/png');
+            };
+
+            const imgEl = document.getElementById('certStudentPhotoImg');
+            if (imgEl && imgEl.src) {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(500, 305, 56, 0, Math.PI * 2);
+                    ctx.closePath();
+                    ctx.clip();
+                    ctx.drawImage(img, 444, 249, 112, 112);
+                    ctx.restore();
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.arc(500, 305, 56, 0, Math.PI * 2);
+                    ctx.stroke();
+                    exportCanvasFile();
+                };
+                img.onerror = exportCanvasFile;
+                img.src = imgEl.src;
+            } else {
+                exportCanvasFile();
+            }
+        }
+        function showQuizResult(isTimeUp) {
+            hideAllViews();
+            triggerConfetti();
+            document.getElementById('quizResultView').style.display = 'block';
+
+            if (currentMode === 'rapid') {
+                document.getElementById('resultEmoji').innerText = isTimeUp ? '⏱️' : '⚡';
+                document.getElementById('resultHeading').innerText = isTimeUp ? 'સમય પૂર્ણ!' : 'શાનદાર ઝડપી ચેલેન્જ!';
+                document.getElementById('finalScoreText').innerText = `${correctCount} સાચા જવાબ`;
+                document.getElementById('nextLessonBtn').innerText = '🔄 ફરીથી ઝડપી ચેલેન્જ રમો';
+                document.getElementById('nextLessonBtn').style.display = 'block';
+                document.getElementById('nextLessonBtn').onclick = () => startRapidFireMode();
+                document.getElementById('resultListBtn').style.display = 'none';
+            } else {
+                document.getElementById('resultEmoji').innerText = '🎉';
+                document.getElementById('resultHeading').innerText = 'પાઠ પૂર્ણ થયો!';
+                document.getElementById('finalScoreText').innerText = `${correctCount} / ${quizQuestions.length} સાચા જવાબ`;
+                const nextBtn = document.getElementById('nextLessonBtn');
+                nextBtn.innerText = '➡ આગળનો પાઠ શરૂ કરો';
+                nextBtn.onclick = () => startNextLesson();
+                nextBtn.style.display = (activeLessonIndex < lessonsArray.length - 1) ? 'block' : 'none';
+                document.getElementById('resultListBtn').style.display = 'block';
+            }
+            document.getElementById('finalEarnedText').innerText = `તમે આ સેશનમાં +${earnedInSession} Study Points કમાયા છો!`;
+        }
+
+        function startNextLesson() {
+            if (activeLessonIndex < lessonsArray.length - 1) {
+                openLesson(activeLessonIndex + 1);
+            }
+        }
+
+        function showLessonList() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            renderLessonList();
+        }
+
+        function handleBackNav() {
+            stopRapidTimer();
+            const listVisible = document.getElementById('lessonListView').style.display === 'block';
+            if (!listVisible && currentMode !== 'all_paper' && currentMode !== 'rapid') {
+                renderLessonList();
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        function openSubjectPdf() {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            const activeUnit = lessonsArray[activeLessonIndex] || lessonsArray[0] || {};
+            const pdfKey = `${currentSub}_pdf`;
+            const pdfObj = (stdData && stdData[pdfKey]) || (stdData && stdData.pdfs && stdData.pdfs[currentSub]) || {};
+            const link = activeUnit.pdf || pdfObj[currentSem] || (typeof pdfObj === 'string' ? pdfObj : '');
+
+            if (!link || typeof link !== 'string') {
+                alert('📖 આ વિષય અને સત્રની PDF લિંક ટૂંક સમયમાં ઉમેરાશે.');
+                return;
+            }
+
+            currentPdfBaseUrl = link.replace('/view?usp=drive_link', '/preview')
+                                    .replace('/view?usp=sharing', '/preview')
+                                    .replace('/view', '/preview');
+
+            currentPdfPage = 1;
+            currentPdfZoom = 1.0;
+            applyPdfView();
+            openExamModal('pdfModal');
+        }
+
+        function applyPdfView() {
+            const wrapper = document.getElementById('pdfZoomWrapper');
+            if (wrapper) {
+                wrapper.style.transform = `scale(${currentPdfZoom})`;
+                wrapper.style.width = `${100 / currentPdfZoom}%`;
+                wrapper.style.height = `${100 / currentPdfZoom}%`;
+            }
+            document.getElementById('pdfPageIndicator').innerText =
+                `પાનું ${currentPdfPage} (${Math.round(currentPdfZoom * 100)}%)`;
+            const iframe = document.getElementById('pdfIframe');
+            if (iframe.src !== currentPdfBaseUrl) {
+                iframe.src = currentPdfBaseUrl;
+            }
+        }
+
+        function changePdfPage(delta) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            currentPdfPage = Math.max(1, currentPdfPage + delta);
+            applyPdfView();
+        }
+
+        function zoomPdf(delta) {
+            if (typeof SoundFX !== 'undefined') SoundFX.tap();
+            currentPdfZoom = Math.min(2.4, Math.max(0.8, +(currentPdfZoom + delta).toFixed(1)));
+            applyPdfView();
+        }
+
+        document.addEventListener('DOMContentLoaded', initExamPage);
+    </script>
 </body>
 </html>

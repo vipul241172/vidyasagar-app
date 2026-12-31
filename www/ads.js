@@ -9,7 +9,7 @@ let admobPlugin = null;
 let isInterstitialReady = false;
 let isRewardedReady = false;
 
-// 1. એપ ખૂલતા જ AdMob શરૂ કરો અને બધી સ્ક્રીનમાં Banner Ad બતાવો
+// 1. એપ ખૂલતા જ AdMob શરૂ કરો અને બધી સ્ક્રીનમાં સૌથી નીચે Banner Ad બતાવો
 document.addEventListener('DOMContentLoaded', async () => {
   await initVidhyaSagarAds();
 });
@@ -24,12 +24,12 @@ async function initVidhyaSagarAds() {
         initializeForTesting: true
       });
 
-      // બધી સ્ક્રીન (Home + Exam) પર નીચે Banner Ad બતાવો (Bottom Bar ની ઉપર 56px માર્જિન સાથે)
+      // બધી સ્ક્રીન (Home + Exam + Test Paper) પર સૌથી નીચે Banner Ad બતાવો (margin: 0 સાથે)
       await admobPlugin.showBanner({
         adId: AD_CONFIG.bannerId,
         adSize: 'ADAPTIVE_BANNER',
         position: 'BOTTOM_CENTER',
-        margin: 56,
+        margin: 0,
         isTesting: true
       });
 
